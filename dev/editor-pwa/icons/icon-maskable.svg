@@ -1,0 +1,10 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) woodenCaliper -->
+<!-- 切り抜き用(Android などで丸・角丸に切り抜かれる)。地は全面、中身は真ん中の安全な円(直径の8割)に収める。形は icon.svg と同じ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0f766e"/>
+  <g transform="translate(256 256) scale(.74) translate(-256 -256)">
+    <path d="M112 164L44 256l68 92M400 164l68 92-68 92" fill="none" stroke="#a3cfca" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M164 356V156l92 108 92-108v200" fill="none" stroke="#ffffff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

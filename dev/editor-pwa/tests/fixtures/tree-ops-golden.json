@@ -1,0 +1,836 @@
+{
+ "initial": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-"
+ },
+ "tab:a": {
+  "s": "a\"aaa\"+1,l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@72 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "a:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\"+1,l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:s1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+3,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@156 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "s1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+3,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:l2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"+1,l3/bullet\"l3x\"+1],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@100 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l2:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"+1,l3/bullet\"l3x\"+1],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:l3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"+1]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@128 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l3:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"+1]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:t1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@72 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:t3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"],t3/toggle\"t3x\",cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"],t3/toggle\"t3x\",cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:c2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\"[c2\"c2x\",c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@104 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c2:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\"[c2\"c2x\",c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:c3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"+1]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@132 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c3:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"+1]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:c4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"+1},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@404 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c4:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"+1},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:t4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"+1],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@100 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t4:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"+1],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:k2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\"+1,k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@520 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k2:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\"+1,k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:k3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\"[k3/numbered\"k3x\"]},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@520:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k3:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\"[k3/numbered\"k3x\"]},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:n2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"+1],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@100:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "n2:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"+1],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:n3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\",n3/numbered\"n3x\"],z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@72:1.2 z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "n3:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\",n3/numbered\"n3x\"],z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "tab:z2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "z2:0"
+ },
+ "tab:emc": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"+1],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@100 e@44",
+  "caret": "emc:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"+1],e\"eee\""
+ },
+ "tab:e": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\",e\"eee\"]",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@72",
+  "caret": "e:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\",e\"eee\"]"
+ },
+ "shiftTab:a": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "a:0"
+ },
+ "shiftTab:s1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+1,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@100 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "s1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+1,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "shiftTab:l2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2],l2/bullet\"l2x\"[l3/bullet\"l3x\"+1],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@44 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l2:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2],l2/bullet\"l2x\"[l3/bullet\"l3x\"+1],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "shiftTab:l3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\",l3/bullet\"l3x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@72 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l3:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\",l3/bullet\"l3x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "shiftTab:c3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\",c3\"c3x\"|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@76 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c3:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\",c3\"c3x\"|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "shiftTab:t4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"}],t4\"t4x\",k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@44 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t4:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"}],t4\"t4x\",k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "shiftTab:k3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k3:0"
+ },
+ "shiftTab:n2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\",n2/numbered\"n2x\",n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@44:2. n3@44:3. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "n2:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\",n2/numbered\"n2x\",n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "shiftTab:z1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+17[z2\"z2x\"+1]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@548 z2@604 em@44 emc@72 e@44",
+  "caret": "z1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+17[z2\"z2x\"+1]],em[emc\"emcx\"],e\"eee\""
+ },
+ "shiftTab:z2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18,z2\"z2x\"+18],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@576 em@44 emc@72 e@44",
+  "caret": "z2:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18,z2\"z2x\"+18],em[emc\"emcx\"],e\"eee\""
+ },
+ "shiftTab:emc": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em,emc\"emcx\",e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@44 e@44",
+  "caret": "emc:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em,emc\"emcx\",e\"eee\""
+ },
+ "tabThenType:l2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"Ql2x\"+1,l3/bullet\"l3x\"+1],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@100 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l2:1"
+ },
+ "shiftTabThenType:c3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\",c3\"Qc3x\"|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@76 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c3:1"
+ },
+ "enterEnd:a": {
+  "s": "a\"aaa\",#1,l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 #1@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",#1,l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:l1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[#1/bullet[s1\"s1x\"+1],l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 #1@72 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[#1/bullet[s1\"s1x\"+1],l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:s1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,#1+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 #1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,#1+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:l3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\",#1/bullet]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 #1@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\",#1/bullet]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:t1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],#1/toggle,t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 #1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],#1/toggle,t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:t3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[#1,cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 #1@72 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[#1,cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:c2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[#1,c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 #1@104 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[#1,c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:c3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\",#1]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 #1@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\",#1]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:c4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\",#1},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 #1@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\",#1},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:t4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\",#1],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 #1@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\",#1],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:k1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\",#1|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 #1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\",#1|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:k3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\",#1/numbered},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. #1@492:2. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\",#1/numbered},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:n1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[#1/numbered,n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. #1@72:1.1 n2@72:1.2 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[#1/numbered,n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:n2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\",#1/numbered],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 #1@72:1.2 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\",#1/numbered],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:z1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[#1,z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 #1@604 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[#1,z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:z2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\",#1]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 #1@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\",#1]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterEnd:e": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\",#1",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44 #1@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\",#1"
+ },
+ "enterHead:l2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet[#1/bullet\"l2x\",l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 #1@100 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet[#1/bullet\"l2x\",l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterHead:c1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1,#1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 #1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1,#1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterHead:n3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered,#1/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. #1@44:3. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered,#1/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterHead:t3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle[#1\"t3x\",cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 #1@72 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle[#1\"t3x\",cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterMid:l2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l\"[#1/bullet\"2x\",l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 #1@100 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l\"[#1/bullet\"2x\",l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterMid:k2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k\",#1\"2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 #1@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k\",#1\"2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "enterMid:t4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t\",#1\"4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 #1@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "#1:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t\",#1\"4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "backspaceHead:l1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l1:0"
+ },
+ "backspaceHead:s1": {
+  "s": "a\"aaa\",l1/bullet\"l1xs1x\"[l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l1:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1xs1x\"[l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "backspaceHead:l2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l2:0"
+ },
+ "backspaceHead:l3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2xl3x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l2:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2xl3x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "backspaceHead:t3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t3:0"
+ },
+ "backspaceHead:c1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c1:0"
+ },
+ "backspaceHead:c3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2xc3x\"|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c2:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2xc3x\"|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "backspaceHead:c4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c4:0"
+ },
+ "backspaceHead:t4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t4:0"
+ },
+ "backspaceHead:k1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k1:0"
+ },
+ "backspaceHead:k2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k2:0"
+ },
+ "backspaceHead:k3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2xk3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k2:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2xk3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "backspaceHead:n1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "n1:0"
+ },
+ "backspaceHead:n2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1xn2x\",n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "n1:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1xn2x\",n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "backspaceHead:n3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2xn3x\"],z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "n2:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2xn3x\"],z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "backspaceHead:z0": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "z0:0"
+ },
+ "backspaceHead:z1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "z1:0"
+ },
+ "backspaceHead:em": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],emc\"emcx\",e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 emc@44 e@44",
+  "caret": "z2:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],emc\"emcx\",e\"eee\""
+ },
+ "backspaceHead:emc": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em\"emcx\",e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 e@44",
+  "caret": "em:0",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em\"emcx\",e\"eee\""
+ },
+ "backspaceHead:e": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcxeee\"]",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72",
+  "caret": "emc:4",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcxeee\"]"
+ },
+ "deleteEnd:a": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "a:3"
+ },
+ "deleteEnd:l1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l1:3"
+ },
+ "deleteEnd:s1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "s1:3"
+ },
+ "deleteEnd:l3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l3:3"
+ },
+ "deleteEnd:t1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t1:3"
+ },
+ "deleteEnd:t3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t3:3"
+ },
+ "deleteEnd:c1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c1:3"
+ },
+ "deleteEnd:c2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c2:3"
+ },
+ "deleteEnd:c3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c3:3"
+ },
+ "deleteEnd:c4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c4:3"
+ },
+ "deleteEnd:t4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t4:3"
+ },
+ "deleteEnd:k1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k1:3"
+ },
+ "deleteEnd:k2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2xk3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k2:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2xk3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "deleteEnd:k3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k3:3"
+ },
+ "deleteEnd:n1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "n1:3"
+ },
+ "deleteEnd:n2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2xn3x\"],z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "n2:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2xn3x\"],z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "deleteEnd:n3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "n3:3"
+ },
+ "deleteEnd:z0": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "z0:3"
+ },
+ "deleteEnd:z2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "z2:3"
+ },
+ "deleteEnd:em": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "em:0"
+ },
+ "deleteEnd:emc": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcxeee\"]",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72",
+  "caret": "emc:4",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcxeee\"]"
+ },
+ "arrowDownSeen": "l1:0 s1:0 l2:3 l3:0 t1:3 t3:3 c1:2 c2:2 c3:0 c4:0 t4:3 k1:3 k2:0 k3:0 n1:3 n2:0 n3:3 z0:3 z1:0 z2:0 em:0 emc:0 e:3 e:3",
+ "arrowDownWalk": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "e:3"
+ },
+ "arrowUpSeen": "emc:0 em:0 z2:3 z1:3 z0:3 n3:0 n2:0 n1:3 k3:0 k2:3 k1:3 t4:0 c4:0 c3:3 c2:3 c1:3 t3:3 t1:3 l3:0 l2:3 s1:0 l1:3 a:3 a:3",
+ "arrowUpWalk": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "a:3"
+ },
+ "arrowLeft:l2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "s1:3"
+ },
+ "arrowRight:l3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t1:0"
+ },
+ "arrowLeft:c1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t3:3"
+ },
+ "arrowRight:c3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c4:0"
+ },
+ "crossDelete:l2-n1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l\",t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 t2@72 t2c@100 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l2:1",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l\",t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "crossDelete:c2-t4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c\"|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "c2:1",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c\"|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "crossCut:s1-l3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s\"+2],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "s1:1",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s\"+2],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "crossCopyPaste:l1-l3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\",#1/bullet\"l1x\"[#2\"s1x\"+2,#3/bullet\"l2x\"[#4/bullet\"l3x\"]]",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44 #1@44* #2@128* #3@72* #4@100*",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\",#1/bullet\"l1x\"[#2\"s1x\"+2,#3/bullet\"l2x\"[#4/bullet\"l3x\"]]"
+ },
+ "gripCopyPaste:t3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",#1/toggle\"t3x\"[#2{#3\"c1x\",#4\"c2x\"[#5\"c3x\"]|2:#6\"c4x\"},#7\"t4x\"],z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. #1@44* #3@76* #4@76* #5@104* #6@376* #7@72* z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",#1/toggle\"t3x\"[#2{#3\"c1x\",#4\"c2x\"[#5\"c3x\"]|2:#6\"c4x\"},#7\"t4x\"],z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "gripCopyPaste:t1-into-column": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\",#1/toggle\"t1x\"-[#2\"t2x\"[#3\"t2cx\"]]},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 #1@376* t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\",#1/toggle\"t1x\"-[#2\"t2x\"[#3\"t2cx\"]]},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "gripCut:l2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "s1:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "gripDelete:t3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "gripDelete:k2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k1:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "multiTab:l2-t1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"+1[l3/bullet\"l3x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@100* l3@128* t1@72* t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"+1[l3/bullet\"l3x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "multiShiftTab:s1-l3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+1],l2/bullet\"l2x\"[l3/bullet\"l3x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@100* l2@44* l3@72* t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+1],l2/bullet\"l2x\"[l3/bullet\"l3x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "multiTab:n1-n3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"+1[n2/numbered\"n2x\"],n3/numbered\"n3x\"+1,z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@72:1.* n2@100:1.1* n3@72:2.* z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"+1[n2/numbered\"n2x\"],n3/numbered\"n3x\"+1,z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "gripTab:c2": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\"[c2\"c2x\",c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@104* c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\"[c2\"c2x\",c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "gripShiftTab:z1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+17[z2\"z2x\"+1]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@548* z2@604 em@44 emc@72 e@44",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+17[z2\"z2x\"+1]],em[emc\"emcx\"],e\"eee\""
+ },
+ "drag:l3-before-a": {
+  "s": "l3/bullet\"l3x\",a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "l3@44 a@44 l1@44 s1@128 l2@72 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "l3:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "l3/bullet\"l3x\",a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "drag:a-after-l3": {
+  "s": "l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\",a\"aaa\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "l1@44 s1@128 l2@72 l3@100 a@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "a:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\",a\"aaa\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "drag:a-after-l3-deep": {
+  "s": "l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\",a\"aaa\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "l1@44 s1@128 l2@72 l3@100 a@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "a:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\",a\"aaa\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "drag:l1-after-e": {
+  "s": "a\"aaa\",t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 l1@44 s1@128 l2@72 l3@100 em@44 emc@72 e@44",
+  "caret": "l1:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "drag:t1-after-n3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. t1@44 z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t1:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "drag:e-before-c1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{e\"eee\",c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"]",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 e@76 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72",
+  "caret": "e:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{e\"eee\",c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"]"
+ },
+ "drag:k1-after-c4": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\",k1\"k1x\"},t4\"t4x\"],k2\"k2x\",k3/numbered\"k3x\",n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 k1@376 t4@72 k2@44 k3@44:1. n1@44:2. n2@72:2.1 n3@44:3. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "k1:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\",k1\"k1x\"},t4\"t4x\"],k2\"k2x\",k3/numbered\"k3x\",n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "drag:c4-after-e": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[c1\"c1x\",c2\"c2x\"[c3\"c3x\"],t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\",c4\"c4x\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@72 c2@72 c3@100 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44 c4@44",
+  "caret": "c4:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[c1\"c1x\",c2\"c2x\"[c3\"c3x\"],t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\",c4\"c4x\""
+ },
+ "drag:a-right-of-e": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "e:3"
+ },
+ "drag:n2-right-of-k3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"|n2/numbered\"n2x\"},n1/numbered\"n1x\",n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@344 k3@344:1. n2@640:1. n1@44:1. n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "n2:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"|n2/numbered\"n2x\"},n1/numbered\"n1x\",n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "drag:z0-before-a": {
+  "s": "z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",em[emc\"emcx\"],e\"eee\"",
+  "rows": "z0@44 z1@576 z2@604 a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. em@44 emc@72 e@44",
+  "caret": "z0:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",em[emc\"emcx\"],e\"eee\""
+ },
+ "toggleOpen:t1": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t2@72 t2c@100 t3@44 c1@76 c2@76 c3@104 c4@376 t4@72 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t1:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "toggleClose:t3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"-[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 t3@44 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "t3:3",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"-[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ },
+ "toggleCloseThenTab:t3": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"],t3/toggle\"t3x\"-[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"]],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 l3@100 t1@44 k1@48 k2@492 k3@492:1. n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-"
+ },
+ "suggestionGhosts": "a@44 l1@44 s1@128 l2@72 #1@100 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 c4@269.5 #2@72 t4@72 k1@48 k2@332 k3@332:1. #3@44 #4@72 n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+ "suggestionAccept": {
+  "s": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[#1\"g1x\",l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"],#2\"g2x\"|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},#3\"g3x\"[#4\"g4x\"],n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "rows": "a@44 l1@44 s1@128 l2@72 #1@100 l3@100 t1@44 t3@44 c1@76 c2@76 c3@104 #2@76 c4@376 t4@72 k1@48 k2@492 k3@492:1. #3@44 #4@72 n1@44:1. n2@72:1.1 n3@44:2. z0@44 z1@576 z2@604 em@44 emc@72 e@44",
+  "caret": "-",
+  "undo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"]|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\"",
+  "redo": "a\"aaa\",l1/bullet\"l1x\"[s1\"s1x\"+2,l2/bullet\"l2x\"[#1\"g1x\",l3/bullet\"l3x\"]],t1/toggle\"t1x\"-[t2\"t2x\"[t2c\"t2cx\"]],t3/toggle\"t3x\"[cg{c1\"c1x\",c2\"c2x\"[c3\"c3x\"],#2\"g2x\"|2:c4\"c4x\"},t4\"t4x\"],k{k1\"k1x\"|k2\"k2x\",k3/numbered\"k3x\"},#3\"g3x\"[#4\"g4x\"],n1/numbered\"n1x\"[n2/numbered\"n2x\"],n3/numbered\"n3x\",z0\"z0x\"[z1\"z1x\"+18[z2\"z2x\"]],em[emc\"emcx\"],e\"eee\""
+ }
+}

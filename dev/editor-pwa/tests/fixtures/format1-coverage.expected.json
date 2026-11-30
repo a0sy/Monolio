@@ -1,0 +1,1076 @@
+{
+ "pages": [
+  {
+   "id": "P1",
+   "title": "網羅の文書",
+   "blocks": [
+    {
+     "id": "h1",
+     "type": "heading1",
+     "text": "見出し1",
+     "color": "blue"
+    },
+    {
+     "id": "h2",
+     "type": "heading2",
+     "text": "見出し2",
+     "color": "gray_background"
+    },
+    {
+     "id": "h3",
+     "type": "heading3",
+     "text": "見出し3"
+    },
+    {
+     "id": "h4",
+     "type": "heading4",
+     "text": "見出し4"
+    },
+    {
+     "id": "h5",
+     "type": "heading5",
+     "text": "見出し5"
+    },
+    {
+     "id": "th1",
+     "type": "toggleHeading1",
+     "text": "トグル見出し1",
+     "open": false
+    },
+    {
+     "id": "th1c",
+     "type": "paragraph",
+     "text": "トグル見出し1の子",
+     "indent": 1
+    },
+    {
+     "id": "th2",
+     "type": "toggleHeading2",
+     "text": "トグル見出し2"
+    },
+    {
+     "id": "th3",
+     "type": "toggleHeading3",
+     "text": "トグル見出し3"
+    },
+    {
+     "id": "th4",
+     "type": "toggleHeading4",
+     "text": "トグル見出し4",
+     "open": false
+    },
+    {
+     "id": "th5",
+     "type": "toggleHeading5",
+     "text": "トグル見出し5"
+    },
+    {
+     "id": "b-rich",
+     "type": "paragraph",
+     "text": "",
+     "html": "<b>太字</b>と<strong>強調</strong>と<i>斜体</i>と<em>強調斜体</em>と<u>下線</u>と<s>取消</s>と<strike>取消2</strike>と<del>取消3</del>と<span style=\"color: #c13f2f;\">赤</span>と<span style=\"color: #12ab34;\">自由な緑</span>と<span style=\"background-color: #fff1a8;\">黄の地</span>と<span style=\"background-color: #d9c8f5;\">自由な地</span>と<span style=\"color: #0b6bcb; background-color: #fde8e5; font-size: 20px;\">青・赤の地・20px</span>と<span style=\"font-family: &quot;Hiragino Mincho ProN&quot;, &quot;Yu Mincho&quot;, YuMincho, &quot;MS PMincho&quot;, serif;\">明朝</span>と<span style=\"font-family: ui-monospace, SFMono-Regular, Consolas, &quot;Courier New&quot;, monospace;\">等幅</span>と<font face=\"MPlusCodeFixture\">埋め込み書体</font>と<font color=\"#7651a8\">font の色</font>と<a href=\"https://example.com/x\">リンク<b>太字のリンク</b></a>と<a href=\"#page-P2\">文書の中へのリンク</a>と<code class=\"inline-code\" data-code=\"a+b\">a+b</code>と<span class=\"inline-math\" data-tex=\"x^2\"></span>と<span class=\"figure-ref\" data-ref=\"tbl-main\">表1</span>と<span class=\"figure-ref\" data-ref=\"b-target\" data-ref-kind=\"block\">行き先</span>と<span class=\"figure-ref\" data-ref=\"P2\">子ページ</span>と<span class=\"date-mention\" data-date=\"2026-11-30\">2026年11月30日</span>と<br>と<b><i><u><s>四重</s></u></i></b>と<b><span class=\"date-mention\" data-date=\"2027-01-02\">2027年1月2日</span></b>と<span style=\"color: #c13f2f;\"><span class=\"figure-ref\" data-ref=\"ch1\">図1</span></span>と<b><code class=\"inline-code\" data-code=\"bold()\">bold()</code></b>と<a href=\"https://example.com/c\"><code class=\"inline-code\" data-code=\"link()\">link()</code><span class=\"inline-math\" data-tex=\"y\"></span></a>"
+    },
+    {
+     "id": "c-fg",
+     "type": "paragraph",
+     "text": "文字色だけ",
+     "color": "red"
+    },
+    {
+     "id": "c-bg",
+     "type": "paragraph",
+     "text": "背景だけ",
+     "color": "yellow_background"
+    },
+    {
+     "id": "c-both",
+     "type": "paragraph",
+     "text": "両方(パレット)",
+     "color": "red"
+    },
+    {
+     "id": "c-free",
+     "type": "quote",
+     "text": "両方(自由な色)"
+    },
+    {
+     "id": "c-mix",
+     "type": "bullet",
+     "text": "文字はパレット・背景は自由",
+     "color": "purple"
+    },
+    {
+     "id": "c-rich",
+     "type": "todo",
+     "text": "",
+     "html": "<b>色つきの</b>書式",
+     "checked": true,
+     "color": "brown"
+    },
+    {
+     "id": "t-off",
+     "type": "todo",
+     "text": "未",
+     "checked": false
+    },
+    {
+     "id": "n1",
+     "type": "numbered",
+     "text": "一",
+     "listStyle": "alpha"
+    },
+    {
+     "id": "n1p",
+     "type": "paragraph",
+     "text": "一の子",
+     "indent": 1
+    },
+    {
+     "id": "n2",
+     "type": "numbered",
+     "text": "二",
+     "listStyle": "alpha"
+    },
+    {
+     "id": "n2a",
+     "type": "numbered",
+     "text": "二の一",
+     "indent": 1,
+     "listStyle": "roman"
+    },
+    {
+     "id": "n2b",
+     "type": "numbered",
+     "text": "二の二",
+     "indent": 1,
+     "listStyle": "roman"
+    },
+    {
+     "id": "n3",
+     "type": "numbered",
+     "text": "三",
+     "listStyle": "alpha"
+    },
+    {
+     "id": "sep",
+     "type": "divider",
+     "text": ""
+    },
+    {
+     "id": "m1",
+     "type": "numbered",
+     "text": "別の続き",
+     "listStyle": "decimal"
+    },
+    {
+     "id": "m1a",
+     "type": "numbered",
+     "text": "入れ子",
+     "indent": 1,
+     "listStyle": "nested"
+    },
+    {
+     "id": "s0",
+     "type": "toggle",
+     "text": "トグル(閉じる)",
+     "open": false,
+     "color": "orange"
+    },
+    {
+     "id": "s1",
+     "type": "paragraph",
+     "text": "3段飛ばした子",
+     "indent": 4
+    },
+    {
+     "id": "s2",
+     "type": "bullet",
+     "text": "飛ばした子の兄弟",
+     "indent": 1
+    },
+    {
+     "id": "s3",
+     "type": "bullet",
+     "text": "孫",
+     "indent": 2
+    },
+    {
+     "id": "s4",
+     "type": "bullet",
+     "text": "ひ孫(1段飛ばし)",
+     "indent": 4
+    },
+    {
+     "id": "q1",
+     "type": "quote",
+     "text": "",
+     "html": "引用の<i>書式</i>"
+    },
+    {
+     "id": "cl1",
+     "type": "callout",
+     "text": "",
+     "html": "呼び出しの<b>書式</b>",
+     "icon": "⚠️",
+     "color": "red"
+    },
+    {
+     "id": "cl2",
+     "type": "callout",
+     "text": "絵文字なし"
+    },
+    {
+     "id": "cl2c",
+     "type": "paragraph",
+     "text": "呼び出しの子",
+     "indent": 1
+    },
+    {
+     "id": "code1",
+     "type": "code",
+     "text": "const a = `x` + \"$$y$$\";\n  return a;",
+     "language": "javascript"
+    },
+    {
+     "id": "code2",
+     "type": "code",
+     "text": "plain <b>not html</b>"
+    },
+    {
+     "id": "math1",
+     "type": "math",
+     "text": "\\int_0^1 x^2\\,dx = \\frac{1}{3}"
+    },
+    {
+     "id": "pb",
+     "type": "pagebreak",
+     "text": ""
+    },
+    {
+     "id": "toc",
+     "type": "toc",
+     "text": ""
+    },
+    {
+     "id": "tbl-main",
+     "type": "table",
+     "text": "",
+     "caption": "網羅の表",
+     "tableHeader": true,
+     "tableHeaderColumn": true,
+     "tableColumnWidths": [
+      120,
+      90,
+      90,
+      140
+     ],
+     "tableRowHeights": [
+      40,
+      0,
+      0,
+      0,
+      0
+     ],
+     "viewHeight": 300,
+     "tableFilter": [
+      {
+       "column": 1,
+       "hide": [
+        "x"
+       ]
+      },
+      {
+       "column": 2,
+       "condition": {
+        "op": "between",
+        "value": "1",
+        "value2": "100"
+       }
+      }
+     ],
+     "tableFilterJoin": "or",
+     "tableGroupBy": {
+      "column": 3,
+      "collapsed": [
+       "B"
+      ]
+     },
+     "rows": [
+      [
+       {
+        "text": "名前",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "数",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "率",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "組",
+        "colSpan": 1,
+        "rowSpan": 1
+       }
+      ],
+      [
+       {
+        "text": "一",
+        "colSpan": 1,
+        "rowSpan": 1,
+        "color": "#c13f2f",
+        "background": "#fff1a8",
+        "align": "center"
+       },
+       {
+        "text": "1250000",
+        "colSpan": 1,
+        "rowSpan": 1,
+        "align": "right",
+        "numberFormat": {
+         "comma": true
+        }
+       },
+       {
+        "text": "0.5",
+        "colSpan": 1,
+        "rowSpan": 1,
+        "numberFormat": {
+         "percent": true,
+         "decimals": 1
+        }
+       },
+       {
+        "text": "A",
+        "colSpan": 1,
+        "rowSpan": 1,
+        "link": "https://example.com/"
+       }
+      ],
+      [
+       {
+        "text": "二",
+        "colSpan": 1,
+        "rowSpan": 1,
+        "color": "#12ab34",
+        "background": "#d9c8f5"
+       },
+       {
+        "text": "=B2*2",
+        "colSpan": 1,
+        "rowSpan": 1,
+        "align": "left"
+       },
+       {
+        "text": "2",
+        "colSpan": 2,
+        "rowSpan": 1
+       },
+       {
+        "text": "2",
+        "colSpan": 1,
+        "rowSpan": 1,
+        "covered": true
+       }
+      ],
+      [
+       {
+        "text": "三",
+        "colSpan": 1,
+        "rowSpan": 2,
+        "link": "#page-P2"
+       },
+       {
+        "text": "3",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "3",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "B",
+        "colSpan": 1,
+        "rowSpan": 1
+       }
+      ],
+      [
+       {
+        "text": "三",
+        "colSpan": 1,
+        "rowSpan": 1,
+        "covered": true,
+        "link": "#page-P2"
+       },
+       {
+        "text": "4",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "4",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "B",
+        "colSpan": 1,
+        "rowSpan": 1
+       }
+      ]
+     ]
+    },
+    {
+     "id": "tbl-db",
+     "type": "table",
+     "text": "",
+     "tableHeader": true,
+     "rows": [
+      [
+       {
+        "text": "text",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "number",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "date",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "select",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "multi",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "status",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "check",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "url",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "email",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "phone",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "link",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "file",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "created",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "edited",
+        "colSpan": 1,
+        "rowSpan": 1
+       }
+      ],
+      [
+       {
+        "text": "",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "3",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "2026-11-01",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "高",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "a, b",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "完了",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "✓",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "https://example.com/",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "a@example.com",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "03-0000-0000",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "子ページ",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "",
+        "colSpan": 1,
+        "rowSpan": 1
+       },
+       {
+        "text": "",
+        "colSpan": 1,
+        "rowSpan": 1
+       }
+      ]
+     ],
+     "database": {
+      "headerBefore": true,
+      "columns": [
+       {
+        "type": "text"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "date"
+       },
+       {
+        "type": "select"
+       },
+       {
+        "type": "multi"
+       },
+       {
+        "type": "status"
+       },
+       {
+        "type": "check"
+       },
+       {
+        "type": "url"
+       },
+       {
+        "type": "email"
+       },
+       {
+        "type": "phone"
+       },
+       {
+        "type": "link"
+       },
+       {
+        "type": "file"
+       },
+       {
+        "type": "created"
+       },
+       {
+        "type": "edited"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch1",
+     "type": "chart",
+     "text": "table(id=\"tbl-main\")\nplot(B2:B5, C2:C5, label=\"数\")\ntitle(\"網羅のグラフ\")",
+     "caption": "網羅のグラフの題名"
+    },
+    {
+     "id": "mm1",
+     "type": "mermaid",
+     "text": "graph TD\n  A[始め] --> B[終わり]",
+     "caption": "網羅の図"
+    },
+    {
+     "id": "img1",
+     "type": "attachment",
+     "text": "",
+     "attachmentId": "att-img",
+     "imageWidth": 320,
+     "imageAlign": "center",
+     "caption": "画像の題名"
+    },
+    {
+     "id": "img2",
+     "type": "attachment",
+     "text": "",
+     "attachmentId": "att-img",
+     "imageAlign": "right"
+    },
+    {
+     "id": "file1",
+     "type": "attachment",
+     "text": "",
+     "attachmentId": "att-csv",
+     "attachmentView": "file"
+    },
+    {
+     "id": "pdf1",
+     "type": "attachment",
+     "text": "",
+     "attachmentId": "att-pdf",
+     "attachmentView": "read",
+     "viewHeight": 500
+    },
+    {
+     "id": "col-a1",
+     "type": "paragraph",
+     "text": "左の列",
+     "columnGroup": "cg1",
+     "columnIndex": 0,
+     "columnWidth": 1
+    },
+    {
+     "id": "col-a2",
+     "type": "bullet",
+     "text": "左の子",
+     "indent": 1,
+     "columnGroup": "cg1",
+     "columnIndex": 0,
+     "columnWidth": 1,
+     "color": "green"
+    },
+    {
+     "id": "col-b1",
+     "type": "heading3",
+     "text": "右の列",
+     "columnGroup": "cg1",
+     "columnIndex": 1,
+     "columnWidth": 2
+    },
+    {
+     "id": "col-b2",
+     "type": "paragraph",
+     "text": "右の飛ばした子",
+     "indent": 3,
+     "columnGroup": "cg1",
+     "columnIndex": 1,
+     "columnWidth": 2
+    },
+    {
+     "id": "tg",
+     "type": "toggle",
+     "text": "段組みを持つトグル"
+    },
+    {
+     "id": "col-c1",
+     "type": "paragraph",
+     "text": "トグルの中の左",
+     "indent": 1,
+     "columnGroup": "cg2",
+     "columnIndex": 0,
+     "columnWidth": 1
+    },
+    {
+     "id": "col-d1",
+     "type": "numbered",
+     "text": "トグルの中の右",
+     "indent": 1,
+     "columnGroup": "cg2",
+     "columnIndex": 1,
+     "columnWidth": 1,
+     "listStyle": "roman"
+    },
+    {
+     "id": "col-d2",
+     "type": "numbered",
+     "text": "右の二",
+     "indent": 1,
+     "columnGroup": "cg2",
+     "columnIndex": 1,
+     "columnWidth": 1,
+     "listStyle": "roman"
+    },
+    {
+     "id": "after-tg",
+     "type": "paragraph",
+     "text": "トグルの子(段組みの後ろ)",
+     "indent": 1
+    },
+    {
+     "id": "b-target",
+     "type": "paragraph",
+     "text": "ブロックへのリンクの行き先"
+    },
+    {
+     "id": "pl2",
+     "type": "page",
+     "text": "",
+     "pageId": "P2"
+    },
+    {
+     "id": "b-suggest",
+     "type": "paragraph",
+     "text": "提案で書き換える文"
+    },
+    {
+     "id": "b-suggest2",
+     "type": "paragraph",
+     "text": "提案で書き換える文(書式)"
+    },
+    {
+     "id": "b-delete",
+     "type": "paragraph",
+     "text": "提案で消すブロック"
+    },
+    {
+     "id": "b-deletec",
+     "type": "paragraph",
+     "text": "消すブロックの子",
+     "indent": 1
+    },
+    {
+     "id": "b-end",
+     "type": "paragraph",
+     "text": "最後"
+    }
+   ],
+   "icon": "🧪",
+   "cover": {
+    "attachmentId": "att-img",
+    "position": 30
+   }
+  },
+  {
+   "id": "P2",
+   "title": "子ページ",
+   "blocks": [
+    {
+     "id": "p2a",
+     "type": "paragraph",
+     "text": "子ページの本文"
+    },
+    {
+     "id": "pl3",
+     "type": "page",
+     "text": "",
+     "pageId": "P3"
+    }
+   ],
+   "icon": "📄"
+  },
+  {
+   "id": "P3",
+   "title": "孫ページ",
+   "blocks": [
+    {
+     "id": "p3a",
+     "type": "heading1",
+     "text": "孫ページ(ロック)"
+    },
+    {
+     "id": "p3b",
+     "type": "paragraph",
+     "text": "",
+     "html": "<u>孫</u>の本文"
+    }
+   ],
+   "locked": true
+  }
+ ],
+ "fonts": [
+  {
+   "id": "font-cover",
+   "family": "MPlusCodeFixture",
+   "attachmentId": "att-font"
+  }
+ ],
+ "attachments": [
+  {
+   "id": "att-img",
+   "name": "cover.png",
+   "mime": "image/png",
+   "size": 140,
+   "sha256": "ccec00bfa4359acb70f4d0b6b5553efafe7c71a804ad96ce99151f47a96c089a",
+   "encoding": "base64-chunks",
+   "chunkSize": 65536
+  },
+  {
+   "id": "att-csv",
+   "name": "data.csv",
+   "mime": "text/csv",
+   "size": 8,
+   "sha256": "492d5ea496056f1a6a6592241032fab764c321596317930b4fa0e1e8bc3b7470",
+   "encoding": "base64-chunks",
+   "chunkSize": 65536
+  },
+  {
+   "id": "att-pdf",
+   "name": "doc.pdf",
+   "mime": "application/pdf",
+   "size": 15,
+   "sha256": "14bcd090baf31edba64e9cbd8cdfc15f943344aa72cb3675ad8e91bfcbce03ad",
+   "encoding": "base64-chunks",
+   "chunkSize": 65536
+  },
+  {
+   "id": "att-font",
+   "name": "MPlusCodeFixture.woff2",
+   "mime": "font/woff2",
+   "size": 1140,
+   "sha256": "32d8d87cba655bffb0208ef0a88a62b66ef4a59f54ac445317f8896c3becf442",
+   "encoding": "base64-chunks",
+   "chunkSize": 65536
+  }
+ ],
+ "settings": {
+  "headingNumbers": true,
+  "fontStyle": "serif",
+  "smallText": true
+ },
+ "suggestions": [
+  {
+   "id": "sg1",
+   "author": {
+    "name": "AI",
+    "kind": "ai"
+   },
+   "title": "網羅の提案",
+   "reason": "全部の op",
+   "createdAt": "2026-10-28",
+   "changes": [
+    {
+     "id": "sg-t1",
+     "op": "setText",
+     "block": "b-suggest",
+     "text": "書き換えた文",
+     "before": "提案で書き換える文"
+    },
+    {
+     "id": "sg-t2",
+     "op": "setText",
+     "block": "b-suggest2",
+     "text": "書き換えた太字",
+     "before": "提案で書き換える文(書式)",
+     "html": "書き換えた<b>太字</b>",
+     "result": "partial",
+     "hunkResults": [
+      "accepted",
+      null
+     ]
+    },
+    {
+     "id": "sg-c1",
+     "op": "setCell",
+     "block": "tbl-main",
+     "row": 1,
+     "col": 0,
+     "text": "壱",
+     "before": "一",
+     "result": "rejected"
+    },
+    {
+     "id": "sg-i1",
+     "op": "insertBlock",
+     "item": {
+      "id": "sg-new",
+      "type": "callout",
+      "text": "足すブロック",
+      "icon": "💡",
+      "color": "blue"
+     },
+     "after": "b-end"
+    },
+    {
+     "id": "sg-i2",
+     "op": "insertBlock",
+     "item": {
+      "id": "sg-new2",
+      "type": "paragraph",
+      "text": "最初の子",
+      "html": "最初の<i>子</i>"
+     },
+     "after": null
+    },
+    {
+     "id": "sg-i3",
+     "op": "insertBlock",
+     "item": {
+      "id": "sg-new3",
+      "type": "paragraph",
+      "text": "ページの頭"
+     },
+     "after": null,
+     "page": "P2",
+     "result": "accepted",
+     "insertedId": "sg-new3"
+    },
+    {
+     "id": "sg-d1",
+     "op": "deleteBlock",
+     "block": "b-delete"
+    }
+   ]
+  },
+  {
+   "id": "sg2",
+   "author": {
+    "name": "人",
+    "kind": "human"
+   },
+   "title": "済んだ提案",
+   "reason": "",
+   "createdAt": "2026-10-27",
+   "status": "done",
+   "changes": [
+    {
+     "id": "sg2-t",
+     "op": "setText",
+     "block": "b-end",
+     "text": "最後(済)",
+     "before": "最後",
+     "result": "accepted"
+    }
+   ]
+  }
+ ],
+ "trash": [
+  {
+   "id": "tr1",
+   "deletedAt": "2026-10-26T09:00:00.000Z",
+   "index": 2,
+   "page": {
+    "id": "P-old",
+    "title": "消したページ",
+    "blocks": [
+     {
+      "id": "o1",
+      "type": "paragraph",
+      "text": "",
+      "html": "ゴミ箱の<b>書式</b>",
+      "color": "red"
+     },
+     {
+      "id": "o2",
+      "type": "bullet",
+      "text": "ゴミ箱の子",
+      "indent": 1
+     }
+    ],
+    "locked": true,
+    "icon": "🗑️",
+    "cover": {
+     "attachmentId": "att-img",
+     "position": 70
+    }
+   },
+   "links": [
+    {
+     "pageId": "P1",
+     "afterId": "b-target",
+     "block": {
+      "id": "pl-old",
+      "type": "page",
+      "text": "",
+      "pageId": "P-old"
+     }
+    }
+   ],
+   "cells": [
+    {
+     "pageId": "P1",
+     "blockId": "tbl-main",
+     "row": 3,
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "tr2",
+   "deletedAt": "2026-10-27T09:00:00.000Z",
+   "page": {
+    "id": "P-old2",
+    "title": "列の中から消したページ",
+    "blocks": [
+     {
+      "id": "o3",
+      "type": "toggle",
+      "text": "閉じたトグル",
+      "open": false
+     },
+     {
+      "id": "o4",
+      "type": "paragraph",
+      "text": "中",
+      "indent": 1
+     }
+    ]
+   },
+   "links": [
+    {
+     "pageId": "P1",
+     "afterId": "col-a2",
+     "block": {
+      "id": "pl-old2",
+      "type": "page",
+      "text": "",
+      "pageId": "P-old2",
+      "indent": 1,
+      "columnGroup": "cg1",
+      "columnIndex": 0,
+      "columnWidth": 1
+     }
+    }
+   ],
+   "cells": []
+  }
+ ],
+ "formatVersion": "1.0"
+}

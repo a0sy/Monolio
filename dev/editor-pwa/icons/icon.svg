@@ -1,0 +1,10 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) woodenCaliper -->
+<!-- Monolio のアプリのアイコン(<M>。Issue #284)。各サイズの PNG・ico・icns は scripts/build-icons.mjs で作る -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#0f766e"/>
+  <g transform="translate(256 256) scale(.86) translate(-256 -256)">
+    <path d="M112 164L44 256l68 92M400 164l68 92-68 92" fill="none" stroke="#a3cfca" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M164 356V156l92 108 92-108v200" fill="none" stroke="#ffffff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

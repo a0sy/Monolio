@@ -1,0 +1,2069 @@
+<!doctype html>
+<!--
+Monolio document (SingleHtmlTechnicalDocument 1.0, saved by Monolio 1.0.0)
+File layout:
+1. The JSON right below (script element with id "document-manifest") is the document itself: pages, blocks, text, tables (formulas), diagram sources, TeX. "derived" holds display values computed from it (table results, table/figure numbers, heading numbers).
+2. Everything after it renders the same content for viewing in a browser (styles, HTML, diagram pictures, attachment data). Monolio reads only the JSON; the rendered part is rebuilt on save.
+3. "suggestions" in the JSON holds proposed changes awaiting review; they are not applied to "pages".
+4. "trash" in the JSON holds deleted pages that can be restored in Monolio; they are not part of the document and are not shown.
+Format and editing guide: https://woodencaliper.github.io/Monolio/format/
+License: the scripts and styles in this file come from Monolio, free software under GPL-3.0-or-later (Copyright (C) woodenCaliper). The document content itself is the author's own and is not covered by that license. License texts and source: https://github.com/woodenCaliper/Monolio
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Monolio 1.0.0">
+<title>網羅の文書</title>
+<script type="application/vnd.single-html-doc.manifest+json" id="document-manifest">
+{
+  "format": "SingleHtmlTechnicalDocument",
+  "formatVersion": "1.0",
+  "generator": "Monolio 1.0.0",
+  "title": "網羅の文書",
+  "createdAt": "2026-10-28T16:25:09.642Z",
+  "integrity": {
+    "algorithm": "SHA-256",
+    "scope": "attachments"
+  },
+  "pages": [
+    {
+      "id": "P1",
+      "title": "網羅の文書",
+      "blocks": [
+        {
+          "id": "h1",
+          "type": "heading1",
+          "text": "見出し1",
+          "color": "blue",
+          "derived": {
+            "number": "1"
+          }
+        },
+        {
+          "id": "h2",
+          "type": "heading2",
+          "text": "見出し2",
+          "color": "gray_background",
+          "derived": {
+            "number": "1.1"
+          }
+        },
+        {
+          "id": "h3",
+          "type": "heading3",
+          "text": "見出し3",
+          "derived": {
+            "number": "1.1.1"
+          }
+        },
+        {
+          "id": "h4",
+          "type": "heading4",
+          "text": "見出し4"
+        },
+        {
+          "id": "h5",
+          "type": "heading5",
+          "text": "見出し5"
+        },
+        {
+          "id": "th1",
+          "type": "toggleHeading1",
+          "text": "トグル見出し1",
+          "open": false,
+          "derived": {
+            "number": "2"
+          }
+        },
+        {
+          "id": "th1c",
+          "type": "paragraph",
+          "text": "トグル見出し1の子",
+          "indent": 1
+        },
+        {
+          "id": "th2",
+          "type": "toggleHeading2",
+          "text": "トグル見出し2",
+          "derived": {
+            "number": "2.1"
+          }
+        },
+        {
+          "id": "th3",
+          "type": "toggleHeading3",
+          "text": "トグル見出し3",
+          "derived": {
+            "number": "2.1.1"
+          }
+        },
+        {
+          "id": "th4",
+          "type": "toggleHeading4",
+          "text": "トグル見出し4",
+          "open": false
+        },
+        {
+          "id": "th5",
+          "type": "toggleHeading5",
+          "text": "トグル見出し5"
+        },
+        {
+          "id": "b-rich",
+          "type": "paragraph",
+          "text": "",
+          "html": "\u003cb>太字\u003c/b>と\u003cstrong>強調\u003c/strong>と\u003ci>斜体\u003c/i>と\u003cem>強調斜体\u003c/em>と\u003cu>下線\u003c/u>と\u003cs>取消\u003c/s>と\u003cstrike>取消2\u003c/strike>と\u003cdel>取消3\u003c/del>と\u003cspan style=\"color: #c13f2f;\">赤\u003c/span>と\u003cspan style=\"color: #12ab34;\">自由な緑\u003c/span>と\u003cspan style=\"background-color: #fff1a8;\">黄の地\u003c/span>と\u003cspan style=\"background-color: #d9c8f5;\">自由な地\u003c/span>と\u003cspan style=\"color: #0b6bcb; background-color: #fde8e5; font-size: 20px;\">青・赤の地・20px\u003c/span>と\u003cspan style=\"font-family: &quot;Hiragino Mincho ProN&quot;, &quot;Yu Mincho&quot;, YuMincho, &quot;MS PMincho&quot;, serif;\">明朝\u003c/span>と\u003cspan style=\"font-family: ui-monospace, SFMono-Regular, Consolas, &quot;Courier New&quot;, monospace;\">等幅\u003c/span>と\u003cfont face=\"MPlusCodeFixture\">埋め込み書体\u003c/font>と\u003cfont color=\"#7651a8\">font の色\u003c/font>と\u003ca href=\"https://example.com/x\">リンク\u003cb>太字のリンク\u003c/b>\u003c/a>と\u003ca href=\"#page-P2\">文書の中へのリンク\u003c/a>と\u003ccode class=\"inline-code\" data-code=\"a+b\">a+b\u003c/code>と\u003cspan class=\"inline-math\" data-tex=\"x^2\">\u003c/span>と\u003cspan class=\"figure-ref\" data-ref=\"tbl-main\">表1\u003c/span>と\u003cspan class=\"figure-ref\" data-ref=\"b-target\" data-ref-kind=\"block\">行き先\u003c/span>と\u003cspan class=\"figure-ref\" data-ref=\"P2\">子ページ\u003c/span>と\u003cspan class=\"date-mention\" data-date=\"2026-11-30\">2026年11月30日\u003c/span>と\u003cbr>と\u003cb>\u003ci>\u003cu>\u003cs>四重\u003c/s>\u003c/u>\u003c/i>\u003c/b>と\u003cb>\u003cspan class=\"date-mention\" data-date=\"2027-01-02\">2027年1月2日\u003c/span>\u003c/b>と\u003cspan style=\"color: #c13f2f;\">\u003cspan class=\"figure-ref\" data-ref=\"ch1\">図1\u003c/span>\u003c/span>と\u003cb>\u003ccode class=\"inline-code\" data-code=\"bold()\">bold()\u003c/code>\u003c/b>と\u003ca href=\"https://example.com/c\">\u003ccode class=\"inline-code\" data-code=\"link()\">link()\u003c/code>\u003cspan class=\"inline-math\" data-tex=\"y\">\u003c/span>\u003c/a>"
+        },
+        {
+          "id": "c-fg",
+          "type": "paragraph",
+          "text": "文字色だけ",
+          "color": "red"
+        },
+        {
+          "id": "c-bg",
+          "type": "paragraph",
+          "text": "背景だけ",
+          "color": "yellow_background"
+        },
+        {
+          "id": "c-both",
+          "type": "paragraph",
+          "text": "両方(パレット)",
+          "color": "red"
+        },
+        {
+          "id": "c-free",
+          "type": "quote",
+          "text": "両方(自由な色)"
+        },
+        {
+          "id": "c-mix",
+          "type": "bullet",
+          "text": "文字はパレット・背景は自由",
+          "color": "purple"
+        },
+        {
+          "id": "c-rich",
+          "type": "todo",
+          "text": "",
+          "html": "\u003cb>色つきの\u003c/b>書式",
+          "checked": true,
+          "color": "brown"
+        },
+        {
+          "id": "t-off",
+          "type": "todo",
+          "text": "未",
+          "checked": false
+        },
+        {
+          "id": "n1",
+          "type": "numbered",
+          "text": "一",
+          "listStyle": "alpha"
+        },
+        {
+          "id": "n1p",
+          "type": "paragraph",
+          "text": "一の子",
+          "indent": 1
+        },
+        {
+          "id": "n2",
+          "type": "numbered",
+          "text": "二",
+          "listStyle": "alpha"
+        },
+        {
+          "id": "n2a",
+          "type": "numbered",
+          "text": "二の一",
+          "indent": 1,
+          "listStyle": "roman"
+        },
+        {
+          "id": "n2b",
+          "type": "numbered",
+          "text": "二の二",
+          "indent": 1,
+          "listStyle": "roman"
+        },
+        {
+          "id": "n3",
+          "type": "numbered",
+          "text": "三",
+          "listStyle": "alpha"
+        },
+        {
+          "id": "sep",
+          "type": "divider",
+          "text": ""
+        },
+        {
+          "id": "m1",
+          "type": "numbered",
+          "text": "別の続き",
+          "listStyle": "decimal"
+        },
+        {
+          "id": "m1a",
+          "type": "numbered",
+          "text": "入れ子",
+          "indent": 1,
+          "listStyle": "nested"
+        },
+        {
+          "id": "s0",
+          "type": "toggle",
+          "text": "トグル(閉じる)",
+          "open": false,
+          "color": "orange"
+        },
+        {
+          "id": "s1",
+          "type": "paragraph",
+          "text": "3段飛ばした子",
+          "indent": 4
+        },
+        {
+          "id": "s2",
+          "type": "bullet",
+          "text": "飛ばした子の兄弟",
+          "indent": 1
+        },
+        {
+          "id": "s3",
+          "type": "bullet",
+          "text": "孫",
+          "indent": 2
+        },
+        {
+          "id": "s4",
+          "type": "bullet",
+          "text": "ひ孫(1段飛ばし)",
+          "indent": 4
+        },
+        {
+          "id": "q1",
+          "type": "quote",
+          "text": "",
+          "html": "引用の\u003ci>書式\u003c/i>"
+        },
+        {
+          "id": "cl1",
+          "type": "callout",
+          "text": "",
+          "html": "呼び出しの\u003cb>書式\u003c/b>",
+          "icon": "⚠️",
+          "color": "red"
+        },
+        {
+          "id": "cl2",
+          "type": "callout",
+          "text": "絵文字なし"
+        },
+        {
+          "id": "cl2c",
+          "type": "paragraph",
+          "text": "呼び出しの子",
+          "indent": 1
+        },
+        {
+          "id": "code1",
+          "type": "code",
+          "text": "const a = `x` + \"$$y$$\";\n  return a;",
+          "language": "javascript"
+        },
+        {
+          "id": "code2",
+          "type": "code",
+          "text": "plain \u003cb>not html\u003c/b>"
+        },
+        {
+          "id": "math1",
+          "type": "math",
+          "text": "\\int_0^1 x^2\\,dx = \\frac{1}{3}"
+        },
+        {
+          "id": "pb",
+          "type": "pagebreak",
+          "text": ""
+        },
+        {
+          "id": "toc",
+          "type": "toc",
+          "text": ""
+        },
+        {
+          "id": "tbl-main",
+          "type": "table",
+          "text": "",
+          "caption": "網羅の表",
+          "tableHeader": true,
+          "tableHeaderColumn": true,
+          "tableColumnWidths": [
+            120,
+            90,
+            90,
+            140
+          ],
+          "tableRowHeights": [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          "viewHeight": 300,
+          "tableFilter": [
+            {
+              "column": 1,
+              "hide": [
+                "x"
+              ]
+            },
+            {
+              "column": 2,
+              "condition": {
+                "op": "between",
+                "value": "1",
+                "value2": "100"
+              }
+            }
+          ],
+          "tableFilterJoin": "or",
+          "tableGroupBy": {
+            "column": 3,
+            "collapsed": [
+              "B"
+            ]
+          },
+          "rows": [
+            [
+              {
+                "text": "名前",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "数",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "率",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "組",
+                "colSpan": 1,
+                "rowSpan": 1
+              }
+            ],
+            [
+              {
+                "text": "一",
+                "colSpan": 1,
+                "rowSpan": 1,
+                "color": "#c13f2f",
+                "background": "#fff1a8",
+                "align": "center"
+              },
+              {
+                "text": "1250000",
+                "colSpan": 1,
+                "rowSpan": 1,
+                "align": "right",
+                "numberFormat": {
+                  "comma": true
+                }
+              },
+              {
+                "text": "0.5",
+                "colSpan": 1,
+                "rowSpan": 1,
+                "numberFormat": {
+                  "percent": true,
+                  "decimals": 1
+                }
+              },
+              {
+                "text": "A",
+                "colSpan": 1,
+                "rowSpan": 1,
+                "link": "https://example.com/"
+              }
+            ],
+            [
+              {
+                "text": "二",
+                "colSpan": 1,
+                "rowSpan": 1,
+                "color": "#12ab34",
+                "background": "#d9c8f5"
+              },
+              {
+                "text": "=B2*2",
+                "colSpan": 1,
+                "rowSpan": 1,
+                "align": "left"
+              },
+              {
+                "text": "2",
+                "colSpan": 2,
+                "rowSpan": 1
+              },
+              {
+                "text": "2",
+                "colSpan": 1,
+                "rowSpan": 1,
+                "covered": true
+              }
+            ],
+            [
+              {
+                "text": "三",
+                "colSpan": 1,
+                "rowSpan": 2,
+                "link": "#page-P2"
+              },
+              {
+                "text": "3",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "3",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "B",
+                "colSpan": 1,
+                "rowSpan": 1
+              }
+            ],
+            [
+              {
+                "text": "三",
+                "colSpan": 1,
+                "rowSpan": 1,
+                "covered": true,
+                "link": "#page-P2"
+              },
+              {
+                "text": "4",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "4",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "B",
+                "colSpan": 1,
+                "rowSpan": 1
+              }
+            ]
+          ],
+          "derived": {
+            "label": "表1"
+          }
+        },
+        {
+          "id": "tbl-db",
+          "type": "table",
+          "text": "",
+          "tableHeader": true,
+          "rows": [
+            [
+              {
+                "text": "text",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "number",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "date",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "select",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "multi",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "status",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "check",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "url",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "email",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "phone",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "link",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "file",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "created",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "edited",
+                "colSpan": 1,
+                "rowSpan": 1
+              }
+            ],
+            [
+              {
+                "text": "",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "3",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "2026-11-01",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "高",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "a, b",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "完了",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "✓",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "https://example.com/",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "a@example.com",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "03-0000-0000",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "子ページ",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "",
+                "colSpan": 1,
+                "rowSpan": 1
+              },
+              {
+                "text": "",
+                "colSpan": 1,
+                "rowSpan": 1
+              }
+            ]
+          ],
+          "database": {
+            "headerBefore": true,
+            "columns": [
+              {
+                "type": "text"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "date"
+              },
+              {
+                "type": "select"
+              },
+              {
+                "type": "multi"
+              },
+              {
+                "type": "status"
+              },
+              {
+                "type": "check"
+              },
+              {
+                "type": "url"
+              },
+              {
+                "type": "email"
+              },
+              {
+                "type": "phone"
+              },
+              {
+                "type": "link"
+              },
+              {
+                "type": "file"
+              },
+              {
+                "type": "created"
+              },
+              {
+                "type": "edited"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ch1",
+          "type": "chart",
+          "text": "table(id=\"tbl-main\")\nplot(B2:B5, C2:C5, label=\"数\")\ntitle(\"網羅のグラフ\")",
+          "caption": "網羅のグラフの題名",
+          "derived": {
+            "label": "図1"
+          }
+        },
+        {
+          "id": "mm1",
+          "type": "mermaid",
+          "text": "graph TD\n  A[始め] --> B[終わり]",
+          "caption": "網羅の図",
+          "derived": {
+            "label": "図2"
+          }
+        },
+        {
+          "id": "img1",
+          "type": "attachment",
+          "text": "",
+          "attachmentId": "att-img",
+          "imageWidth": 320,
+          "imageAlign": "center",
+          "caption": "画像の題名",
+          "derived": {
+            "label": "図3"
+          }
+        },
+        {
+          "id": "img2",
+          "type": "attachment",
+          "text": "",
+          "attachmentId": "att-img",
+          "imageAlign": "right"
+        },
+        {
+          "id": "file1",
+          "type": "attachment",
+          "text": "",
+          "attachmentId": "att-csv",
+          "attachmentView": "file"
+        },
+        {
+          "id": "pdf1",
+          "type": "attachment",
+          "text": "",
+          "attachmentId": "att-pdf",
+          "attachmentView": "read",
+          "viewHeight": 500
+        },
+        {
+          "id": "col-a1",
+          "type": "paragraph",
+          "text": "左の列",
+          "columnGroup": "cg1",
+          "columnIndex": 0,
+          "columnWidth": 1
+        },
+        {
+          "id": "col-a2",
+          "type": "bullet",
+          "text": "左の子",
+          "indent": 1,
+          "columnGroup": "cg1",
+          "columnIndex": 0,
+          "columnWidth": 1,
+          "color": "green"
+        },
+        {
+          "id": "col-b1",
+          "type": "heading3",
+          "text": "右の列",
+          "columnGroup": "cg1",
+          "columnIndex": 1,
+          "columnWidth": 2,
+          "derived": {
+            "number": "2.1.2"
+          }
+        },
+        {
+          "id": "col-b2",
+          "type": "paragraph",
+          "text": "右の飛ばした子",
+          "indent": 3,
+          "columnGroup": "cg1",
+          "columnIndex": 1,
+          "columnWidth": 2
+        },
+        {
+          "id": "tg",
+          "type": "toggle",
+          "text": "段組みを持つトグル"
+        },
+        {
+          "id": "col-c1",
+          "type": "paragraph",
+          "text": "トグルの中の左",
+          "indent": 1,
+          "columnGroup": "cg2",
+          "columnIndex": 0,
+          "columnWidth": 1
+        },
+        {
+          "id": "col-d1",
+          "type": "numbered",
+          "text": "トグルの中の右",
+          "indent": 1,
+          "columnGroup": "cg2",
+          "columnIndex": 1,
+          "columnWidth": 1,
+          "listStyle": "roman"
+        },
+        {
+          "id": "col-d2",
+          "type": "numbered",
+          "text": "右の二",
+          "indent": 1,
+          "columnGroup": "cg2",
+          "columnIndex": 1,
+          "columnWidth": 1,
+          "listStyle": "roman"
+        },
+        {
+          "id": "after-tg",
+          "type": "paragraph",
+          "text": "トグルの子(段組みの後ろ)",
+          "indent": 1
+        },
+        {
+          "id": "b-target",
+          "type": "paragraph",
+          "text": "ブロックへのリンクの行き先"
+        },
+        {
+          "id": "pl2",
+          "type": "page",
+          "text": "",
+          "pageId": "P2"
+        },
+        {
+          "id": "b-suggest",
+          "type": "paragraph",
+          "text": "提案で書き換える文"
+        },
+        {
+          "id": "b-suggest2",
+          "type": "paragraph",
+          "text": "提案で書き換える文(書式)"
+        },
+        {
+          "id": "b-delete",
+          "type": "paragraph",
+          "text": "提案で消すブロック"
+        },
+        {
+          "id": "b-deletec",
+          "type": "paragraph",
+          "text": "消すブロックの子",
+          "indent": 1
+        },
+        {
+          "id": "b-end",
+          "type": "paragraph",
+          "text": "最後"
+        }
+      ],
+      "icon": "🧪",
+      "cover": {
+        "attachmentId": "att-img",
+        "position": 30
+      }
+    },
+    {
+      "id": "P2",
+      "title": "子ページ",
+      "blocks": [
+        {
+          "id": "p2a",
+          "type": "paragraph",
+          "text": "子ページの本文"
+        },
+        {
+          "id": "pl3",
+          "type": "page",
+          "text": "",
+          "pageId": "P3"
+        }
+      ],
+      "icon": "📄"
+    },
+    {
+      "id": "P3",
+      "title": "孫ページ",
+      "blocks": [
+        {
+          "id": "p3a",
+          "type": "heading1",
+          "text": "孫ページ(ロック)",
+          "derived": {
+            "number": "3"
+          }
+        },
+        {
+          "id": "p3b",
+          "type": "paragraph",
+          "text": "",
+          "html": "\u003cu>孫\u003c/u>の本文"
+        }
+      ],
+      "locked": true
+    }
+  ],
+  "trash": [
+    {
+      "id": "tr1",
+      "deletedAt": "2026-10-26T09:00:00.000Z",
+      "index": 2,
+      "page": {
+        "id": "P-old",
+        "title": "消したページ",
+        "blocks": [
+          {
+            "id": "o1",
+            "type": "paragraph",
+            "text": "",
+            "html": "ゴミ箱の\u003cb>書式\u003c/b>",
+            "color": "red"
+          },
+          {
+            "id": "o2",
+            "type": "bullet",
+            "text": "ゴミ箱の子",
+            "indent": 1
+          }
+        ],
+        "locked": true,
+        "icon": "🗑️",
+        "cover": {
+          "attachmentId": "att-img",
+          "position": 70
+        }
+      },
+      "links": [
+        {
+          "pageId": "P1",
+          "afterId": "b-target",
+          "block": {
+            "id": "pl-old",
+            "type": "page",
+            "text": "",
+            "pageId": "P-old"
+          }
+        }
+      ],
+      "cells": [
+        {
+          "pageId": "P1",
+          "blockId": "tbl-main",
+          "row": 3,
+          "col": 3
+        }
+      ]
+    },
+    {
+      "id": "tr2",
+      "deletedAt": "2026-10-27T09:00:00.000Z",
+      "page": {
+        "id": "P-old2",
+        "title": "列の中から消したページ",
+        "blocks": [
+          {
+            "id": "o3",
+            "type": "toggle",
+            "text": "閉じたトグル",
+            "open": false
+          },
+          {
+            "id": "o4",
+            "type": "paragraph",
+            "text": "中",
+            "indent": 1
+          }
+        ]
+      },
+      "links": [
+        {
+          "pageId": "P1",
+          "afterId": "col-a2",
+          "block": {
+            "id": "pl-old2",
+            "type": "page",
+            "text": "",
+            "pageId": "P-old2",
+            "indent": 1,
+            "columnGroup": "cg1",
+            "columnIndex": 0,
+            "columnWidth": 1
+          }
+        }
+      ],
+      "cells": []
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "sg1",
+      "author": {
+        "name": "AI",
+        "kind": "ai"
+      },
+      "title": "網羅の提案",
+      "reason": "全部の op",
+      "createdAt": "2026-10-28",
+      "changes": [
+        {
+          "id": "sg-t1",
+          "op": "setText",
+          "block": "b-suggest",
+          "text": "書き換えた文",
+          "before": "提案で書き換える文"
+        },
+        {
+          "id": "sg-t2",
+          "op": "setText",
+          "block": "b-suggest2",
+          "text": "書き換えた太字",
+          "before": "提案で書き換える文(書式)",
+          "html": "書き換えた\u003cb>太字\u003c/b>",
+          "result": "partial",
+          "hunkResults": [
+            "accepted",
+            null
+          ]
+        },
+        {
+          "id": "sg-c1",
+          "op": "setCell",
+          "block": "tbl-main",
+          "row": 1,
+          "col": 0,
+          "text": "壱",
+          "before": "一",
+          "result": "rejected"
+        },
+        {
+          "id": "sg-i1",
+          "op": "insertBlock",
+          "item": {
+            "id": "sg-new",
+            "type": "callout",
+            "text": "足すブロック",
+            "icon": "💡",
+            "color": "blue"
+          },
+          "after": "b-end"
+        },
+        {
+          "id": "sg-i2",
+          "op": "insertBlock",
+          "item": {
+            "id": "sg-new2",
+            "type": "paragraph",
+            "text": "最初の子",
+            "html": "最初の\u003ci>子\u003c/i>"
+          },
+          "after": null
+        },
+        {
+          "id": "sg-i3",
+          "op": "insertBlock",
+          "item": {
+            "id": "sg-new3",
+            "type": "paragraph",
+            "text": "ページの頭"
+          },
+          "after": null,
+          "page": "P2",
+          "result": "accepted",
+          "insertedId": "sg-new3"
+        },
+        {
+          "id": "sg-d1",
+          "op": "deleteBlock",
+          "block": "b-delete"
+        }
+      ]
+    },
+    {
+      "id": "sg2",
+      "author": {
+        "name": "人",
+        "kind": "human"
+      },
+      "title": "済んだ提案",
+      "reason": "",
+      "createdAt": "2026-10-27",
+      "status": "done",
+      "changes": [
+        {
+          "id": "sg2-t",
+          "op": "setText",
+          "block": "b-end",
+          "text": "最後(済)",
+          "before": "最後",
+          "result": "accepted"
+        }
+      ]
+    }
+  ],
+  "fonts": [
+    {
+      "id": "font-cover",
+      "family": "MPlusCodeFixture",
+      "attachmentId": "att-font"
+    }
+  ],
+  "attachments": [
+    {
+      "id": "att-img",
+      "name": "cover.png",
+      "mime": "image/png",
+      "size": 140,
+      "sha256": "ccec00bfa4359acb70f4d0b6b5553efafe7c71a804ad96ce99151f47a96c089a",
+      "encoding": "base64-chunks",
+      "chunkSize": 65536
+    },
+    {
+      "id": "att-csv",
+      "name": "data.csv",
+      "mime": "text/csv",
+      "size": 8,
+      "sha256": "492d5ea496056f1a6a6592241032fab764c321596317930b4fa0e1e8bc3b7470",
+      "encoding": "base64-chunks",
+      "chunkSize": 65536
+    },
+    {
+      "id": "att-pdf",
+      "name": "doc.pdf",
+      "mime": "application/pdf",
+      "size": 15,
+      "sha256": "14bcd090baf31edba64e9cbd8cdfc15f943344aa72cb3675ad8e91bfcbce03ad",
+      "encoding": "base64-chunks",
+      "chunkSize": 65536
+    },
+    {
+      "id": "att-font",
+      "name": "MPlusCodeFixture.woff2",
+      "mime": "font/woff2",
+      "size": 1140,
+      "sha256": "32d8d87cba655bffb0208ef0a88a62b66ef4a59f54ac445317f8896c3becf442",
+      "encoding": "base64-chunks",
+      "chunkSize": 65536
+    }
+  ],
+  "settings": {
+    "headingNumbers": true,
+    "fontStyle": "serif",
+    "smallText": true
+  }
+}
+</script>
+<style>
+:root{--doc-ink:#202124;--doc-muted:#6b7078;--doc-accent:#0b6bcb;--doc-accent-soft:#e8f1fb;--doc-danger:#b9382b;--doc-ok:#12805c;--doc-warn:#a35f00;--doc-surface:#fff;--doc-on-accent:#fff;--doc-line:#dcdee3;--doc-soft:#f0f2f5;--doc-faint-line:#e7e9ed;--doc-rule:#b4b9c1;--doc-sep:#9aa0a6;--doc-title-band:#f1f2f4;--doc-title-band-line:#e2e4e8;--doc-link-underline:#c8cdd3;--doc-quote-ink:#42464d;--doc-inline-code-bg:#eef0f2;--doc-code-bg:#f1f3f4;--doc-toc-line:#e1e5e9;--doc-toc-accent:#a7b5c3;--doc-toc-bg:#f6f8fa;--doc-toc-title:#68737e;--doc-toc-title-line:#e4e8ec;--doc-toc-ink:#39414a;--doc-toc-hover:#e9eef3;--doc-formula-underline:#9aa8b6;--doc-invalid:#d39e00;--doc-chart-axis:#9aa3ad;--doc-media-bg:#f5f6f8;--doc-video-bg:#111;--doc-notice-line:#f0c36d;--doc-notice-bg:#fff8e6;--doc-notice-ink:#7a4b00;--doc-error-bg:#fdf3f2;--doc-error-line:#f0b5ad;--doc-flash:#fff1b8;--doc-placeholder-bg:#e9ebee;--doc-tag-orange-bg:#fde8c8;--doc-tag-orange-ink:#8a4b00;--doc-tag-gray-bg:#eceef1;--doc-tag-gray-ink:#4a4f57;--doc-tag-green-bg:#d8f0e0;--doc-tag-green-ink:#1d6b3a;--doc-tag-blue-bg:#dbe9fb;--doc-tag-blue-ink:#1a4f8f;--doc-tag-purple-bg:#ece0f8;--doc-tag-purple-ink:#5b2d8a;--doc-tag-red-bg:#fbe0de;--doc-tag-red-ink:#9a2c22;--doc-tag-yellow-bg:#f6efc4;--doc-tag-yellow-ink:#6b5a00;--doc-overlay:rgba(15,16,18,.92);--doc-overlay-panel:rgba(32,33,36,.94);--doc-overlay-line:rgba(255,255,255,.24);--doc-overlay-hover:rgba(255,255,255,.14);--doc-overlay-close-hover:#3c4043;--doc-overlay-frame:#c4c7cc;--doc-overlay-shadow:rgba(0,0,0,.35);--doc-overlay-hint:rgba(32,33,36,.78);--doc-pdf-viewer-bg:#525659;--doc-hover:rgba(0,0,0,.05);--doc-bar-bg:rgba(255,255,255,.94);--doc-shadow-faint:rgba(32,33,36,.04);--doc-shadow-soft:rgba(32,33,36,.06);--doc-shadow:rgba(32,33,36,.12);--doc-tok-keyword:#cf222e;--doc-tok-string:#0a3069;--doc-tok-comment:#636c76;--doc-tok-number:#0550ae;--doc-tok-function:#8250df;--doc-tok-tag:#116329;--doc-tok-attr:#0550ae;--doc-tok-meta:#953800;--doc-tok-variable:#953800;--doc-tok-heading:#0550ae;--doc-font:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;--doc-mono:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;--doc-font-size:15px;--doc-line-height:1.5;--doc-title-size:42px;--doc-title-line-height:1.15;--doc-title-weight:760;--doc-heading1-size:30px;--doc-heading1-line-height:1.22;--doc-heading1-weight:760;--doc-heading1-pad:14px;--doc-heading2-size:22px;--doc-heading2-line-height:1.3;--doc-heading2-weight:720;--doc-heading2-pad:10px;--doc-heading3-size:18px;--doc-heading3-line-height:1.35;--doc-heading3-weight:700;--doc-heading3-pad:8px;--doc-heading4-size:16px;--doc-heading4-line-height:1.4;--doc-heading4-weight:700;--doc-heading4-pad:6px;--doc-heading5-size:14px;--doc-heading5-line-height:1.45;--doc-heading5-weight:700;--doc-heading5-pad:4px;--doc-caption-size:14px;--doc-block-min-height:32px;--doc-block-pad:3px;--doc-block-gap:2px;--doc-indent:28px;--doc-marker-gap:4px;--doc-bullet-width:14px;--doc-todo-width:16px;--doc-toggle-width:24px;--doc-number-width:24px;--doc-tab-size:4em}@media(max-width:800px){:root{--doc-title-size:32px}}
+.inline-code{padding:1px 4px;border-radius:4px;background:var(--doc-inline-code-bg);color:var(--doc-danger);font-family:var(--doc-mono);font-size:.92em;font-weight:500;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.inline-math{padding:0 2px}.inline-math math{display:inline-block}.inline-math.math-error{border-radius:4px;background:var(--doc-error-bg);color:var(--doc-danger);font-family:var(--doc-mono);font-size:.92em}
+.figure-ref.is-missing{color:var(--doc-danger)}
+.figure-ref.is-page::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.18em;vertical-align:-.17em;background:currentColor;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 2.5h8.2l4.3 4.3v14.7H6z'/><path d='M14 2.5v4.5h4.5'/><path d='M9 12.5h6M9 16.5h6'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 2.5h8.2l4.3 4.3v14.7H6z'/><path d='M14 2.5v4.5h4.5'/><path d='M9 12.5h6M9 16.5h6'/></svg>") center/contain no-repeat}
+.chart-grid{stroke:var(--doc-line);stroke-width:1}.chart-axis{stroke:var(--doc-chart-axis);stroke-width:1}.chart-line{stroke-width:2}
+.chart-tick{font-size:10px;fill:var(--doc-muted)}.chart-title{font-size:13px;font-weight:700;fill:var(--doc-ink)}.chart-label{font-size:11px;fill:var(--doc-muted)}
+.chart-legend{font-size:11px;fill:var(--doc-ink)}.chart-value{font-size:10px;fill:var(--doc-ink)}.chart-value-inside{fill:var(--doc-on-accent)}.chart-message{font-size:12px;fill:var(--doc-muted)}
+.db-pill{display:inline-block;max-width:100%;padding:0 8px;border-radius:10px;line-height:22px;font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}.db-pill+.db-pill{margin-left:2px}
+.db-pill-0{background:var(--doc-tag-orange-bg);color:var(--doc-tag-orange-ink)}.db-pill-1{background:var(--doc-tag-gray-bg);color:var(--doc-tag-gray-ink)}.db-pill-2{background:var(--doc-tag-green-bg);color:var(--doc-tag-green-ink)}.db-pill-3{background:var(--doc-tag-blue-bg);color:var(--doc-tag-blue-ink)}.db-pill-4{background:var(--doc-tag-purple-bg);color:var(--doc-tag-purple-ink)}.db-pill-5{background:var(--doc-tag-red-bg);color:var(--doc-tag-red-ink)}.db-pill-6{background:var(--doc-tag-yellow-bg);color:var(--doc-tag-yellow-ink)}
+.db-status{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:0 9px 0 8px;border-radius:11px;line-height:22px;font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}.db-status::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.db-status-todo{background:var(--doc-tag-gray-bg);color:var(--doc-tag-gray-ink)}.db-status-doing{background:var(--doc-tag-blue-bg);color:var(--doc-tag-blue-ink)}.db-status-done{background:var(--doc-tag-green-bg);color:var(--doc-tag-green-ink)}
+.db-invalid{text-decoration:underline wavy var(--doc-invalid);text-underline-offset:3px}.db-time{color:var(--doc-muted);font-variant-numeric:tabular-nums}
+a.db-file::before,.db-file.is-missing::before{content:"📎";margin-right:4px;display:inline-block;text-decoration:none}.db-file.is-missing{color:var(--doc-muted);text-decoration:line-through}
+.db-check{display:inline-block;box-sizing:border-box;width:16px;height:16px;border:1.5px solid var(--doc-sep);border-radius:3px;vertical-align:-3px;position:relative}.db-check.is-on{background:var(--doc-accent);border-color:var(--doc-accent)}
+.db-check.is-on::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--doc-on-accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+a.db-link{color:var(--doc-accent);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+body{margin:0;color:var(--doc-ink);background:var(--doc-surface);font:var(--doc-font-size)/var(--doc-line-height) var(--doc-font)}
+main{--marker-line-center:14.25px;max-width:820px;margin:0 auto;padding:42px 28px 80px 72px}
+h1{font-size:var(--doc-title-size);line-height:var(--doc-title-line-height);font-weight:var(--doc-title-weight);overflow-wrap:anywhere;margin:0 0 26px -50px;padding-bottom:18px;background:var(--doc-title-band);box-shadow:0 0 0 100vmax var(--doc-title-band),0 1px 0 100vmax var(--doc-title-band-line);clip-path:inset(-80px -100vmax -1px -100vmax)}body{overflow-x:clip}h1.page-title{margin-top:48px}p.page-link a{color:inherit;text-decoration:underline;text-decoration-color:var(--doc-link-underline);text-underline-offset:3px}p.page-link.is-missing{color:var(--doc-muted)}
+p,li,details.toggle>summary{box-sizing:border-box;min-height:var(--doc-block-min-height);padding:var(--doc-block-pad) 0}
+p,ul,pre,h2,h3,h4,h5,h6,details.toggle{margin:0 0 var(--doc-block-gap)}
+h2,h3,h4,h5,h6{box-sizing:border-box;min-height:var(--doc-block-min-height);padding-bottom:var(--doc-block-pad)}
+h2{font-size:var(--doc-heading1-size);line-height:var(--doc-heading1-line-height);font-weight:var(--doc-heading1-weight);padding-top:var(--doc-heading1-pad)}
+h3{font-size:var(--doc-heading2-size);line-height:var(--doc-heading2-line-height);font-weight:var(--doc-heading2-weight);padding-top:var(--doc-heading2-pad)}
+h4{font-size:var(--doc-heading3-size);line-height:var(--doc-heading3-line-height);font-weight:var(--doc-heading3-weight);padding-top:var(--doc-heading3-pad)}
+h5{font-size:var(--doc-heading4-size);line-height:var(--doc-heading4-line-height);font-weight:var(--doc-heading4-weight);padding-top:var(--doc-heading4-pad)}
+h6{font-size:var(--doc-heading5-size);line-height:var(--doc-heading5-line-height);font-weight:var(--doc-heading5-weight);padding-top:var(--doc-heading5-pad)}
+h6{color:var(--doc-muted)}
+.quote{margin-left:-6px;border-left:3px solid var(--doc-line);padding-left:14px;color:var(--doc-quote-ink)}
+p,li,h2,h3,h4,h5,h6{white-space:pre-wrap;tab-size:var(--doc-tab-size);overflow-wrap:anywhere}
+details.toggle>summary{cursor:pointer;list-style:none;position:relative;padding-left:calc(var(--doc-toggle-width) + var(--doc-marker-gap))}details.toggle>summary::-webkit-details-marker{display:none}details.toggle>summary::before{content:"";position:absolute;left:1px;top:var(--marker-line-center);width:14px;height:14px;transform:translateY(-50%);background:var(--doc-muted);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23000%22%20stroke%3D%22none%22%20d%3D%22M0%201L10%206L0%2011Z%22%2F%3E%3C%2Fsvg%3E") left center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23000%22%20stroke%3D%22none%22%20d%3D%22M0%201L10%206L0%2011Z%22%2F%3E%3C%2Fsvg%3E") left center/contain no-repeat}details.toggle[open]>summary::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23000%22%20stroke%3D%22none%22%20d%3D%22M0%201H12L6%2011Z%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23000%22%20stroke%3D%22none%22%20d%3D%22M0%201H12L6%2011Z%22%2F%3E%3C%2Fsvg%3E")}details.toggle>summary:has(>h2)::before{top:32.3px}details.toggle>summary:has(>h3)::before{top:24.3px}details.toggle>summary:has(>h4)::before{top:20.15px}details.toggle>summary:has(>h5)::before{top:17.2px}details.toggle>summary:has(>h6)::before{top:14.15px}details.toggle>summary>*{display:inline;margin:0}details.toggle>summary>:is(h2,h3,h4,h5,h6){display:block;margin:0}details.toggle>summary:has(>:is(h2,h3,h4,h5,h6)){padding-top:0;padding-bottom:0;min-height:0}details.toggle>summary{margin-bottom:var(--doc-block-gap)}
+ul{padding-left:0;list-style:none}ul>li{position:relative;padding-left:calc(var(--doc-bullet-width) + var(--doc-marker-gap))}ul>li::before{content:"";position:absolute;left:0;top:var(--marker-line-center);width:8px;height:8px;border-radius:50%;transform:translateY(-50%);background:var(--doc-muted)}
+.toc{display:grid;gap:2px;margin:2px -6px;padding:10px;border:1px solid var(--doc-toc-line);border-left:3px solid var(--doc-toc-accent);border-radius:6px;background:var(--doc-toc-bg);box-shadow:0 1px 2px var(--doc-shadow-faint)}.toc .toc-title{margin-bottom:3px;padding:0 8px 8px;border-bottom:1px solid var(--doc-toc-title-line);color:var(--doc-toc-title);font-size:12px;font-weight:700;line-height:1.4}.toc a{display:flex;align-items:center;height:30px;padding:0 8px;border-radius:4px;color:var(--doc-toc-ink);text-decoration:none}.toc a:hover{background:var(--doc-toc-hover)}.toc a.toc-level-1{font-weight:650}.toc a.toc-level-2{padding-left:22px}.toc a.toc-level-3{padding-left:36px}.toc a.toc-level-4{padding-left:50px}.toc a.toc-level-5{padding-left:64px;color:var(--doc-muted)}
+.doc-columns{display:grid;column-gap:12px;align-items:start;margin:6px -6px 6px -50px}.doc-column{min-width:0;padding:0 10px 0 54px}.doc-column>:last-child{margin-bottom:0}
+.indent{margin-left:var(--doc-indent)}
+details.toggle>:not(summary){margin-left:calc(var(--doc-toggle-width) + var(--doc-marker-gap))}
+details.toggle>.indent{margin-left:calc(var(--doc-toggle-width) + var(--doc-marker-gap) + var(--doc-indent))}
+.numbered-item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--doc-marker-gap);align-items:start}.numbered-marker{min-width:var(--doc-number-width);color:var(--doc-muted);text-align:left;font-variant-numeric:tabular-nums;user-select:none}
+pre{margin:0 0 var(--doc-block-gap);background:var(--doc-code-bg);padding:10px 12px;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:inherit;font-family:var(--doc-mono)}
+hr{border:0;border-top:1px solid var(--doc-rule);margin:14px 0 21px}
+a.figure-ref{color:var(--doc-accent);text-decoration:none}a.figure-ref:hover{text-decoration:underline;text-underline-offset:3px}
+.doc-caption{box-sizing:border-box;min-height:var(--doc-block-min-height);margin:0 0 var(--doc-block-gap);padding:var(--doc-block-pad) 0;font-size:var(--doc-caption-size);line-height:1.5}.doc-caption-label{font-weight:700}
+.doc-caption-table{padding-top:18px}.doc-caption-table+table.doc-table{margin-top:7px}.doc-caption-figure{min-height:0;margin:0}
+.doc-chart-canvas+.doc-caption{margin-top:8px}.doc-chart:has(>.doc-caption){margin-bottom:2px}
+.image-attachment>.doc-caption{margin-top:7px}.image-attachment:has(>.doc-caption){margin-bottom:2px}
+table.doc-table{width:100%;border-collapse:collapse;margin:23px 0 5px;table-layout:fixed;background:var(--doc-surface)}
+table.doc-table-sized{width:auto}
+.doc-table-filter-note{margin:4px 0 0;color:var(--doc-muted);font-size:12px}
+.doc-table-scroll{max-width:100%;overflow-x:auto}.doc-caption-table+.doc-table-scroll>table.doc-table{margin-top:7px}
+@media print{.doc-table-scroll{overflow:visible}table.doc-table-sized{width:100%!important}table.doc-table-sized col{width:var(--doc-col-pct)!important}}
+.doc-table-view{overflow:auto;margin:23px 0 5px}.doc-caption-table+.doc-table-view{margin-top:7px}.doc-table-view>table.doc-table{margin:0!important}.doc-table-view thead td{position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--doc-line)}
+@media print{.doc-table-view{max-height:none!important;overflow:visible}.doc-table-view thead td{position:static;box-shadow:none}}
+table.doc-table td{border:1px solid var(--doc-line);padding:7px 9px;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+table.doc-table-header thead td{background:var(--doc-soft);font-weight:700}
+table.doc-table td.doc-th-col{background:var(--doc-soft);font-weight:700}
+table.doc-table td.doc-formula{text-decoration:underline dotted var(--doc-formula-underline);text-underline-offset:3px}
+table.doc-db td.db-col-number{text-align:right;font-variant-numeric:tabular-nums}table.doc-db td.db-col-check{text-align:center}
+tr.doc-group-head>td{padding:4px 8px;background:var(--doc-soft);font-weight:600}.doc-group-toggle{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;max-width:100%;min-height:32px;padding:2px 4px;border-radius:5px;cursor:pointer;font-weight:600;white-space:normal}
+.doc-group-toggle input{position:absolute;width:1px;height:1px;opacity:0}.doc-group-toggle:has(input:focus-visible){outline:2px solid var(--doc-accent);outline-offset:2px;border-radius:4px}
+.doc-group-arrow{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--doc-muted);transition:transform .12s}input:checked+.doc-group-arrow{transform:rotate(-90deg)}
+.doc-group-count{color:var(--doc-muted);font-weight:400;font-size:.9em}.table-group-empty{color:var(--doc-muted);font-weight:400}
+tbody.doc-group:has(>tr.doc-group-head input:checked)>tr:not(.doc-group-head){display:none}
+.doc-chart{margin:4px 0 6px}.doc-chart-canvas{margin-top:18px;padding:6px;border:1px solid var(--doc-line);border-radius:8px;background:var(--doc-surface);overflow-x:auto}
+.doc-chart svg{display:block;width:100%;max-width:660px;height:auto}
+.doc-mermaid-canvas svg{margin:0 auto}
+.doc-chart-source{margin:0}.doc-chart-source summary{cursor:pointer;color:var(--doc-muted);font-size:12px;line-height:24px}.doc-chart-source pre{margin:4px 0 0;padding:7px 9px;border:1px solid var(--doc-line);border-radius:7px;background:var(--doc-soft);font-family:var(--doc-mono);font-size:12px;overflow-x:auto}
+.doc-math{margin:6px -6px;padding:6px 8px;text-align:center;font-size:1.12em}
+.doc-math math{display:inline-block}
+pre.doc-math-source{margin:6px 0 0;padding:7px 9px;border:1px solid var(--doc-error-line);border-radius:7px;background:var(--doc-error-bg);color:var(--doc-danger);font-family:var(--doc-mono);font-size:12px;overflow-x:auto;text-align:left}
+.todo{position:relative;padding-left:calc(var(--doc-todo-width) + var(--doc-marker-gap))}.todo-mark{position:absolute;left:0;top:calc(var(--marker-line-center) - 8px);line-height:0;user-select:none}.todo-mark svg{display:block;width:16px;height:16px}.page-link-icon{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em}.page-link-icon svg{display:block;width:100%;height:100%}.todo.done{text-decoration:line-through;color:var(--doc-muted)}
+.attachment{border:1px solid var(--doc-line);border-radius:8px;background:var(--doc-surface);padding:10px 12px;margin:5px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.image-attachment{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:7px 0 13px}.image-attachment[data-align="center"]{align-items:center}.image-attachment[data-align="right"]{align-items:flex-end}.image-attachment img,.image-attachment video{display:block;box-sizing:border-box;width:var(--image-width,100%);height:auto;border:1px solid var(--doc-line);border-radius:7px;background:var(--doc-media-bg)}.image-attachment video{background:var(--doc-video-bg)}.video-unplayable{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--doc-notice-line);border-radius:8px;background:var(--doc-notice-bg);color:var(--doc-notice-ink);font-size:13px}.image-attachment.is-unplayable figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}.image-attachment figcaption{display:none}.image-attachment:hover figcaption,.image-attachment:focus-within figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+button{border:1px solid var(--doc-accent);background:var(--doc-accent);color:var(--doc-on-accent);border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+.doc-link{color:var(--doc-accent);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}.meta{color:var(--doc-muted);font-size:13px}.status{margin-top:16px;color:var(--doc-muted)}.ok{color:var(--doc-ok)}.warn{color:var(--doc-warn)}.page-break{height:0;margin:0}
+@media(max-width:700px){.doc-columns{display:block;margin-left:0;margin-right:0}.doc-column{padding:0}.doc-column+.doc-column{margin-top:10px;padding-top:10px;border-top:1px solid var(--doc-faint-line)}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}h1{margin-left:0}
+details::details-content{content-visibility:visible;display:block}details.toggle>summary::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23000%22%20stroke%3D%22none%22%20d%3D%22M0%201H12L6%2011Z%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23000%22%20stroke%3D%22none%22%20d%3D%22M0%201H12L6%2011Z%22%2F%3E%3C%2Fsvg%3E")}
+h1,h2,h3,h4,h5,h6,details.toggle>summary{break-after:avoid}tr,img,figure,pre,.doc-chart,.doc-math,.todo,li,.numbered-item,.attachment,.toc{break-inside:avoid}thead{display:table-header-group}.page-break{break-after:page}
+.doc-chart-source,.status,.attachment button{display:none}.doc-caption-table{break-after:avoid}
+p:has(+ :is(.doc-chart,figure,.doc-math,table,.doc-caption-table)){break-after:avoid}}
+.doc-page-bar{display:none}.doc-page-tree{box-sizing:border-box;width:calc(100% - 40px);max-width:860px;margin:24px auto 0;padding:12px 14px;border:1px solid var(--doc-toc-line);border-radius:6px;background:var(--doc-toc-bg)}
+html.doc-pages-ready .doc-app{display:flex;align-items:flex-start;min-height:100vh}html.doc-pages-ready .doc-view{flex:1;min-width:0;overflow-x:clip}
+html.doc-pages-ready .doc-page:not(.is-current){display:none}html.doc-pages-ready .doc-page>h1.page-title{margin-top:0}
+html.doc-pages-ready .doc-page-bar{flex-wrap:wrap}.doc-page-path{display:flex;flex:0 0 100%;align-items:center;min-width:0;padding:0 2px;font-size:13.5px;line-height:20px;white-space:nowrap;overflow:hidden}.doc-page-path:empty{display:none}.doc-page-path-item{flex:0 4 auto;min-width:1.5em;overflow:hidden;text-overflow:ellipsis;color:var(--doc-muted);text-decoration:none}.doc-page-path-item:hover{color:var(--doc-ink);text-decoration:underline}.doc-page-path-current{flex:0 1 auto;min-width:2.5em;overflow:hidden;text-overflow:ellipsis;color:var(--doc-ink);font-weight:600}.doc-page-path-sep{flex:none;margin:0 6px;color:var(--doc-sep)}
+html.doc-pages-ready .doc-page-tree{display:block;flex:none;position:sticky;top:0;width:var(--doc-page-tree-width,240px);max-width:none;height:100vh;margin:0;overflow:auto;box-sizing:border-box;border:0;border-right:1px solid var(--doc-line);border-radius:0;background:var(--doc-soft);padding:14px 8px 24px}html.doc-pages-ready .doc-page-tree.is-collapsed{display:none}
+.doc-page-tree-resizer{display:none}html.doc-pages-ready .doc-page-tree-resizer{display:block;flex:none;position:sticky;top:0;align-self:flex-start;z-index:6;width:9px;height:100vh;margin:0 -4px 0 -5px;outline:0;cursor:col-resize;touch-action:none}.doc-page-tree-resizer::after{content:"";position:absolute;top:0;bottom:0;left:3px;width:3px;background:var(--doc-accent);opacity:0;transition:opacity .12s ease}.doc-page-tree-resizer:hover::after,.doc-page-tree-resizer:focus-visible::after{opacity:.55}.doc-page-tree-resizer.resizing::after{opacity:1}html.doc-pages-ready .doc-page-tree.is-collapsed+.doc-page-tree-resizer{display:none}html.doc-page-tree-resizing,html.doc-page-tree-resizing *{cursor:col-resize!important;user-select:none}
+.doc-page-tree-heading,.doc-page-tree-section{padding:2px 8px 8px;color:var(--doc-muted);font-size:12px;font-weight:700}.doc-page-tree-section{margin-top:14px;padding-top:4px}
+.doc-page-tree ul{margin:0;padding:0}.doc-page-tree ul ul{padding-left:18px}.doc-page-tree ul>li{padding-left:0;white-space:normal}.doc-page-tree ul>li::before{content:none}.doc-page-tree ul ul>li{position:relative}.doc-page-tree ul ul>li::before,.doc-page-tree ul ul>li::after{content:"";position:absolute;left:-10px;width:auto;height:auto;border-radius:0;transform:none;background:none;pointer-events:none}.doc-page-tree ul ul>li::before{top:0;bottom:0;border-left:1px solid var(--doc-rule)}.doc-page-tree ul ul>li:last-child::before{bottom:auto;height:14px}.doc-page-tree ul ul>li::after{top:14px;width:13px;border-top:1px solid var(--doc-rule)}
+.doc-page-tree-item{display:block;min-height:28px;box-sizing:border-box;padding:4px 8px;border-radius:5px;color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.doc-page-tree-item:hover{background:var(--doc-hover)}.doc-page-tree-item.is-current{background:var(--doc-accent-soft);font-weight:650}.doc-page-tree-item.is-repeated{color:var(--doc-muted)}
+html.doc-pages-ready .doc-page-bar{display:flex;gap:2px;position:sticky;top:0;z-index:5;padding:8px 12px;border-bottom:1px solid var(--doc-faint-line);background:var(--doc-bar-bg)}
+.doc-page-bar button svg{display:block;width:16px;height:16px;margin:auto}.doc-page-bar button{min-width:32px;min-height:32px;padding:0 6px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--doc-ink);font-size:16px;line-height:1}.doc-page-bar button:hover:not(:disabled){background:var(--doc-hover)}.doc-page-bar button:disabled{color:var(--doc-muted);opacity:.45;cursor:default}
+@media(max-width:900px){html.doc-pages-ready .doc-page-tree,html.doc-pages-ready .doc-page-tree.is-collapsed{display:block;position:fixed;left:0;top:0;bottom:0;z-index:25;width:min(280px,85vw);height:auto;transform:translateX(-100%);transition:transform .15s ease;box-shadow:0 12px 36px var(--doc-shadow)}html.doc-pages-ready .doc-page-tree.is-overlay-open{transform:none}html.doc-pages-ready .doc-page-tree-resizer{display:none}}
+p.page-link a{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:32px;margin-left:-6px;padding:2px 6px;border-radius:5px;color:var(--doc-accent);font-weight:700;text-decoration:none}p.page-link a:hover{background:var(--doc-soft)}p.page-link a:hover .page-link-title{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}p.page-link .page-link-icon{display:inline-flex;flex:none;width:1.1em;height:1.1em;color:var(--doc-ink)}p.page-link .page-link-icon svg{display:block;width:100%;height:100%}
+@media print{html.doc-pages-ready .doc-page:not(.is-current){display:block}.doc-page-tree,.doc-page-tree-resizer,.doc-page-bar{display:none!important}.doc-page+.doc-page{break-before:page}.doc-page>h1.page-title{margin-top:0}}
+.doc-heading-path{position:fixed;z-index:4;display:flex;align-items:center;box-sizing:border-box;height:30px;padding-right:16px;border-bottom:1px solid var(--doc-line);background:var(--doc-surface);box-shadow:0 4px 10px var(--doc-shadow-soft);font-size:13.5px;line-height:1.5;white-space:nowrap;overflow:hidden}.doc-heading-path[hidden]{display:none}.doc-heading-path button{flex:0 4 auto;min-width:2.5em;overflow:hidden;text-overflow:ellipsis;padding:0;border:0;background:none;color:var(--doc-muted);font:inherit;font-weight:500;cursor:pointer}.doc-heading-path button:last-child{flex-shrink:1;color:var(--doc-ink);font-weight:650}.doc-heading-path button:hover{color:var(--doc-ink);text-decoration:underline}.doc-heading-path span{flex:none;margin:0 8px;color:var(--doc-sep)}@media print{.doc-heading-path{display:none!important}}
+.heading-number{margin-right:.5em}.toc a .toc-number{flex:none;margin-right:.5em;font-variant-numeric:tabular-nums}
+.doc-zoom-close{position:absolute;z-index:1;top:16px;right:16px;display:grid;place-items:center;box-sizing:border-box;width:36px;min-width:36px;height:36px;min-height:36px;margin:0;padding:0;border:2px solid var(--doc-overlay-frame);border-radius:6px;background:var(--doc-overlay-panel);color:var(--doc-on-accent);font:24px/1 var(--doc-font);cursor:pointer}
+.doc-zoom-close:hover{background:var(--doc-overlay-close-hover)}.doc-zoom-close:focus-visible{border-color:var(--doc-on-accent);outline:0}.doc-zoom-close .ui-icon{display:block;box-sizing:border-box;width:22px;height:22px}
+.doc-zoom-bar{position:absolute;z-index:1;top:16px;right:64px;display:flex;align-items:center;gap:4px;box-sizing:border-box;margin:0;padding:0 4px;border:2px solid var(--doc-overlay-frame);border-radius:8px;background:var(--doc-overlay-panel);color:var(--doc-on-accent);font:13px/1.55 var(--doc-font)}
+.doc-zoom-tool{display:grid;place-items:center;box-sizing:border-box;min-width:32px;height:34px;min-height:34px;margin:0;padding:0 6px;border:0;border-radius:6px;background:none;color:var(--doc-on-accent);font:inherit;font-size:13px;cursor:pointer}
+.doc-zoom-tool:hover{background:var(--doc-overlay-hover)}
+.doc-zoom-tool:focus-visible{outline:2px solid var(--doc-on-accent);outline-offset:-2px}.doc-zoom-tool .ui-icon{display:block;width:18px;height:18px}
+.doc-zoom-level{min-width:46px;font-size:13px;font-variant-numeric:tabular-nums;text-align:center}
+.doc-zoom{position:fixed;z-index:20;inset:0;overflow:hidden;background:var(--doc-overlay);user-select:none;touch-action:none}.doc-zoom[hidden]{display:none}.doc-zoom:focus{outline:0}.doc-zoom.is-pannable{cursor:grab}.doc-zoom.is-dragging{cursor:grabbing}.doc-zoom img{display:block;border-radius:4px;box-shadow:0 18px 60px var(--doc-overlay-shadow)}.doc-zoom .doc-chart.doc-zoom-svg{overflow:hidden;border-radius:4px;background:var(--doc-surface);box-shadow:0 18px 60px var(--doc-overlay-shadow)}.doc-zoom .doc-zoom-svg svg{display:block}figure.image-attachment img,.doc-chart-canvas svg{cursor:zoom-in}@media print{.doc-zoom{display:none!important}}
+.doc-pdf-view{position:fixed;z-index:80;inset:0;display:grid;place-items:center;box-sizing:border-box;margin:0;padding:32px;overflow:hidden;background:var(--doc-overlay);color:var(--doc-on-accent);font:14px/1.55 var(--doc-font)}
+.doc-pdf-view[hidden]{display:none}.doc-pdf-view:focus{outline:0}
+.doc-pdf-title{position:absolute;top:22px;left:24px;right:80px;box-sizing:border-box;margin:0;overflow:hidden;color:var(--doc-on-accent);font:14px/1.55 var(--doc-font);white-space:nowrap;text-overflow:ellipsis}
+.doc-pdf-frame{display:block;box-sizing:content-box;width:min(1000px,92vw);height:calc(100vh - 96px);margin:0;padding:0;border:0;border-radius:6px;background:var(--doc-pdf-viewer-bg);box-shadow:0 18px 60px var(--doc-overlay-shadow)}
+@media (max-width: 800px){.doc-pdf-view{padding:16px}}
+.pdf-attachment .pdf-frame{position:relative;box-sizing:border-box;width:var(--image-width,100%);overflow:hidden;border:1px solid var(--doc-line);border-radius:7px;background:var(--doc-media-bg)}.pdf-attachment[data-pdf-view="preview"] .pdf-frame{aspect-ratio:1/1.414;cursor:zoom-in}.pdf-attachment[data-pdf-view="read"] .pdf-frame{height:var(--pdf-height,300px)}.pdf-frame iframe{display:block;width:100%;height:100%;border:0;background:var(--doc-surface)}.pdf-attachment[data-pdf-view="preview"] iframe{pointer-events:none}.pdf-fallback{display:grid;place-items:center;box-sizing:border-box;height:100%;padding:12px;color:var(--doc-muted);font-size:13px;text-align:center}.pdf-frame.is-ready .pdf-fallback{display:none}.pdf-open-hint{position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:6px;background:var(--doc-overlay-hint);color:var(--doc-on-accent);font-size:12px;pointer-events:none}@media print{.doc-pdf-view{display:none!important}.pdf-frame iframe,.pdf-open-hint{display:none!important}.pdf-frame .pdf-fallback{display:grid!important}.pdf-attachment .pdf-frame{aspect-ratio:auto!important;height:auto!important}}
+.figure-ref.is-block::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.12em;vertical-align:-.08em;background:currentColor;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17L17 7'/><path d='M9 7h8v8'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17L17 7'/><path d='M9 7h8v8'/></svg>") center/contain no-repeat}.block-target{border-radius:4px}.block-target:target{animation:doc-ref-flash 1.6s ease-out}@keyframes doc-ref-flash{0%,25%{background:var(--doc-flash)}100%{background:transparent}}
+.block-fg{color:var(--block-fg)}.block-fg>h6{color:inherit}ul.block-fg>li::before,details.toggle>summary.block-fg::before{background:var(--block-fg)}.block-fg>.numbered-marker{color:var(--block-fg)}.todo.block-fg:not(.done)>.todo-mark{color:var(--doc-ink)}.block-bg{background:var(--block-bg);border-radius:5px;box-shadow:-6px 0 0 var(--block-bg),6px 0 0 var(--block-bg)}.quote.block-bg{box-shadow:6px 0 0 var(--block-bg)}.callout{position:relative;box-sizing:border-box;min-height:var(--doc-block-min-height);margin:4px -6px;padding:10px 12px 10px 44px;border-radius:5px}.callout.block-bg{box-shadow:none}.callout-icon{position:absolute;left:12px;top:9.25px;width:24px;height:24px;font-size:18px;line-height:24px;text-align:center;user-select:none}.callout-text{white-space:pre-wrap;tab-size:var(--doc-tab-size);overflow-wrap:anywhere}@media print{.callout{break-inside:avoid}}
+.date-mention{white-space:nowrap}.date-mention::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.2em;vertical-align:-.14em;background:var(--doc-muted);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%225%22%20width%3D%2217%22%20height%3D%2215.5%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3.5%2010h17M8%203v4M16%203v4%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%225%22%20width%3D%2217%22%20height%3D%2215.5%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3.5%2010h17M8%203v4M16%203v4%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.doc-page-head{margin:0 0 26px -50px;padding-bottom:18px;background:var(--doc-title-band);box-shadow:0 0 0 100vmax var(--doc-title-band),0 1px 0 100vmax var(--doc-title-band-line);clip-path:inset(-80px -100vmax -1px -100vmax)}.doc-page-head>h1{margin:0;padding:0;background:none;box-shadow:none;clip-path:none}.doc-page-icon{width:64px;height:64px;margin:0 0 8px;font-size:52px;line-height:64px;text-align:center;user-select:none}.doc-page-head.page-title{margin-top:48px}html.doc-pages-ready .doc-page>.doc-page-head.page-title{margin-top:0}.doc-cover{height:200px;margin-top:-42px}.doc-page+.doc-page>.doc-cover{margin-top:48px}html.doc-pages-ready .doc-page>.doc-cover{margin-top:-42px}html.doc-pages-ready .doc-view{position:relative}.doc-cover img{position:absolute;left:0;right:0;width:100%;height:200px;object-fit:cover;display:block;background:var(--doc-placeholder-bg)}.doc-page-head.has-cover{margin-top:0;padding-top:42px;clip-path:inset(0 -100vmax -1px -100vmax)}.doc-page-tree-icon{display:inline-block;width:1.25em;margin-right:.3em;text-align:center}.page-link-icon.is-emoji{display:inline-flex;align-items:center;justify-content:center;line-height:1}@media print{.doc-page-head{margin-left:0}.doc-page-head.page-title{margin-top:0}.doc-cover{margin-top:0!important;break-inside:avoid}}
+main{font-family:"Hiragino Mincho ProN", "Yu Mincho", YuMincho, "MS PMincho", serif}main{--doc-font-size:13.125px;--doc-heading1-size:26.25px;--doc-heading2-size:19.25px;--doc-heading3-size:15.75px;--doc-heading4-size:14px;--doc-heading5-size:12.25px;--doc-caption-size:12.25px;font-size:var(--doc-font-size);--marker-line-center:12.84px}main details.toggle>summary:has(>h2)::before{top:30.01px}main details.toggle>summary:has(>h3)::before{top:22.51px}main details.toggle>summary:has(>h4)::before{top:18.63px}main details.toggle>summary:has(>h5)::before{top:15.8px}main details.toggle>summary:has(>h6)::before{top:12.88px}main .callout-icon{top:7.84px}
+.tok-keyword{color:var(--doc-tok-keyword)}.tok-string{color:var(--doc-tok-string)}.tok-comment{color:var(--doc-tok-comment)}.tok-number{color:var(--doc-tok-number)}.tok-function{color:var(--doc-tok-function)}.tok-tag{color:var(--doc-tok-tag)}.tok-attr{color:var(--doc-tok-attr)}.tok-meta{color:var(--doc-tok-meta)}.tok-variable{color:var(--doc-tok-variable)}.tok-heading{color:var(--doc-tok-heading)}
+</style>
+</head>
+<body>
+<div class="doc-app">
+<aside class="doc-page-tree" id="doc-page-tree" aria-label="ページ目次"><div class="doc-page-tree-heading">ページ</div><ul class="doc-page-tree-list"><li><a class="doc-page-tree-item" href="#page-P1" data-page-id="P1"><span class="doc-page-tree-icon" aria-hidden="true">🧪</span>網羅の文書</a><ul class="doc-page-tree-list"><li><a class="doc-page-tree-item" href="#page-P2" data-page-id="P2"><span class="doc-page-tree-icon" aria-hidden="true">📄</span>子ページ</a><ul class="doc-page-tree-list"><li><a class="doc-page-tree-item" href="#page-P3" data-page-id="P3">孫ページ</a></li></ul></li></ul></li></ul></aside>
+<div class="doc-view">
+<div class="doc-page-bar" id="doc-page-bar"><button type="button" id="doc-page-tree-toggle" aria-label="ページ目次を開閉" aria-controls="doc-page-tree" aria-expanded="true" title="ページ目次"><svg class="ui-icon" data-icon="sidebar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg></button><button type="button" id="doc-page-back" aria-label="前のページへ戻る" title="戻る" disabled><svg class="ui-icon" data-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button type="button" id="doc-page-forward" aria-label="次のページへ進む" title="進む" disabled><svg class="ui-icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button><nav class="doc-page-path" id="doc-page-path" aria-label="ページの場所"></nav></div>
+<main>
+<section class="doc-page" id="page-P1" data-page-id="P1"><template class="doc-page-path-src"><span class="doc-page-path-current" aria-current="page" title="網羅の文書">網羅の文書</span></template><div class="doc-cover"><img data-attachment-image="att-img" alt="" style="object-position:50% 30%"></div><header class="doc-page-head has-cover"><div class="doc-page-icon" aria-hidden="true">🧪</div><h1>網羅の文書</h1></header><h2 class="block-fg" style="--block-fg:#0b6bcb" id="block-h1"><span class="heading-number">1</span>見出し1</h2>
+<h3 class="block-bg" style="--block-bg:#eef0f2" id="block-h2"><span class="heading-number">1.1</span>見出し2</h3>
+<h4 id="block-h3"><span class="heading-number">1.1.1</span>見出し3</h4>
+<h5 id="block-h4">見出し4</h5>
+<h6 id="block-h5">見出し5</h6>
+<details class="toggle"><summary><h2 id="block-th1"><span class="heading-number">2</span>トグル見出し1</h2></summary><p>トグル見出し1の子</p>
+</details>
+<details class="toggle" open><summary><h3 id="block-th2"><span class="heading-number">2.1</span>トグル見出し2</h3></summary></details>
+<details class="toggle" open><summary><h4 id="block-th3"><span class="heading-number">2.1.1</span>トグル見出し3</h4></summary></details>
+<details class="toggle"><summary><h5 id="block-th4">トグル見出し4</h5></summary></details>
+<details class="toggle" open><summary><h6 id="block-th5">トグル見出し5</h6></summary></details>
+<p><b>太字</b>と<strong>強調</strong>と<i>斜体</i>と<em>強調斜体</em>と<u>下線</u>と<s>取消</s>と<strike>取消2</strike>と<del>取消3</del>と<span style="color: rgb(193, 63, 47);">赤</span>と<span style="color: rgb(18, 171, 52);">自由な緑</span>と<span style="background-color: rgb(255, 241, 168);">黄の地</span>と<span style="background-color: rgb(217, 200, 245);">自由な地</span>と<span style="color: rgb(11, 107, 203); background-color: rgb(253, 232, 229); font-size: 20px;">青・赤の地・20px</span>と<span style="font-family: &quot;Hiragino Mincho ProN&quot;, &quot;Yu Mincho&quot;, YuMincho, &quot;MS PMincho&quot;, serif;">明朝</span>と<span style="font-family: ui-monospace, SFMono-Regular, Consolas, &quot;Courier New&quot;, monospace;">等幅</span>と<span style="font-family: MPlusCodeFixture;">埋め込み書体</span>と<span style="color: rgb(118, 81, 168);">font の色</span>と<a class="doc-link" href="https://example.com/x" target="_blank" rel="noopener noreferrer">リンク<b>太字のリンク</b></a>と文書の中へのリンクと<code class="inline-code">a+b</code>と<span class="inline-math" data-tex="x^2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math></span>と<a class="figure-ref" href="#fig-tbl-main">表1</a>と<a class="figure-ref is-block" href="#block-b-target">ブロックへのリンクの行き先</a>と<a class="figure-ref is-page" href="#page-P2">子ページ</a>と<time class="date-mention" datetime="2026-11-30">2026年11月30日</time>と<br>と<b><i><u><s>四重</s></u></i></b>と<b><time class="date-mention" datetime="2027-01-02">2027年1月2日</time></b>と<span style="color: rgb(193, 63, 47);"><a class="figure-ref" href="#fig-ch1">図1</a></span>と<b><code class="inline-code">bold()</code></b>と<a class="doc-link" href="https://example.com/c" target="_blank" rel="noopener noreferrer"><code class="inline-code">link()</code><span class="inline-math" data-tex="y"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span></a></p>
+<p class="block-fg" style="--block-fg:#c13f2f">文字色だけ</p>
+<p class="block-bg" style="--block-bg:#fff1a8">背景だけ</p>
+<p class="block-fg" style="--block-fg:#c13f2f">両方(パレット)</p>
+<p class="quote">両方(自由な色)</p>
+<ul class="block-fg" style="--block-fg:#7651a8"><li>文字はパレット・背景は自由</li></ul>
+<p class="todo done block-fg" style="--block-fg:#8b5e3c"><span class="todo-mark"><svg class="ui-icon" data-icon="checkbox-checked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 12.5l3 3 5-6"/></svg></span><b>色つきの</b>書式</p>
+<p class="todo "><span class="todo-mark"><svg class="ui-icon" data-icon="checkbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></span>未</p>
+<p class="numbered-item"><span class="numbered-marker">a.</span><span>一</span></p>
+<div class="indent"><p>一の子</p>
+</div><p class="numbered-item"><span class="numbered-marker">a.</span><span>二</span></p>
+<div class="indent"><p class="numbered-item"><span class="numbered-marker">i.</span><span>二の一</span></p>
+<p class="numbered-item"><span class="numbered-marker">ii.</span><span>二の二</span></p>
+</div><p class="numbered-item"><span class="numbered-marker">b.</span><span>三</span></p>
+<hr>
+<p class="numbered-item"><span class="numbered-marker">1.</span><span>別の続き</span></p>
+<div class="indent"><p class="numbered-item"><span class="numbered-marker">1.1</span><span>入れ子</span></p>
+</div><details class="toggle"><summary class="block-fg" style="--block-fg:#c45f16"><span id="block-s0">トグル(閉じる)</span></summary><div class="indent"><p>3段飛ばした子</p>
+</div><ul><li>飛ばした子の兄弟</li></ul>
+<div class="indent"><ul><li>孫</li></ul>
+<div class="indent"><ul><li>ひ孫(1段飛ばし)</li></ul>
+</div></div></details>
+<p class="quote">引用の<i>書式</i></p>
+<div class="callout block-fg block-bg" style="--block-fg:#c13f2f;--block-bg:#eef0f2"><span class="callout-icon">⚠️</span><div class="callout-text">呼び出しの<b>書式</b></div></div>
+<div class="callout block-bg" style="--block-bg:#eef0f2"><span class="callout-icon">💡</span><div class="callout-text">絵文字なし</div></div>
+<div class="indent"><p>呼び出しの子</p>
+</div><pre data-language="javascript"><span class="tok-keyword">const</span> a = <span class="tok-string">`x`</span> + <span class="tok-string">&quot;$$y$$&quot;</span>;
+  <span class="tok-keyword">return</span> a;</pre>
+<pre>plain &lt;b&gt;not html&lt;/b&gt;</pre>
+<div class="doc-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo movablelimits="false" largeop="true">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mspace width="0.2em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math></div>
+<div class="page-break" aria-hidden="true"></div>
+<nav class="toc"><div class="toc-title">Table of contents</div><a class="toc-level-1" href="#block-h1"><span class="toc-number">1</span><span>見出し1</span></a><a class="toc-level-2" href="#block-h2"><span class="toc-number">1.1</span><span>見出し2</span></a><a class="toc-level-3" href="#block-h3"><span class="toc-number">1.1.1</span><span>見出し3</span></a><a class="toc-level-4" href="#block-h4"><span>見出し4</span></a><a class="toc-level-5" href="#block-h5"><span>見出し5</span></a><a class="toc-level-1" href="#block-th1"><span class="toc-number">2</span><span>トグル見出し1</span></a><a class="toc-level-2" href="#block-th2"><span class="toc-number">2.1</span><span>トグル見出し2</span></a><a class="toc-level-3" href="#block-th3"><span class="toc-number">2.1.1</span><span>トグル見出し3</span></a><a class="toc-level-4" href="#block-th4"><span>トグル見出し4</span></a><a class="toc-level-5" href="#block-th5"><span>トグル見出し5</span></a><a class="toc-level-3" href="#block-col-b1"><span class="toc-number">2.1.2</span><span>右の列</span></a></nav>
+<p class="doc-caption doc-caption-table" id="fig-tbl-main"><span class="doc-caption-label">表1:</span> 網羅の表</p><div class="doc-table-scroll doc-table-view" style="max-height:300px"><table class="doc-table doc-table-header doc-table-sized" style="width:440px"><colgroup><col style="width:120px;--doc-col-pct:27.273%"><col style="width:90px;--doc-col-pct:20.455%"><col style="width:90px;--doc-col-pct:20.455%"><col style="width:140px;--doc-col-pct:31.818%"></colgroup><thead><tr style="height:40px"><td class="doc-th-col">名前</td><td>数</td><td>率</td><td>組</td></tr></thead><tbody><tr><td class="doc-th-col" style="color:#c13f2f;background-color:#fff1a8;text-align:center">一</td><td style="text-align:right">1,250,000</td><td>50.0%</td><td><a class="db-link" href="https://example.com/" target="_blank" rel="noopener noreferrer">A</a></td></tr><tr><td class="doc-th-col" style="color:#12ab34;background-color:#d9c8f5">二</td><td class="doc-formula" title="=B2*2" style="text-align:left">=B2*2</td><td colspan="2">2</td></tr><tr><td rowspan="2" class="doc-th-col"><a class="db-link" href="#page-P2">三</a></td><td>3</td><td>3</td><td>B</td></tr><tr><td>4</td><td>4</td><td>B</td></tr></tbody></table></div><p class="doc-table-filter-note">絞り込み中: 4 行のうち 4 行を表示</p>
+<table class="doc-table doc-table-header doc-db"><thead><tr><td>text</td><td>number</td><td>date</td><td>select</td><td>multi</td><td>status</td><td>check</td><td>url</td><td>email</td><td>phone</td><td>link</td><td>file</td><td>created</td><td>edited</td></tr></thead><tbody><tr><td></td><td class="db-col-number">3</td><td>2026-11-01</td><td><span class="db-pill db-pill-6">高</span></td><td><span class="db-pill db-pill-6">a</span> <span class="db-pill db-pill-0">b</span></td><td><span class="db-status db-status-done">完了</span></td><td class="db-col-check"><span class="db-check is-on" role="img" aria-label="済"></span></td><td><a class="db-link db-url" href="https://example.com/" target="_blank" rel="noopener noreferrer">https://example.com/</a></td><td><a class="db-link db-email" href="mailto:a@example.com">a@example.com</a></td><td><a class="db-link db-phone" href="tel:0300000000">03-0000-0000</a></td><td>子ページ</td><td></td><td></td><td></td></tr></tbody></table>
+<div class="doc-chart"><details class="doc-chart-source"><summary>コード</summary><pre>table(id=&quot;tbl-main&quot;)
+plot(B2:B5, C2:C5, label=&quot;数&quot;)
+title(&quot;網羅のグラフ&quot;)</pre></details></div>
+<div class="doc-chart doc-mermaid"><details class="doc-chart-source"><summary>コード</summary><pre>graph TD
+  A[始め] --&gt; B[終わり]</pre></details></div>
+<figure class="image-attachment" data-align="center" style="--image-width:100%"><img data-attachment-image="att-img" alt="cover.png"><p class="doc-caption doc-caption-figure" id="fig-img1"><span class="doc-caption-label">図3:</span> 画像の題名</p><figcaption><div><strong>cover.png</strong><div class="meta">image/png / 140 B</div></div><button data-download="att-img">Download</button></figcaption></figure>
+<figure class="image-attachment" data-align="right" style="--image-width:100%"><img data-attachment-image="att-img" alt="cover.png"><figcaption><div><strong>cover.png</strong><div class="meta">image/png / 140 B</div></div><button data-download="att-img">Download</button></figcaption></figure>
+<section class="attachment"><div><strong>data.csv</strong><div class="meta">text/csv / 8 B</div></div><button data-download="att-csv">Download</button></section>
+<figure class="image-attachment pdf-attachment" data-pdf-view="read" data-align="left" style="--image-width:100%;--pdf-height:500px"><div class="pdf-frame" data-attachment-pdf="att-pdf" data-unplayable="この環境では PDF をその場で表示できません。Download で保存して、ほかのアプリで開いてください。"><span class="pdf-fallback">PDF: doc.pdf (15 B)</span></div><figcaption><div><strong>doc.pdf</strong><div class="meta">application/pdf / 15 B</div></div><button data-download="att-pdf">Download</button></figcaption></figure>
+<section class="doc-columns" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)"><div class="doc-column"><p>左の列</p>
+<div class="indent"><ul class="block-fg" style="--block-fg:#16835f"><li>左の子</li></ul>
+</div></div><div class="doc-column"><h4 id="block-col-b1"><span class="heading-number">2.1.2</span>右の列</h4>
+<div class="indent"><p>右の飛ばした子</p>
+</div></div></section>
+<details class="toggle" open><summary><span id="block-tg">段組みを持つトグル</span></summary><section class="doc-columns" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="doc-column"><p>トグルの中の左</p>
+</div><div class="doc-column"><p class="numbered-item"><span class="numbered-marker">i.</span><span>トグルの中の右</span></p>
+<p class="numbered-item"><span class="numbered-marker">ii.</span><span>右の二</span></p>
+</div></section>
+<p>トグルの子(段組みの後ろ)</p>
+</details>
+<div class="block-target" id="block-b-target"><p>ブロックへのリンクの行き先</p></div>
+<p class="page-link"><a href="#page-P2"><span class="page-link-icon is-emoji" aria-hidden="true">📄</span><span class="page-link-title">子ページ</span></a></p>
+<p>提案で書き換える文</p>
+<p>提案で書き換える文(書式)</p>
+<p>提案で消すブロック</p>
+<div class="indent"><p>消すブロックの子</p>
+</div><p>最後</p>
+</section><section class="doc-page" id="page-P2" data-page-id="P2"><template class="doc-page-path-src"><a class="doc-page-path-item" href="#page-P1" title="網羅の文書">網羅の文書</a><span class="doc-page-path-sep" aria-hidden="true">›</span><span class="doc-page-path-current" aria-current="page" title="子ページ">子ページ</span></template><header class="doc-page-head page-title"><div class="doc-page-icon" aria-hidden="true">📄</div><h1>子ページ</h1></header><p>子ページの本文</p>
+<p class="page-link"><a href="#page-P3"><span class="page-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 2.5h8.2l4.3 4.3v14.7H6z" fill="#fff"/><path d="M14 2.5v4.5h4.5"/><path d="M9 12.5h6M9 16.5h6"/></svg></span><span class="page-link-title">孫ページ</span></a></p>
+</section><section class="doc-page" id="page-P3" data-page-id="P3"><template class="doc-page-path-src"><a class="doc-page-path-item" href="#page-P1" title="網羅の文書">…</a><span class="doc-page-path-sep" aria-hidden="true">›</span><a class="doc-page-path-item" href="#page-P2" title="子ページ">子ページ</a><span class="doc-page-path-sep" aria-hidden="true">›</span><span class="doc-page-path-current" aria-current="page" title="孫ページ">孫ページ</span></template><h1 class="page-title">孫ページ</h1><h2 id="block-p3a"><span class="heading-number">3</span>孫ページ(ロック)</h2>
+<p><u>孫</u>の本文</p>
+</section>
+<div class="status" id="status"></div>
+</main>
+</div>
+</div>
+<script type="application/vnd.single-html-doc.attachments+json" id="document-attachments">
+{
+  "attachments": [
+    {
+      "id": "att-img",
+      "name": "cover.png",
+      "mime": "image/png",
+      "size": 140,
+      "sha256": "ccec00bfa4359acb70f4d0b6b5553efafe7c71a804ad96ce99151f47a96c089a",
+      "encoding": "base64-chunks",
+      "chunkSize": 65536,
+      "chunks": [
+        "iVBORw0KGgoAAAANSUhEUgAAACgAAAAUCAYAAAD/Rn+7AAAAQUlEQVR4AezSwQ0AAAQEQdGQ0vSmQYrYj8dKPC+RcVk9+3kzno8H0gcpqCAVoHk7qCAVoHk7qCAVoHk7qCAVoPkDAAD//7uJHeUAAAAGSURBVAMAmlNcgYbUW6kAAAAASUVORK5CYII="
+      ]
+    },
+    {
+      "id": "att-csv",
+      "name": "data.csv",
+      "mime": "text/csv",
+      "size": 8,
+      "sha256": "492d5ea496056f1a6a6592241032fab764c321596317930b4fa0e1e8bc3b7470",
+      "encoding": "base64-chunks",
+      "chunkSize": 65536,
+      "chunks": [
+        "YSxiCjEsMgo="
+      ]
+    },
+    {
+      "id": "att-pdf",
+      "name": "doc.pdf",
+      "mime": "application/pdf",
+      "size": 15,
+      "sha256": "14bcd090baf31edba64e9cbd8cdfc15f943344aa72cb3675ad8e91bfcbce03ad",
+      "encoding": "base64-chunks",
+      "chunkSize": 65536,
+      "chunks": [
+        "JVBERi0xLjQKJSVFT0YK"
+      ]
+    },
+    {
+      "id": "att-font",
+      "name": "MPlusCodeFixture.woff2",
+      "mime": "font/woff2",
+      "size": 1140,
+      "sha256": "32d8d87cba655bffb0208ef0a88a62b66ef4a59f54ac445317f8896c3becf442",
+      "encoding": "base64-chunks",
+      "chunkSize": 65536,
+      "chunks": [
+        "d09GMgABAAAAAAR0ABMAAAAACOAAAAQTAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFSGhYbHhwoBmA/U1RBVC4AgSARCAqDQIJmCxIAATYCJAMeBCAFhCIHWQwHFyQYGhshB1GUTs7gBD8PY2PZ4WEYYWxGtlkCaf2WRsvWlYfvouksgmq//7dndy9+BHTkSAGyAg7IRCZGMCvG6/PiUv/49Dr1fUsmQZISB5EkGVjmIuLYTr2MBMNS4LXIhJtTkHJuV3jScf7/z+X06EDv/O7fFDvEo7Ebm/rYpviwNsaBJbwGbVzWiwKJ8jihgHLLthzS8PxQaHLEISLy/NDQMvUTLbCHxkuK+vrK+nZk793otiHyoFtvReQhwWFG9lHBISD7mOB1IJIKZMVEoTZYSwWSor8gBpxwCcmvCDMNFoSnjhoJDxZDCMnq7kmsDFSvoByWDKLt9v5g4Upu2e4AQXdAEkIWAm3DrUY6jdcoUA0UM1EkRXhhs8EA4FeX9Hw8rUa6n7YDNvjJsQOpkQ2JFkU12v6LLSlvxEclX+VONQDKF9FT3zj9+WpIzfQ9GI0RQlOgP4LhFBeNJi8BkowkxdOk10BBxilQMB4lcAqljfE4sBFADWsmG3gbJEImS3vr5VCXbr5/Hw3FbNDUlLDGp0hVBW5dvfWaKgSAEFWlF2iC3qA7DoFnMRj0ByRJdCU8dJZLaZbSs39T07dJJzvUvErk1Rw7xA4wg0x/F+GxmeliNx+a6mRvjrKHx8PYiYkOwlMc4QlHFoDD4xIP/7OpxK6nkwlC5/PppI4nExLFkCcCk3kFAxaThjunp7s6JiY6KVaRcvjLic5ASvzisfjNrKjp1pOb6SO1nysXV2JhG9esn9ch8IWgdpugamn3zCcmnaf90OBcVGRU7KPjy+Kn3BXpFe4p+T70voqBdxcz6m/WLTiZXn8hKLcLfmbr7HVBgzkiplzS8+Njq8jb6NqceTXz2T33y+6n0TvYUnn5rzXXo+iyzVHfV68OfVT2iIkI6oqxrsZsoD/Er7nj7/keghjyXNyP/94aCsz/r5lzB/hxx9ZvwF//20YsruRbuQPqEgheppGYebKSqlWVRnRJneTiAPgKzA3Mq/QfQdN4lKECAUjC61rOoERp4cXojiAM9Q+Snv6EbKlHUEy1A2qGMkDdeKVsTwtxGwTdsY2emZGJ1z6jl5NHriRJZE56DgYyBy8bM4meg4deIpmbUYNm9Tq0SVFGpqOXoJWekY+NwK2TnpuHmcwhWIpEKZIlaxCcYzzHg7OUgt3oy8vToVK5RnktamGzxYavOm3k3kwlWKpka9DYztRueIM4wSo1adSeNayZm8xCT4piCd9Ww/Lq/YNFbxiNzORwH1EiicwuyeMmCchdr9dQZS6GglJbhbkgnL+J8UYiRY4StajX14huvV+vFSSfVy/JdlHtc5iT05IzVb7UzLT0svtnZ1WWZn0g1a0X9CPRG+l6wuVO+QIqxVtWruWOI5coepYvAMPzl080W04E"
+      ]
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+  const store = JSON.parse(document.querySelector("#document-attachments").textContent);
+  const status = document.querySelector("#status");
+  const objectUrls = [];
+  function showStatus(text, kind = "") { status.textContent = text; status.className = "status " + kind; }
+  const base64ToBytes = function base64ToBytes(base64) {
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  };
+  const bytesToBase64 = function bytesToBase64(bytes) {
+    if (typeof bytes.toBase64 === "function") return bytes.toBase64();
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(binary);
+  };
+  const joinChunks = function joinChunks(attachment) {
+    const chunks = attachment.chunks.map(base64ToBytes);
+    const total = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.length;
+    }
+    return bytes;
+  };
+  const sha256Hex = async function sha256Hex(bytes) {
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  };
+  const sameDigest = function sameDigest(actual, recorded) {
+    return actual === String(recorded ?? "").toLowerCase();
+  };
+  const verifyAttachment = async function verifyAttachment(attachment) {
+    const bytes = joinChunks(attachment);
+    const actual = await sha256Hex(bytes);
+    return { ok: sameDigest(actual, attachment.sha256), actual, bytes };
+  };
+  const imageDisplayUrl = function imageDisplayUrl(bytes, mime) {
+    const type = String(mime || "").toLowerCase().split(";")[0].trim();
+    if (type === "image/svg+xml") return { url: "data:image/svg+xml;base64," + bytesToBase64(bytes), revocable: false };
+    const raster = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif", "image/bmp", "image/x-icon", "image/vnd.microsoft.icon"];
+    const blob = new Blob([bytes], { type: raster.includes(type) ? type : "application/octet-stream" });
+    return { url: URL.createObjectURL(blob), revocable: true };
+  };
+  const videoDisplayUrl = function videoDisplayUrl(bytes, mime) {
+    const type = String(mime || "").toLowerCase().split(";")[0].trim();
+    return { url: URL.createObjectURL(new Blob([bytes], { type: /^video\/[a-z0-9][a-z0-9.+-]*$/.test(type) ? type : "application/octet-stream" })), revocable: true };
+  };
+  const pdfDisplayUrl = function pdfDisplayUrl(bytes) {
+    return { url: URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })), revocable: true };
+  };
+  const PDF_VIEW_HASH = {"pdf":"#toolbar=0&navpanes=0&view=Fit","pdf-read":"#toolbar=0&navpanes=0&view=FitH","open":"#navpanes=0"};
+  const attachmentsById = new Map();
+  (Array.isArray(store.attachments) ? store.attachments : []).forEach((attachment) => { if (attachment && typeof attachment === "object" && !attachmentsById.has(attachment.id)) attachmentsById.set(attachment.id, attachment); });
+  async function verifiedBytes(attachment) { let result = null; try { result = await verifyAttachment(attachment); } catch (error) { showStatus("Cannot verify: " + attachment.name, "warn"); return null; } if (result.ok) return result.bytes; showStatus("Hash mismatch: " + attachment.name, "warn"); return null; }
+  const shownUrls = new Map();
+  function shownUrl(kind, attachment, make) { const key = kind + ":" + attachment.id; if (!shownUrls.has(key)) shownUrls.set(key, verifiedBytes(attachment).then((bytes) => { if (!bytes) return null; const shown = make(bytes); if (shown.revocable) objectUrls.push(shown.url); return shown.url; })); return shownUrls.get(key); }
+  const waiting = new Map();
+  const nearView = typeof IntersectionObserver === "function" ? new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) start(entry.target); }), { rootMargin: "100% 0px" }) : null;
+  function start(element) { const hydrate = waiting.get(element); if (!hydrate) return Promise.resolve(); waiting.delete(element); if (nearView) nearView.unobserve(element); return Promise.resolve(hydrate(element)).catch(() => {}); }
+  function whenNear(element, hydrate) { waiting.set(element, hydrate); if (nearView) nearView.observe(element); else start(element); }
+  async function download(id) { const attachment = attachmentsById.get(id); if (!attachment) { showStatus("Missing attachment", "warn"); return; } const bytes = await verifiedBytes(attachment); if (!bytes) return; const blob = new Blob([bytes], { type: attachment.mime || "application/octet-stream" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = attachment.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); showStatus(attachment.name + " downloaded. SHA-256 verified.", "ok"); }
+  async function hydrateImage(image) { const attachment = attachmentsById.get(image.dataset.attachmentImage); if (!attachment) return; const url = await shownUrl("image", attachment, (bytes) => imageDisplayUrl(bytes, attachment.mime)); if (url) image.src = url; }
+  async function loadFont(font) { const attachment = attachmentsById.get(font.attachmentId); if (!attachment) return; const bytes = await verifiedBytes(attachment); if (!bytes) return; try { const face = new FontFace(font.family, bytes, { display: "block", ...(font.weight ? { weight: font.weight } : {}), ...(font.unicodeRange ? { unicodeRange: font.unicodeRange } : {}) }); await face.load(); document.fonts.add(face); } catch (error) { showStatus("Font failed: " + font.family, "warn"); } }
+  (JSON.parse(document.querySelector("#document-manifest").textContent).fonts || []).forEach((font) => loadFont(font));
+  function markUnplayable(video) { const figure = video.closest("figure"); if (!figure || figure.classList.contains("is-unplayable")) return; figure.classList.add("is-unplayable"); const note = document.createElement("div"); note.className = "video-unplayable"; note.textContent = video.dataset.unplayable || "この環境では再生できませんでした。"; video.replaceWith(note); }
+  async function hydrateVideo(video) { const attachment = attachmentsById.get(video.dataset.attachmentVideo); if (!attachment) return; const url = await shownUrl("video", attachment, (bytes) => videoDisplayUrl(bytes, attachment.mime)); if (!url) return; video.addEventListener("error", () => markUnplayable(video), { once: true }); video.src = url; }
+  document.querySelectorAll("[data-attachment-image]").forEach((image) => whenNear(image, hydrateImage));
+  document.querySelectorAll("[data-attachment-video]").forEach((video) => whenNear(video, hydrateVideo));
+  const attachPdfView = function attachPdfView(overlay, options) {
+    const opts = options || {};
+    const title = overlay.querySelector(".doc-pdf-title");
+    const frame = overlay.querySelector(".doc-pdf-frame");
+    const closeButton = overlay.querySelector(".doc-zoom-close");
+    let from = null;
+    const isOpen = () => !overlay.hidden;
+    const onKey = (event) => {
+      if (!isOpen()) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        event.stopPropagation();
+        closeButton.focus();
+      }
+    };
+    function open(url, name, returnFocus) {
+      if (isOpen()) close(false);
+      from = returnFocus || document.activeElement;
+      title.textContent = name;
+      frame.title = name;
+      frame.src = url + (opts.hash || "");
+      overlay.setAttribute("aria-label", "PDF: " + name);
+      overlay.hidden = false;
+      addEventListener("keydown", onKey, true);
+      opts.onOpen?.();
+      overlay.focus({ preventScroll: true });
+      setTimeout(takeFocusBack, 0);
+    }
+    function close(restoreFocus = true) {
+      if (!isOpen()) return;
+      overlay.hidden = true;
+      frame.removeAttribute("src");
+      title.textContent = "";
+      removeEventListener("keydown", onKey, true);
+      opts.onClose?.();
+      const back = from;
+      from = null;
+      if (restoreFocus && back?.isConnected) back.focus();
+    }
+    closeButton.addEventListener("click", () => close());
+    overlay.addEventListener("click", (event) => { if (event.target === overlay) close(); });
+    const takeFocusBack = () => { if (isOpen() && document.activeElement === frame) overlay.focus({ preventScroll: true }); };
+    frame.addEventListener("load", takeFocusBack);
+    overlay.addEventListener("pointermove", takeFocusBack);
+    return { open, close, isOpen };
+  };
+  let pdfView = null;
+  function openPdf(url, name, from) { if (!pdfView) { const holder = document.createElement("div"); holder.innerHTML = "<div class=\"doc-pdf-view\" role=\"dialog\" aria-modal=\"true\" aria-label=\"PDF\" tabindex=\"-1\" hidden><div class=\"doc-pdf-title\"></div><button class=\"doc-zoom-close\" type=\"button\" data-zoom=\"close\" title=\"Close (Esc)\" aria-label=\"Close\"><svg class=\"ui-icon\" data-icon=\"close\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button><iframe class=\"doc-pdf-frame\" title=\"\"></iframe></div>"; const overlay = holder.firstElementChild; document.body.append(overlay); pdfView = attachPdfView(overlay, { hash: PDF_VIEW_HASH.open, onOpen: () => { document.documentElement.style.overflow = "hidden"; }, onClose: () => { document.documentElement.style.overflow = ""; } }); } pdfView.open(url, name, from); }
+  async function hydratePdf(holder) { const attachment = attachmentsById.get(holder.dataset.attachmentPdf); if (!attachment) return; const url = await shownUrl("pdf", attachment, (bytes) => pdfDisplayUrl(bytes)); if (!url) return; const preview = holder.closest("figure")?.dataset.pdfView === "preview"; const frame = document.createElement("iframe"); frame.title = attachment.name; frame.src = url + (preview ? PDF_VIEW_HASH.pdf : PDF_VIEW_HASH["pdf-read"]); holder.append(frame); holder.classList.add("is-ready"); if (!preview) return; frame.tabIndex = -1; holder.tabIndex = 0; holder.setAttribute("role", "button"); holder.setAttribute("aria-label", "Open " + attachment.name); const hint = document.createElement("span"); hint.className = "pdf-open-hint"; hint.textContent = "押すと大きく開く"; holder.append(hint); holder.addEventListener("click", () => openPdf(url, attachment.name, holder)); holder.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openPdf(url, attachment.name, holder); } }); }
+  document.querySelectorAll("[data-attachment-pdf]").forEach((holder) => { if (navigator.pdfViewerEnabled === false) markUnplayable(holder); else whenNear(holder, hydratePdf); });
+  const whenIdle = typeof requestIdleCallback === "function" ? (run) => requestIdleCallback(run, { timeout: 1000 }) : (run) => setTimeout(run, 50);
+  function fillImages() { const next = [...waiting.keys()].find((element) => element.matches("[data-attachment-image]")); if (next) whenIdle(() => start(next).then(fillImages)); }
+  fillImages();
+  addEventListener("beforeprint", () => [...waiting.keys()].filter((element) => element.matches("[data-attachment-image]")).forEach((image) => start(image)));
+  document.querySelectorAll("[data-download]").forEach((button) => button.addEventListener("click", () => download(button.dataset.download)));
+  addEventListener("unload", () => objectUrls.forEach((url) => URL.revokeObjectURL(url)));
+})();
+</script>
+<script>
+(() => {
+  const createPageHistory = function createPageHistory(isReachable) {
+    let entries = [];
+    let index = -1;
+    return {
+      visit(from, to) {
+        entries = entries.slice(0, index + 1);
+        if (entries[entries.length - 1] !== from) entries.push(from);
+        entries.push(to);
+        index = entries.length - 1;
+      },
+      reachable(step) {
+        for (let i = index + step; i >= 0 && i < entries.length; i += step) {
+          if (isReachable(entries[i])) return i;
+        }
+        return -1;
+      },
+      moveTo(i) {
+        index = i;
+        return entries[i];
+      },
+      align(pageId) {
+        if (entries[index] === pageId) return;
+        for (let i = index + 1; i < entries.length; i += 1) {
+          if (entries[i] === pageId) { index = i; return; }
+        }
+        for (let i = index - 1; i >= 0; i -= 1) {
+          if (entries[i] === pageId) { index = i; return; }
+        }
+      },
+      stepBackFrom(removedId, exists) {
+        const start = entries[index] === removedId ? index - 1 : index;
+        for (let i = start; i >= 0; i -= 1) {
+          if (exists(entries[i])) { index = i; return entries[i]; }
+        }
+        return null;
+      },
+      reset() {
+        entries = [];
+        index = -1;
+      },
+    };
+  };
+  const pages = [...document.querySelectorAll("section.doc-page")];
+  const byId = new Map(pages.map((page) => [page.id, page]));
+  const tree = document.querySelector("#doc-page-tree");
+  const toggle = document.querySelector("#doc-page-tree-toggle");
+  const backButton = document.querySelector("#doc-page-back");
+  const forwardButton = document.querySelector("#doc-page-forward");
+  const pagePath = document.querySelector("#doc-page-path");
+  const positions = new Map();
+  let current = null;
+  const history = createPageHistory((id) => id !== current && byId.has(id));
+  const narrow = () => matchMedia("(max-width: 900px)").matches;
+  function syncToggle() { toggle.setAttribute("aria-expanded", String(narrow() ? tree.classList.contains("is-overlay-open") : !tree.classList.contains("is-collapsed"))); }
+  function closeOverlay() { tree.classList.remove("is-overlay-open"); syncToggle(); }
+  function show(id, restore) {
+    if (current) positions.set(current, scrollY);
+    current = id;
+    pages.forEach((page) => page.classList.toggle("is-current", page.id === id));
+    tree.querySelectorAll(".doc-page-tree-item").forEach((item) => {
+      const on = item.getAttribute("href") === "#" + id;
+      item.classList.toggle("is-current", on);
+      if (on) item.setAttribute("aria-current", "page"); else item.removeAttribute("aria-current");
+    });
+    const source = byId.get(id).querySelector(":scope > template.doc-page-path-src");
+    if (pagePath) pagePath.replaceChildren(...(source ? [source.content.cloneNode(true)] : []));
+    scrollTo(0, restore ? positions.get(id) || 0 : 0);
+    closeOverlay();
+    backButton.disabled = history.reachable(-1) < 0;
+    forwardButton.disabled = history.reachable(1) < 0;
+  }
+  // #… の読み取り。壊れた %(例 #%)で decodeURIComponent が投げると、ページの切り替えが動かず全ページが縦に並んだ(v244)。
+  function decodeHash(value) { try { return decodeURIComponent(value); } catch { return value; } }
+  function go(id) { if (!byId.has(id) || id === current) return; history.visit(current, id); show(id, false); }
+  function step(direction) { const index = history.reachable(direction); if (index >= 0) show(history.moveTo(index), true); }
+  backButton.addEventListener("click", () => step(-1));
+  forwardButton.addEventListener("click", () => step(1));
+  toggle.addEventListener("click", () => { tree.classList.toggle(narrow() ? "is-overlay-open" : "is-collapsed"); syncToggle(); });
+  const resizer = document.createElement("div");
+  resizer.className = "doc-page-tree-resizer";
+  resizer.tabIndex = 0;
+  resizer.title = "ドラッグで目次の幅を変える(ダブルクリックで元の幅)";
+  resizer.setAttribute("role", "separator");
+  resizer.setAttribute("aria-orientation", "vertical");
+  resizer.setAttribute("aria-controls", "doc-page-tree");
+  resizer.setAttribute("aria-label", "ページ目次の幅");
+  tree.after(resizer);
+  const clampPageTreeWidth = function clampPageTreeWidth(width, viewport) {
+    const DEFAULT = 240;
+    const MIN = 160;
+    const max = Math.max(MIN, Math.min(600, Math.round((viewport === undefined ? Infinity : viewport) * 0.5)));
+    const value = width === undefined ? DEFAULT : Number(width);
+    return { width: Math.round(Math.max(MIN, Math.min(max, Number.isFinite(value) ? value : DEFAULT))), min: MIN, max, defaultWidth: DEFAULT };
+  };
+  let treeWidth = clampPageTreeWidth().width;
+  let drag = null;
+  function applyTreeWidth() {
+    const shown = clampPageTreeWidth(treeWidth, innerWidth);
+    tree.style.setProperty("--doc-page-tree-width", shown.width + "px");
+    resizer.setAttribute("aria-valuenow", String(shown.width));
+    resizer.setAttribute("aria-valuemin", String(shown.min));
+    resizer.setAttribute("aria-valuemax", String(shown.max));
+  }
+  function setTreeWidth(width) { treeWidth = clampPageTreeWidth(width, innerWidth).width; applyTreeWidth(); }
+  applyTreeWidth();
+  resizer.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    resizer.setPointerCapture(event.pointerId);
+    resizer.classList.add("resizing");
+    document.documentElement.classList.add("doc-page-tree-resizing");
+    drag = { id: event.pointerId, x: event.clientX, width: tree.getBoundingClientRect().width };
+  });
+  resizer.addEventListener("pointermove", (event) => { if (drag && event.pointerId === drag.id) setTreeWidth(drag.width + event.clientX - drag.x); });
+  const endDrag = (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    drag = null;
+    resizer.classList.remove("resizing");
+    document.documentElement.classList.remove("doc-page-tree-resizing");
+  };
+  resizer.addEventListener("pointerup", endDrag);
+  resizer.addEventListener("pointercancel", endDrag);
+  resizer.addEventListener("dblclick", () => setTreeWidth(clampPageTreeWidth().defaultWidth));
+  resizer.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    setTreeWidth(treeWidth + (event.key === "ArrowLeft" ? -16 : 16));
+  });
+  addEventListener("resize", applyTreeWidth);
+  tree.addEventListener("mouseover", (event) => {
+    const item = event.target.closest && event.target.closest(".doc-page-tree-item");
+    if (!item) return;
+    if (!item.dataset.note) item.dataset.note = item.getAttribute("title") || " ";
+    const note = item.dataset.note.trim();
+    const name = item.textContent;
+    item.title = item.scrollWidth > item.clientWidth + 1 ? (note ? name + "\n" + note : name) : note;
+  });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest && event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = decodeHash(link.getAttribute("href").slice(1));
+    if (byId.has(id)) { event.preventDefault(); go(id); return; }
+    const owner = id && document.getElementById(id)?.closest("section.doc-page");
+    if (owner && owner.id !== current) go(owner.id);
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (tree.classList.contains("is-overlay-open") && !tree.contains(event.target) && !toggle.contains(event.target)) closeOverlay();
+  }, true);
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeOverlay(); });
+  const start = decodeHash(location.hash.slice(1));
+  // #… がページでなく、ページの中の見出しなどを指すときは、そのページを開いてからそこへ送る(クリックと同じ。v213)。
+  // ページの id しか見ておらず、2ページ目の見出しへのリンクで開くと1ページ目が出て、見出しは隠れたままだった。
+  const target = start && !byId.has(start) ? document.getElementById(start) : null;
+  const owner = target && target.closest("section.doc-page");
+  document.documentElement.classList.add("doc-pages-ready");
+  show(byId.has(start) ? start : owner ? owner.id : pages[0].id, false);
+  if (owner) target.scrollIntoView();
+})();
+</script>
+<script>
+(() => {
+  const main = document.querySelector("main");
+  if (!main) return;
+  const HEIGHT = 30;
+  const LEVEL = { H2: 1, H3: 2, H4: 3 };
+  const bar = document.createElement("nav");
+  bar.className = "doc-heading-path";
+  bar.hidden = true;
+  bar.setAttribute("aria-label", "いま読んでいる所の見出し");
+  document.body.append(bar);
+  let key = "";
+  let frame = 0;
+  const topOf = () => { const pageBar = document.querySelector("#doc-page-bar"); return pageBar && pageBar.getClientRects().length ? Math.max(0, pageBar.getBoundingClientRect().bottom) : 0; };
+  function update() {
+    frame = 0;
+    const top = topOf();
+    const limit = top + HEIGHT;
+    let path = [];
+    main.querySelectorAll('h2[id^="block-"], h3[id^="block-"], h4[id^="block-"]').forEach((heading) => {
+      if (!heading.getClientRects().length || heading.getBoundingClientRect().bottom > limit) return;
+      const level = LEVEL[heading.tagName];
+      path = path.filter((item) => item.level < level);
+      path.push({ level, heading });
+    });
+    if (!path.length) { bar.hidden = true; key = ""; return; }
+    const column = (document.querySelector(".doc-view") || document.body).getBoundingClientRect();
+    const textLeft = main.getBoundingClientRect().left + parseFloat(getComputedStyle(main).paddingLeft || "0");
+    bar.style.top = top + "px";
+    bar.style.left = column.left + "px";
+    bar.style.width = column.width + "px";
+    bar.style.paddingLeft = Math.max(16, Math.round(textLeft - column.left)) + "px";
+    bar.hidden = false;
+    // 見出しの番号(v217。span.heading-number)は名前の前に空白を挟んで載せる(textContent のままだと「1.1目的」とつながる)。
+    const names = path.map((item) => {
+      const number = item.heading.querySelector(".heading-number");
+      const text = (number ? item.heading.textContent.slice(number.textContent.length) : item.heading.textContent).trim() || "無題の見出し";
+      return number ? number.textContent + " " + text : text;
+    });
+    const next = path.map((item) => item.heading.id).join("/") + "|" + JSON.stringify(names);
+    if (next === key) return;
+    key = next;
+    const parts = [];
+    path.forEach((item, index) => {
+      if (index) { const sep = document.createElement("span"); sep.setAttribute("aria-hidden", "true"); sep.textContent = "›"; parts.push(sep); }
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = names[index];
+      button.title = names[index];
+      button.addEventListener("click", () => { scrollTo(0, Math.max(0, scrollY + item.heading.getBoundingClientRect().top - (topOf() + HEIGHT + 8))); schedule(); });
+      parts.push(button);
+    });
+    bar.replaceChildren(...parts);
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  // ページの切り替え(押す操作)・トグルの開閉でも見える見出しが変わる。
+  document.addEventListener("click", () => setTimeout(schedule, 0));
+  document.addEventListener("toggle", schedule, true);
+  schedule();
+})();
+</script>
+<script>
+(() => {
+  const attachZoomPan = function attachZoomPan(viewport, content, size, controls) {
+    const parts = controls || {};
+    const state = { scale: 1, x: 0, y: 0, fitted: true, drag: null, dragged: false };
+    const touches = new Map();
+    let pinch = null;
+    const box = () => viewport.getBoundingClientRect();
+    const fitScale = () => {
+      const rect = box();
+      const padding = rect.width <= 800 ? 32 : 112;
+      return Math.max(0.01, Math.min((rect.width - padding) / size.width, (rect.height - padding) / size.height));
+    };
+    const limits = () => {
+      const fit = fitScale();
+      return [Math.min(fit, 1) / 4, Math.max(fit, 1) * 8];
+    };
+    Object.assign(content.style, {
+      position: "absolute", left: "0", top: "0", margin: "0", maxWidth: "none", maxHeight: "none",
+      width: size.width + "px", height: size.height + "px", transformOrigin: "0 0",
+    });
+    const edges = (rect) => {
+      const side = 16;
+      let top = side;
+      [].concat(parts.bar || []).forEach((node) => {
+        const bar = node.getBoundingClientRect();
+        if (bar.height > 0) top = Math.max(top, bar.bottom - rect.top + side / 2);
+      });
+      return { top, side };
+    };
+    const place = (length, span, before, after, current) => (length + before + after <= span
+      ? (span - length) / 2
+      : Math.min(before, Math.max(span - length - after, current)));
+    const show = () => {
+      const rect = box();
+      const width = size.width * state.scale;
+      const height = size.height * state.scale;
+      const room = edges(rect);
+      state.x = place(width, rect.width, room.side, room.side, state.x);
+      state.y = place(height, rect.height, room.top, room.side, state.y);
+      content.style.transform = "translate(" + state.x + "px, " + state.y + "px) scale(" + state.scale + ")";
+      if (parts.label) parts.label.textContent = Math.round(state.scale * 100) + "%";
+      viewport.classList.toggle("is-pannable", width + 2 * room.side > rect.width + 0.5 || height + room.top + room.side > rect.height + 0.5);
+    };
+    const zoomTo = (next, cx, cy) => {
+      const [low, high] = limits();
+      const target = Math.min(high, Math.max(low, next));
+      const rect = box();
+      const px = cx === undefined ? rect.width / 2 : cx;
+      const py = cy === undefined ? rect.height / 2 : cy;
+      state.x = px - (px - state.x) * (target / state.scale);
+      state.y = py - (py - state.y) * (target / state.scale);
+      state.scale = target;
+      state.fitted = false;
+      show();
+    };
+    const fit = () => {
+      const rect = box();
+      state.scale = fitScale();
+      state.fitted = true;
+      state.x = (rect.width - size.width * state.scale) / 2;
+      state.y = (rect.height - size.height * state.scale) / 2;
+      show();
+    };
+    const actual = (cx, cy) => zoomTo(1, cx, cy);
+    const local = (event) => {
+      const rect = box();
+      return [event.clientX - rect.left, event.clientY - rect.top];
+    };
+    const onWheel = (event) => {
+      event.preventDefault();
+      const [cx, cy] = local(event);
+      const delta = event.deltaY * (event.deltaMode === 1 ? 33 : event.deltaMode === 2 ? 400 : 1);
+      zoomTo(state.scale * Math.pow(1.0018, -delta), cx, cy);
+    };
+    const pinchMetrics = () => {
+      const [a, b] = [...touches.values()];
+      const rect = box();
+      return { distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), cx: (a.x + b.x) / 2 - rect.left, cy: (a.y + b.y) / 2 - rect.top };
+    };
+    const endPinch = () => {
+      pinch = null;
+      const rest = [...touches.entries()][0];
+      if (rest) state.drag = { id: rest[0], x: rest[1].x, y: rest[1].y, startX: state.x, startY: state.y };
+    };
+    const onDown = (event) => {
+      if (event.button !== 0 || event.target.closest?.("button")) return;
+      if (event.pointerType === "touch" || event.pointerType === "pen") {
+        touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (touches.size === 2) {
+          state.drag = null;
+          state.dragged = true;
+          viewport.classList.remove("is-dragging");
+          touches.forEach((_, id) => { try { viewport.setPointerCapture?.(id); } catch { /* 捕まえられなくても、枠の中の動きは受けられる */ } });
+          const m = pinchMetrics();
+          pinch = { distance: m.distance, cx: m.cx, cy: m.cy, scale: state.scale, x: state.x, y: state.y };
+          return;
+        }
+        if (touches.size > 2) return;
+      }
+      state.drag = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: state.x, startY: state.y };
+      state.dragged = false;
+    };
+    const onMove = (event) => {
+      if (touches.has(event.pointerId)) touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pinch && touches.size === 2) {
+        const m = pinchMetrics();
+        const [low, high] = limits();
+        const target = Math.min(high, Math.max(low, pinch.scale * (m.distance / pinch.distance)));
+        state.x = m.cx - (pinch.cx - pinch.x) * (target / pinch.scale);
+        state.y = m.cy - (pinch.cy - pinch.y) * (target / pinch.scale);
+        state.scale = target;
+        state.fitted = false;
+        show();
+        return;
+      }
+      if (!state.drag || event.pointerId !== state.drag.id) return;
+      const dx = event.clientX - state.drag.x;
+      const dy = event.clientY - state.drag.y;
+      if (!state.dragged && Math.abs(dx) + Math.abs(dy) > 3) {
+        state.dragged = true;
+        try { viewport.setPointerCapture?.(event.pointerId); } catch { /* 捕まえられなくても動かせる */ }
+        viewport.classList.add("is-dragging");
+      }
+      if (!state.dragged) return;
+      state.x = state.drag.startX + dx;
+      state.y = state.drag.startY + dy;
+      show();
+    };
+    const onUp = (event) => {
+      if (touches.delete(event.pointerId) && pinch) {
+        if (viewport.hasPointerCapture?.(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+        endPinch();
+        return;
+      }
+      if (!state.drag || event.pointerId !== state.drag.id) return;
+      if (viewport.hasPointerCapture?.(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+      viewport.classList.remove("is-dragging");
+      state.drag = null;
+    };
+    const onDragStart = (event) => event.preventDefault();
+    const onDoubleClick = (event) => {
+      if (event.target.closest?.("button")) return;
+      event.preventDefault();
+      const [cx, cy] = local(event);
+      if (Math.abs(state.scale - 1) < 0.01) {
+        if (Math.abs(fitScale() - 1) < 0.01) zoomTo(2, cx, cy);
+        else fit();
+      } else actual(cx, cy);
+    };
+    const handleKey = (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return false;
+      const step = 80;
+      const moves = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+      if (event.key === "+" || event.key === "=") zoomTo(state.scale * 1.25);
+      else if (event.key === "-" || event.key === "_") zoomTo(state.scale / 1.25);
+      else if (event.key === "0") fit();
+      else if (event.key === "1") actual();
+      else if (moves[event.key]) {
+        state.x += moves[event.key][0];
+        state.y += moves[event.key][1];
+        show();
+      } else return false;
+      event.preventDefault();
+      return true;
+    };
+    const buttons = [[parts.zoomIn, () => zoomTo(state.scale * 1.25)], [parts.zoomOut, () => zoomTo(state.scale / 1.25)], [parts.fit, fit], [parts.actual, () => actual()]]
+      .filter(([button]) => button);
+    const clicks = buttons.map(([button, run]) => {
+      const listener = (event) => {
+        event.stopPropagation();
+        run();
+      };
+      button.addEventListener("click", listener);
+      return [button, listener];
+    });
+    viewport.addEventListener("wheel", onWheel, { passive: false });
+    viewport.addEventListener("pointerdown", onDown);
+    viewport.addEventListener("pointermove", onMove);
+    viewport.addEventListener("pointerup", onUp);
+    viewport.addEventListener("pointercancel", onUp);
+    viewport.addEventListener("dblclick", onDoubleClick);
+    viewport.addEventListener("dragstart", onDragStart);
+    fit();
+    return {
+      fit,
+      actual,
+      zoomBy: (factor) => zoomTo(state.scale * factor),
+      handleKey,
+      resize: () => (state.fitted ? fit() : show()),
+      wasDragged: () => state.dragged,
+      state: () => ({ scale: state.scale, x: state.x, y: state.y, fitted: state.fitted }),
+      destroy() {
+        viewport.removeEventListener("wheel", onWheel);
+        viewport.removeEventListener("pointerdown", onDown);
+        viewport.removeEventListener("pointermove", onMove);
+        viewport.removeEventListener("pointerup", onUp);
+        viewport.removeEventListener("pointercancel", onUp);
+        viewport.removeEventListener("dblclick", onDoubleClick);
+        viewport.removeEventListener("dragstart", onDragStart);
+        clicks.forEach(([button, listener]) => button.removeEventListener("click", listener));
+        viewport.classList.remove("is-pannable", "is-dragging");
+        ["position", "left", "top", "margin", "maxWidth", "maxHeight", "width", "height", "transformOrigin", "transform"].forEach((key) => { content.style[key] = ""; });
+      },
+    };
+  };
+  const svgNaturalSize = function svgNaturalSize(svg) {
+    const view = svg.viewBox?.baseVal;
+    if (view && view.width > 0 && view.height > 0) return { width: view.width, height: view.height };
+    const width = Number.parseFloat(svg.getAttribute("width"));
+    const height = Number.parseFloat(svg.getAttribute("height"));
+    if (width > 0 && height > 0) return { width, height };
+    const rect = svg.getBoundingClientRect();
+    return { width: Math.max(1, rect.width), height: Math.max(1, rect.height) };
+  };
+  const moveZoomFocus = function moveZoomFocus(container, backward) {
+    const buttons = [...container.querySelectorAll("button")].filter((button) => button.offsetParent !== null);
+    if (!buttons.length) return;
+    const at = buttons.indexOf(document.activeElement);
+    buttons[at < 0 ? (backward ? buttons.length - 1 : 0) : (at + (backward ? -1 : 1) + buttons.length) % buttons.length].focus();
+  };
+  const overlay = document.createElement("div");
+  overlay.className = "doc-zoom";
+  overlay.hidden = true;
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.tabIndex = -1;
+  // 道具は zoomToolbarHtml(エディタと同じ HTML。見た目は SHARED_CSS.zoomBar)
+  overlay.innerHTML = "<div class=\"doc-zoom-bar\"><button class=\"doc-zoom-tool\" type=\"button\" data-zoom=\"out\" title=\"Zoom out (-)\" aria-label=\"Zoom out\"><svg class=\"ui-icon\" data-icon=\"minus\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14\"/></svg></button><span class=\"doc-zoom-level\" aria-live=\"polite\">100%</span><button class=\"doc-zoom-tool\" type=\"button\" data-zoom=\"in\" title=\"Zoom in (+)\" aria-label=\"Zoom in\"><svg class=\"ui-icon\" data-icon=\"plus\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5v14M5 12h14\"/></svg></button><button class=\"doc-zoom-tool doc-zoom-text\" type=\"button\" data-zoom=\"fit\" title=\"Fit to screen (0)\">Fit</button><button class=\"doc-zoom-tool doc-zoom-text\" type=\"button\" data-zoom=\"actual\" title=\"Actual size (1)\">100%</button></div><button class=\"doc-zoom-close\" type=\"button\" data-zoom=\"close\" title=\"Close (Esc)\" aria-label=\"Close\"><svg class=\"ui-icon\" data-icon=\"close\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>";
+  document.body.append(overlay);
+  const button = (name) => overlay.querySelector('[data-zoom="' + name + '"]');
+  let viewer = null;
+  let content = null;
+  let returnFocus = null;
+  function close() {
+    if (overlay.hidden) return;
+    viewer?.destroy();
+    viewer = null;
+    content?.remove();
+    content = null;
+    overlay.hidden = true;
+    document.documentElement.style.overflow = "";
+    returnFocus?.focus?.();
+  }
+  function open(node, size, label, from) {
+    close();
+    content = node;
+    returnFocus = from;
+    overlay.setAttribute("aria-label", label);
+    overlay.append(node);
+    overlay.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    viewer = attachZoomPan(overlay, node, size, { zoomIn: button("in"), zoomOut: button("out"), fit: button("fit"), actual: button("actual"), label: overlay.querySelector(".doc-zoom-level"), bar: [overlay.querySelector(".doc-zoom-bar"), button("close")] });
+    // 開いた直後は拡大表示そのものを選ぶ(エディタと同じ。図を一度押した状態)。Tab でボタンへ移る
+    overlay.focus({ preventScroll: true });
+  }
+  function openFrom(target) {
+    const image = target.closest?.("figure.image-attachment img");
+    if (image) {
+      if (!image.naturalWidth || !image.naturalHeight) return false;
+      const copy = new Image();
+      copy.src = image.src;
+      copy.alt = image.alt;
+      copy.draggable = false;
+      open(copy, { width: image.naturalWidth, height: image.naturalHeight }, "Image preview", image);
+      return true;
+    }
+    const svg = target.closest?.(".doc-chart-canvas")?.querySelector("svg");
+    if (!svg) return false;
+    const holder = document.createElement("div");
+    holder.className = "doc-chart doc-zoom-svg";
+    const copy = svg.cloneNode(true);
+    copy.removeAttribute("width");
+    copy.removeAttribute("height");
+    copy.style.maxWidth = "none";
+    copy.style.width = "100%";
+    copy.style.height = "100%";
+    holder.append(copy);
+    open(holder, svgNaturalSize(svg), "Diagram preview", target.closest(".doc-chart-canvas"));
+    return true;
+  }
+  document.querySelectorAll("figure.image-attachment img, .doc-chart-canvas").forEach((item) => {
+    if (!item.hasAttribute("tabindex")) item.tabIndex = 0;
+  });
+  document.addEventListener("dblclick", (event) => {
+    if (!overlay.hidden || !openFrom(event.target)) return;
+    event.preventDefault();
+  });
+  button("close").addEventListener("click", close);
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay && !viewer?.wasDragged()) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (overlay.hidden) {
+      if (event.key === "Enter" && openFrom(event.target)) event.preventDefault();
+      return;
+    }
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+    } else if (event.key === "Tab") {
+      event.preventDefault();
+      moveZoomFocus(overlay, event.shiftKey);
+    } else viewer?.handleKey(event);
+  });
+  addEventListener("resize", () => viewer?.resize());
+})();
+</script>
+</body>
+</html>

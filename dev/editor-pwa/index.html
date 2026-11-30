@@ -1,0 +1,394 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) woodenCaliper -->
+<!-- doc-pages-ready は、エディタではいつも付ける(保存HTMLのランタイムが付ける印と同じ。目次・つまみの規則が保存HTMLと同じになる)。 -->
+<html lang="ja" class="doc-pages-ready">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<!-- 本文の見た目の正(document-style.js)は style.css より前に入れる(style.css は var(--doc-…) で読む)。 -->
+<!-- 数式の変換(tex-math.js。Issue #207)は document-format.js より前(読み込んだその場で window.TexMath を読む)。 -->
+<script src="./tex-math.js"></script>
+<!-- コードの言語と色分け(code-highlight.js。Issue #207 の4回目)も document-format.js より前(読み込んだその場で create を呼ぶ)。 -->
+<script src="./code-highlight.js"></script>
+<script src="./document-format.js"></script>
+<script src="./document-style.js"></script>
+<link rel="stylesheet" href="./style.css">
+<title>Monolio</title>
+</head>
+<body>
+<div class="app">
+  <aside class="doc-page-tree" id="page-tree" aria-label="ページ目次"></aside>
+  <div class="doc-page-tree-resizer" id="page-tree-resizer" role="separator" aria-orientation="vertical" aria-controls="page-tree"
+    aria-label="ページ目次の幅" tabindex="0" title="ドラッグで目次の幅を変える(ダブルクリックで元の幅)"></div>
+  <main class="main">
+    <header class="toolbar">
+      <nav class="menubar" id="menubar" aria-label="アプリのメニュー">
+        <i data-page-nav></i>
+        <div class="menu">
+          <button class="menu-button" id="menu-file-button" type="button" aria-haspopup="menu" aria-expanded="false">ファイル</button>
+          <div class="menu-panel" id="menu-file-panel" role="menu" aria-labelledby="menu-file-button" hidden>
+            <button class="menu-command" id="menu-new-document" type="button" role="menuitem">新しい文書</button>
+            <button class="menu-command" id="menu-open-document" type="button" role="menuitem">開く<span class="menu-shortcut">Ctrl+O</span></button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="menu-command" id="menu-save" type="button" role="menuitem">保存<span class="menu-shortcut">Ctrl+S</span></button>
+            <button class="menu-command" id="menu-save-as" type="button" role="menuitem">名前を付けて保存</button>
+            <button class="menu-command" id="menu-check-document" type="button" role="menuitem" title="参照切れ・表の式のエラー・グラフ・図・数式の誤りを全ページから探して一覧にする">文書をチェック…</button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="menu-command" id="menu-export-markdown" type="button" role="menuitem" title="全ページを1つの .md ファイルに書き出す(画像・添付は名前だけ)">Markdown に書き出す</button>
+            <button class="menu-command" id="menu-import-markdown" type="button" role="menuitem" title=".md ファイルを新しいページとして読み込む">Markdown を読み込む…</button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="menu-command" id="menu-print" type="button" role="menuitem">印刷・PDF<span class="menu-shortcut">Ctrl+P</span></button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="menu-command" id="menu-licenses" type="button" role="menuitem" title="Monolio のライセンス(GPL-3.0-or-later)と、第三者のソフトウェアの表記">ライセンス情報…</button>
+          </div>
+        </div>
+        <div class="menu">
+          <button class="menu-button" id="menu-edit-button" type="button" aria-haspopup="menu" aria-expanded="false">編集</button>
+          <div class="menu-panel" id="menu-edit-panel" role="menu" aria-labelledby="menu-edit-button" hidden>
+            <button class="menu-command" id="menu-undo" type="button" role="menuitem">元に戻す<span class="menu-shortcut">Ctrl+Z</span></button>
+            <button class="menu-command" id="menu-redo" type="button" role="menuitem">やり直す<span class="menu-shortcut">Ctrl+Y</span></button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="menu-command" id="menu-palette" type="button" role="menuitem">コマンドパレット<span class="menu-shortcut">Ctrl+K</span></button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="menu-command" id="menu-find" type="button" role="menuitem">検索<span class="menu-shortcut">Ctrl+F</span></button>
+            <button class="menu-command" id="menu-replace" type="button" role="menuitem">検索と置換<span class="menu-shortcut">Ctrl+H</span></button>
+            <div class="menu-separator" role="separator"></div>
+            <button class="menu-command" id="menu-char-count" type="button" role="menuitem" title="このページと、選んでいる文字の数">文字数…</button>
+          </div>
+        </div>
+        <div class="menu">
+          <button class="menu-button" id="menu-view-button" type="button" aria-haspopup="menu" aria-expanded="false">表示</button>
+          <div class="menu-panel" id="menu-view-panel" role="menu" aria-labelledby="menu-view-button" hidden>
+            <!-- いま読んでいる所の見出しを上に残す設定は、この画面の好みで、文書には入らない。 -->
+            <button class="menu-command menu-check" id="menu-heading-path" type="button" role="menuitemcheckbox" aria-checked="true" title="スクロールしても、いま読んでいる所の見出しを上に残す(この画面の好み)">見出しを上に残す</button>
+            <div class="menu-separator" role="separator"></div>
+            <!-- 見出しの番号は文書の設定で、文書に保存される(Undo できる)。 -->
+            <button class="menu-command menu-check" id="menu-heading-numbers" type="button" role="menuitemcheckbox" aria-checked="false" title="見出し1〜3に 1 / 1.1 / 1.1.1 の番号を付ける(この文書に保存)">見出しに番号</button>
+            <!-- 文書の書体と小さい文字は文書の設定で、文書に保存される(Undo できる)。
+               見本の「Ag」はその書体で描く(書体の並びは app.js が fmt.DOCUMENT_FONT_STACKS から入れる)。 -->
+            <div class="menu-group-label" id="menu-font-style-label">文書の書体</div>
+            <div class="menu-font-styles" role="group" aria-labelledby="menu-font-style-label">
+              <button class="menu-command menu-font-style" id="menu-font-default" type="button" role="menuitemradio" aria-checked="true" data-font-style="default" title="既定の書体(環境標準のゴシック。この文書に保存)"><span class="menu-font-sample">Ag</span><span>標準</span></button>
+              <button class="menu-command menu-font-style" id="menu-font-serif" type="button" role="menuitemradio" aria-checked="false" data-font-style="serif" title="明朝(Serif。この文書に保存)"><span class="menu-font-sample">Ag</span><span>明朝</span></button>
+              <button class="menu-command menu-font-style" id="menu-font-mono" type="button" role="menuitemradio" aria-checked="false" data-font-style="mono" title="等幅(Mono。この文書に保存)"><span class="menu-font-sample">Ag</span><span>等幅</span></button>
+            </div>
+            <button class="menu-command menu-check" id="menu-small-text" type="button" role="menuitemcheckbox" aria-checked="false" title="本文と見出しの文字を小さくする(この文書に保存)">小さい文字</button>
+            <div class="menu-separator" role="separator"></div>
+            <!-- 本文の欄の幅は、この画面の好みで、文書には入らない(保存した HTML の見え方は変わらない)。 -->
+            <button class="menu-command" id="menu-content-width" type="button" role="menuitem" title="本文の欄の幅を変える(この画面の好み。文書には保存しない)">本文の幅…</button>
+            <button class="menu-command" id="menu-page-graph" type="button" role="menuitem" title="ページを点、ページどうしのリンクを線にした図。点を押すとそのページへ移る">ページのつながり…</button>
+          </div>
+        </div>
+        <div class="menu">
+          <button class="menu-button" id="menu-files-button" type="button" aria-haspopup="menu" aria-expanded="false">添付</button>
+          <div class="menu-panel" id="menu-files-panel" role="menu" aria-labelledby="menu-files-button" hidden>
+            <button class="menu-command" id="attach-files" type="button" role="menuitem">ファイルを添付</button>
+            <button class="menu-command" id="embed-font" type="button" role="menuitem">フォントを埋め込む</button>
+            <div class="menu-separator" role="separator"></div>
+            <div class="menu-list" id="attachment-summary"></div>
+          </div>
+        </div>
+        <div class="menu">
+          <button class="menu-button" id="menu-help-button" type="button" aria-haspopup="menu" aria-expanded="false">ヘルプ</button>
+          <div class="menu-panel" id="menu-help-panel" role="menu" aria-labelledby="menu-help-button" hidden>
+            <button class="menu-command" id="menu-guide" type="button" role="menuitem" title="使い方を右のパネルで読む(文書はそのまま)">操作ガイド</button>
+            <button class="menu-command" id="menu-shortcuts" type="button" role="menuitem">ショートカットの一覧…</button>
+            <button class="menu-command" id="menu-open-sample" type="button" role="menuitem" title="Monolio の機能をひととおり使った見本の文書を開く(試しに書き換えられます)">機能見本を開く</button>
+          </div>
+        </div>
+        <span class="doc-file-state" id="file-state" hidden><span class="file-state-name"></span><span class="file-state-mark"></span></span>
+        <button class="draft-toggle" id="draft-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" title="前回、保存しないまま終わった文書の控え" hidden></button>
+      </nav>
+      <i data-page-path="page-path"></i>
+      <div class="toolbar-group format-toolbar" aria-label="文字の書式">
+        <div class="font-field" id="format-font-field">
+          <button class="format-select font-trigger" id="format-font" type="button" title="フォント" aria-label="フォント" aria-haspopup="listbox" aria-expanded="false" aria-controls="format-font-menu"></button>
+          <div class="font-popover" id="format-font-menu" hidden>
+            <input class="font-search" id="format-font-search" type="text" autocomplete="off" spellcheck="false" placeholder="フォントを検索" aria-label="フォントを検索" role="combobox" aria-expanded="true" aria-controls="format-font-list" aria-autocomplete="list">
+            <div class="font-list" id="format-font-list" role="listbox" aria-label="フォントの一覧"></div>
+          </div>
+        </div>
+        <div class="size-field" id="format-size-field">
+          <button class="size-step" id="format-size-decrement" type="button" title="文字を小さく (Ctrl+Shift+,)" aria-label="文字を小さく"><i data-ui-icon="minus"></i></button>
+          <input class="size-input" id="format-size" type="text" inputmode="numeric" autocomplete="off" title="文字の大きさ" aria-label="文字の大きさ" role="combobox" aria-haspopup="listbox" aria-expanded="false">
+          <button class="size-step" id="format-size-increment" type="button" title="文字を大きく (Ctrl+Shift+.)" aria-label="文字を大きく"><i data-ui-icon="plus"></i></button>
+          <div class="size-popover" id="format-size-menu" role="listbox" aria-label="文字の大きさの一覧" hidden></div>
+        </div>
+        <button class="format-button" id="format-bold" title="太字 (Ctrl+B)" aria-label="太字"><i data-ui-icon="format-bold"></i></button>
+        <button class="format-button" id="format-italic" title="斜体 (Ctrl+I)" aria-label="斜体"><i data-ui-icon="format-italic"></i></button>
+        <button class="format-button" id="format-underline" title="下線 (Ctrl+U)" aria-label="下線"><i data-ui-icon="format-underlined"></i></button>
+        <button class="format-button" id="format-strike" title="取り消し線" aria-label="取り消し線"><i data-ui-icon="format-strikethrough"></i></button>
+        <button class="format-button" id="format-link" type="button" title="リンク" aria-label="リンク" aria-haspopup="dialog" aria-expanded="false"><i data-ui-icon="link"></i></button>
+        <button class="format-button" id="format-math" title="数式 (Ctrl+Shift+E)" aria-label="数式を入れる"><i data-ui-icon="sqrt"></i></button>
+        <button class="format-button" id="format-reset" title="書式を消す" aria-label="書式を消す"><i data-ui-icon="format-clear"></i></button>
+        <!-- 文字の色と背景の色(2026-10-30。JIRA の色の選び方と同じ形: ボタン1つで、2つを選べる画面が開く。ユーザー指示)。
+           画面の中で混乱しないよう、文字の色は色の四角、背景の色は「A」の見本で見せる。ボタンの「A」も、下の線が文字の色・後ろが背景の色。 -->
+        <div class="color-picker" id="format-color-picker">
+          <button class="color-tool" id="format-color-trigger" type="button" title="文字の色・背景の色" aria-label="文字の色・背景の色" aria-haspopup="menu" aria-expanded="false">
+            <span class="color-glyph" id="format-background-indicator" aria-hidden="true">A</span>
+            <span class="color-indicator" id="format-color-indicator" aria-hidden="true"></span>
+          </button>
+          <div class="color-popover" id="format-color-menu" role="menu" aria-label="文字の色・背景の色" hidden>
+            <div class="color-popover-title" aria-hidden="true">文字の色</div>
+            <div class="color-options" id="format-color-options"></div>
+            <label class="color-swatch custom-color-swatch" title="ほかの文字の色">
+              <span class="custom-color-chip" id="format-color-custom-chip" aria-hidden="true">+</span>
+              <span class="sr-only">ほかの文字の色</span>
+              <input id="format-color" type="color" value="#202124" aria-label="ほかの文字の色">
+            </label>
+            <div class="color-popover-title" aria-hidden="true">背景の色</div>
+            <div class="color-options" id="format-background-options"></div>
+            <label class="color-swatch custom-color-swatch custom-background-swatch" title="ほかの背景の色">
+              <span class="custom-color-chip" id="format-background-custom-chip" aria-hidden="true">+</span>
+              <span class="sr-only">ほかの背景の色</span>
+              <input id="format-background" type="color" value="#ffffff" aria-label="ほかの背景の色">
+            </label>
+            <button class="color-clear" id="format-background-clear" type="button" role="menuitem"><i data-ui-icon="format-clear"></i><span>背景の色を消す</span></button>
+          </div>
+        </div>
+        <button class="toolbar-command" id="attach-files-toolbar" type="button" title="ファイルを添付" aria-label="ファイルを添付"><i data-ui-icon="plus"></i> 添付</button>
+        <!-- 表の操作はフローティングだと本文へ覆いかぶさって文字が隠れるため、上部のツールバーに出す。 -->
+        <input class="hidden" id="open-input" type="file" accept=".html,text/html">
+        <input class="hidden" id="attach-input" type="file" multiple>
+        <input class="hidden" id="markdown-input" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple>
+        <input class="hidden" id="cover-input" type="file" accept="image/*">
+        <input class="hidden" id="font-input" type="file" accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf" multiple>
+      </div>
+      <!-- 文書内検索・置換は、本文の流れを押し下げないよう、ツールバー直下の右端に控えめに浮かべる(Notion / Google ドキュメントの検索バーと同じ位置取り)。 -->
+      <div class="search-bar" id="search-bar" role="search" aria-label="検索と置換" hidden>
+        <div class="search-row">
+          <input class="search-text" id="search-input" type="text" placeholder="文書の中を検索" aria-label="文書の中を検索" autocomplete="off" spellcheck="false">
+          <span class="search-count" id="search-count" aria-live="polite"></span>
+          <button class="search-button" id="search-prev" type="button" title="前へ (Shift+Enter)" aria-label="前の一致へ"><i data-ui-icon="arrow-up"></i></button>
+          <button class="search-button" id="search-next" type="button" title="次へ (Enter)" aria-label="次の一致へ"><i data-ui-icon="arrow-down"></i></button>
+          <button class="search-button" id="search-close" type="button" title="閉じる (Esc)" aria-label="検索を閉じる"><i data-ui-icon="close"></i></button>
+        </div>
+        <div class="search-row search-scope-row">
+          <select class="search-scope" id="search-scope" aria-label="検索の範囲" title="検索の範囲">
+            <option value="page">このページ</option>
+            <option value="subtree">このページと子ページ</option>
+            <option value="all">全ページ</option>
+          </select>
+          <span class="search-page" id="search-page" aria-live="polite"></span>
+        </div>
+        <div class="search-row" id="search-replace-row" hidden>
+          <input class="search-text" id="search-replace-input" type="text" placeholder="置き換える文字" aria-label="置き換える文字" autocomplete="off" spellcheck="false">
+          <button class="search-action" id="search-replace-one" type="button">置換</button>
+          <button class="search-action" id="search-replace-all" type="button">すべて置換</button>
+        </div>
+      </div>
+      <span class="sr-only" id="status" aria-live="polite">準備できました</span>
+    </header>
+    <nav class="doc-heading-path" id="heading-path" aria-label="いま読んでいる所の見出し" hidden></nav>
+    <div class="table-toolbar" id="table-toolbar" role="group" aria-label="表の道具" hidden></div>
+
+    <div class="page-cover" id="page-cover" hidden>
+      <img class="page-cover-image" id="page-cover-image" alt="" draggable="false">
+      <div class="page-cover-tools" id="page-cover-tools">
+        <button class="page-cover-tool" id="page-cover-change" type="button" aria-haspopup="menu" aria-expanded="false">カバーを変更</button>
+        <button class="page-cover-tool" id="page-cover-reposition" type="button" aria-pressed="false">位置を調整</button>
+        <button class="page-cover-tool" id="page-cover-remove" type="button">削除</button>
+      </div>
+      <div class="page-cover-hint" id="page-cover-hint" hidden>ドラッグで位置を合わせる</div>
+    </div>
+    <section class="doc">
+      <div class="title-row">
+        <div class="page-head-tools" id="page-head-tools">
+          <button class="page-head-tool" id="page-add-icon" type="button" aria-haspopup="menu" aria-expanded="false"><i data-ui-icon="emoji"></i>アイコンを追加</button>
+          <button class="page-head-tool" id="page-add-cover" type="button" aria-haspopup="menu" aria-expanded="false"><i data-ui-icon="image"></i>カバーを追加</button>
+        </div>
+        <div class="page-icon-row" id="page-icon-row" hidden>
+          <button class="page-icon" id="page-icon" type="button" aria-haspopup="menu" aria-expanded="false" title="アイコンを変更・削除" aria-label="ページのアイコン"></button>
+        </div>
+        <div class="title" id="doc-title" contenteditable="true" role="textbox" aria-label="ページの題名">Untitled</div>
+        <button class="page-backlinks" id="page-backlinks" type="button" aria-haspopup="menu" aria-expanded="false" hidden><i data-ui-icon="link"></i><span class="page-backlinks-count" id="page-backlinks-count"></span></button>
+        <button class="page-lock-toggle" id="page-lock-toggle" type="button" aria-pressed="false" title="ページをロック" aria-label="ページをロック"><i data-ui-icon="lock-open"></i></button>
+      </div>
+      <div class="blocks" id="blocks"></div>
+    </section>
+  </main>
+</div>
+
+<div class="block-marquee" id="block-marquee" aria-hidden="true" hidden></div>
+<div class="app-notice" id="notice" aria-hidden="true" hidden></div>
+<div class="popover" id="slash-menu" role="listbox" aria-label="ブロックの種類" hidden></div>
+<div class="popover date-popover" id="date-popover" role="dialog" aria-label="日付" hidden>
+  <input class="date-input" id="date-input" type="date" aria-label="日付">
+</div>
+<div class="popover link-popover" id="link-popover" role="dialog" aria-label="リンク" hidden>
+  <input class="link-url" id="link-url" type="text" placeholder="https://… またはメールアドレス" autocomplete="off" spellcheck="false" aria-label="リンクの行き先">
+  <div class="link-popover-actions">
+    <button class="link-apply" id="link-apply" type="button">適用</button>
+    <button class="link-remove" id="link-remove" type="button" hidden>リンクを外す</button>
+  </div>
+  <div class="link-popover-error" id="link-error" role="alert" hidden></div>
+</div>
+<div class="popover content-width-popover" id="content-width-popover" role="dialog" aria-label="本文の幅" hidden>
+  <div class="content-width-head">本文の幅 <span class="content-width-value" id="content-width-value"></span></div>
+  <input class="content-width-range" id="content-width-range" type="range" min="600" max="2400" step="20" aria-label="本文の幅">
+  <div class="content-width-actions">
+    <button id="content-width-default" type="button">標準に戻す</button>
+    <button id="content-width-full" type="button">画面いっぱい</button>
+  </div>
+  <div class="content-width-note">この画面の好みです(文書には保存しません)</div>
+</div>
+<!-- 改行は数えない。空白は「文字数」に入れ、「空白を除く」には入れない。 -->
+<div class="popover count-popover" id="count-popover" role="dialog" aria-label="文字数" hidden>
+  <div class="count-head">文字数</div>
+  <table class="count-table">
+    <thead><tr><th scope="col"></th><th scope="col">文字数</th><th scope="col">空白を除く</th></tr></thead>
+    <tbody id="count-rows"></tbody>
+  </table>
+  <div class="count-note">改行は数えません。表は見えている値、図・数式のコードは数えません。</div>
+</div>
+<!-- ショートカットの一覧(Help メニュー)。app.js の openShortcutPopover が出す。効くキーを変えたら、ここも直す。 -->
+<div class="popover shortcut-popover" id="shortcut-popover" role="dialog" aria-label="ショートカットの一覧" hidden>
+  <div class="shortcut-head">ショートカットの一覧</div>
+  <div class="shortcut-columns">
+    <section>
+      <h3>ファイル</h3>
+      <dl>
+        <dt><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd>保存</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>O</kbd></dt><dd>開く</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>P</kbd></dt><dd>印刷・PDF</dd>
+      </dl>
+      <h3>編集</h3>
+      <dl>
+        <dt><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></dt><dd>元に戻す / やり直す</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd></dt><dd>検索 / 置換</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>K</kbd></dt><dd>コマンドパレット</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>A</kbd></dt><dd>ブロックの中、ページ全体の順に選ぶ</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></dt><dd>書式なしで貼り付け</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>Home</kbd> / <kbd>End</kbd></dt><dd>ページの先頭 / 末尾へ</dd>
+      </dl>
+      <h3>文字の書式</h3>
+      <dl>
+        <dt><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd></dt><dd>太字 / 斜体 / 下線</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> / <kbd>.</kbd></dt><dd>文字を小さく / 大きく</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></dt><dd>文中に数式を入れる</dd>
+      </dl>
+    </section>
+    <section>
+      <h3>ブロック</h3>
+      <dl>
+        <dt><kbd>/</kbd></dt><dd>ブロックの種類の一覧(続けて打つと絞り込み)</dd>
+        <dt><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>字下げ / 字下げを戻す</dd>
+        <dt><kbd>@</kbd></dt><dd>ページへのリンク</dd>
+        <dt><kbd>:</kbd></dt><dd>絵文字</dd>
+        <dt><kbd>Ctrl</kbd>+クリック</dt><dd>リンクを開く</dd>
+      </dl>
+      <h3>行の先頭で打つ(スペースで変わる)</h3>
+      <dl>
+        <dt><kbd>#</kbd> 〜 <kbd>#####</kbd></dt><dd>見出し1〜5</dd>
+        <dt><kbd>-</kbd> <kbd>*</kbd> <kbd>+</kbd></dt><dd>箇条書き</dd>
+        <dt><kbd>1.</kbd></dt><dd>番号付き</dd>
+        <dt><kbd>[]</kbd></dt><dd>チェックボックス</dd>
+        <dt><kbd>&gt;</kbd></dt><dd>引用</dd>
+        <dt><kbd>```</kbd></dt><dd>コード(スペースなし)</dd>
+        <dt><kbd>---</kbd></dt><dd>区切り線(スペースなし)</dd>
+      </dl>
+    </section>
+  </div>
+  <div class="shortcut-actions"><button id="shortcut-close" type="button">閉じる</button></div>
+</div>
+<div class="popover page-graph-popover" id="page-graph-popover" role="dialog" aria-label="ページのつながり" hidden>
+  <div class="page-graph-head"><span class="page-graph-title">ページのつながり</span><span class="page-graph-legend"><span class="page-graph-key is-parent"></span>ページのブロック(親子)<span class="page-graph-key"></span>文中のリンク・参照</span></div>
+  <div class="page-graph-canvas" id="page-graph-canvas"></div>
+  <div class="shortcut-actions"><button id="page-graph-close" type="button">閉じる</button></div>
+</div>
+<div class="popover license-popover" id="license-popover" role="dialog" aria-label="ライセンス情報" hidden>
+  <div class="license-head">Monolio のライセンス</div>
+  <div class="license-summary">
+    Monolio は自由ソフトウェアです。GNU General Public License v3.0 またはそれ以降(GPL-3.0-or-later)で提供します。<br>
+    Copyright (C) woodenCaliper。無保証です(全文の第15〜17条)。<br>
+    Monolio で作った文書の中身には、このライセンスは及びません。<br>
+    ソースコード(各版に対応するもの)と案内: https://github.com/woodenCaliper/Monolio
+  </div>
+  <div class="license-tabs" role="tablist" aria-label="表示する文書">
+    <button class="license-tab" type="button" role="tab" data-license-doc="license" aria-selected="true">ライセンス全文(GPL v3)</button>
+    <button class="license-tab" type="button" role="tab" data-license-doc="third" aria-selected="false">第三者の表記</button>
+    <button class="license-tab" type="button" role="tab" data-license-doc="desktop" aria-selected="false">デスクトップ版の部品</button>
+  </div>
+  <pre class="license-text" id="license-text" tabindex="0" aria-label="ライセンスの文"></pre>
+  <div class="license-actions"><button id="license-close" type="button">閉じる</button></div>
+</div>
+<!-- 控えはこの端末のブラウザの中だけにある(どこへも送らない)。 -->
+<div class="popover draft-popover" id="draft-popover" role="dialog" aria-label="未保存の控え" hidden>
+  <div class="draft-head">未保存の控え</div>
+  <div class="draft-note">前回、保存しないまま終わった文書です。この端末の中だけに控えてあります。</div>
+  <div class="draft-list" id="draft-list"></div>
+</div>
+<div class="popover block-menu" id="block-menu" role="menu" aria-label="ブロックの操作" hidden></div>
+<div class="popover page-menu" id="page-menu" role="menu" aria-label="ページの操作" hidden></div>
+<div class="popover page-menu figure-menu" id="figure-menu" role="menu" aria-label="図の操作" hidden></div>
+<div class="popover page-menu cover-menu" id="cover-menu" role="menu" aria-label="カバー画像" hidden></div>
+<div class="popover page-menu backlinks-menu" id="backlinks-menu" role="menu" aria-label="このページへのリンク" hidden></div>
+<div class="palette-backdrop" id="palette-backdrop" hidden>
+  <div class="palette">
+    <input id="palette-input" placeholder="コマンドを検索" aria-label="コマンドを検索">
+    <div class="palette-results" id="palette-results"></div>
+  </div>
+</div>
+
+<!-- 画面右下のバージョン表示の実体は service-worker.js の版数ただ1つで、app 側は起動時にそれを読むだけ(数字がズレる事故を防ぐ)。保存HTMLには出ない。 -->
+<div class="version-badge" id="version-badge" aria-hidden="true"></div>
+
+<!-- グラフ設定GUI。実態は「グラフ生成コードを書き換えるボタン」で、コードが唯一の真実。
+   本文(.block-content)の中に入れると textContent がキャレット計算とシリアライズを壊すため、#blocks の外の右ペインとして置く。 -->
+<aside class="chart-pane" id="chart-pane" role="complementary" aria-label="グラフの設定" hidden>
+  <div class="chart-pane-header">グラフの設定<button class="chart-pane-close" id="chart-pane-close" type="button" title="閉じる" aria-label="グラフの設定を閉じる"><i data-ui-icon="close"></i></button></div>
+  <div class="chart-pane-note" id="chart-pane-foreign" hidden></div>
+  <div class="chart-pane-note chart-pane-pick-hint" id="chart-pane-pick-hint" role="status" hidden></div>
+  <div class="chart-pane-table-row">
+    <label class="chart-pane-table">データの表 <select id="chart-pane-table"></select></label>
+    <button type="button" class="chart-pane-table-jump" id="chart-pane-table-jump" title="読んでいる表へ移動">表へ移動</button>
+  </div>
+  <div class="chart-pane-section" id="chart-pane-series"></div>
+  <button class="chart-pane-add" id="chart-pane-add" type="button"><i data-ui-icon="plus"></i> 系列を追加</button>
+  <div class="chart-pane-section chart-pane-globals">
+    <label>題名 <input id="chart-pane-title" type="text" autocomplete="off" spellcheck="false"></label>
+    <label>X 軸の名前 <input id="chart-pane-xlabel" type="text" autocomplete="off" spellcheck="false"></label>
+    <label>Y 軸の名前 <input id="chart-pane-ylabel" type="text" autocomplete="off" spellcheck="false"></label>
+    <div class="chart-pane-limits">
+      <label>X の最小 <input id="chart-pane-xmin" type="text" inputmode="decimal" placeholder="自動" autocomplete="off" spellcheck="false"></label>
+      <label>X の最大 <input id="chart-pane-xmax" type="text" inputmode="decimal" placeholder="自動" autocomplete="off" spellcheck="false"></label>
+      <label>Y の最小 <input id="chart-pane-ymin" type="text" inputmode="decimal" placeholder="自動" autocomplete="off" spellcheck="false"></label>
+      <label>Y の最大 <input id="chart-pane-ymax" type="text" inputmode="decimal" placeholder="自動" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <div class="chart-pane-note" id="chart-pane-xlim-note" hidden></div>
+    <label>目盛線 <select id="chart-pane-grid">
+      <option value="y">横(既定)</option><option value="x">縦</option><option value="both">縦と横</option><option value="none">なし</option>
+    </select></label>
+    <label>凡例 <select id="chart-pane-legend">
+      <option value="auto">自動(系列が2つ以上で表示)</option><option value="right">右</option><option value="bottom">下</option>
+      <option value="top">上</option><option value="left">左</option><option value="none">表示しない</option>
+    </select></label>
+  </div>
+</aside>
+
+<div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="画像の拡大表示" tabindex="-1" hidden>
+  <div data-zoom-toolbar="image-lightbox"></div>
+  <img class="image-lightbox-image" id="image-lightbox-image" alt="">
+  <div class="image-lightbox-svg" id="image-lightbox-svg" hidden></div>
+</div>
+<div data-pdf-view="pdf-view"></div>
+
+<!-- 読み込みの順: 表の形(table-model.js)→ 表の計算(table-formula.js)→ グラフ(chart.js。表の計算を使う)→ app.js。 -->
+<script src="./table-model.js"></script>
+<script src="./table-formula.js"></script>
+<script src="./chart.js"></script>
+<script src="./document-check.js"></script>
+<script src="./foreign-paste.js"></script>
+<script src="./suggest-diff.js"></script>
+<script src="./markdown.js"></script>
+<script src="./draft-store.js"></script>
+<script src="./page-graph.js"></script>
+<!-- 保存HTMLにも同じ中身を入れる(document-format.js が window.MeshViewer.moduleSource を読む)。 -->
+<script src="./mesh-viewer.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
