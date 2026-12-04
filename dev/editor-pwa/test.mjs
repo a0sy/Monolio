@@ -65,9 +65,12 @@ import chartStyleSuite from "./tests/suites/chartStyleSuite.mjs";
 import chartTrendSuite from "./tests/suites/chartTrendSuite.mjs";
 import desktopAttachmentSuite from "./tests/suites/desktopAttachmentSuite.mjs";
 import desktopLinkSuite from "./tests/suites/desktopLinkSuite.mjs";
+import documentDropSuite from "./tests/suites/documentDropSuite.mjs";
+import tabsSuite from "./tests/suites/tabsSuite.mjs";
 import pageBreakSuite from "./tests/suites/pageBreakSuite.mjs";
 import linkSuite from "./tests/suites/linkSuite.mjs";
 import mermaidSuite from "./tests/suites/mermaidSuite.mjs";
+import diagramSuite from "./tests/suites/diagramSuite.mjs";
 import headingPathSuite from "./tests/suites/headingPathSuite.mjs";
 import pageTreeWidthSuite from "./tests/suites/pageTreeWidthSuite.mjs";
 import chartAxisSuite from "./tests/suites/chartAxisSuite.mjs";
@@ -321,8 +324,11 @@ const SUITES = [
   chartTrendSuite,
   desktopAttachmentSuite,
   desktopLinkSuite,
+  documentDropSuite,
+  tabsSuite,
   pageBreakSuite,
   mermaidSuite,
+  diagramSuite,
   headingPathSuite,
   pageTreeWidthSuite,
   linkSuite,

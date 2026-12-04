@@ -4,7 +4,7 @@
 // 公開の手順(開発用 Monolio-dev → 公開用 woodenCaliper/Monolio)。2段に分ける。
 //
 //   node scripts/publish.mjs build [--skip-tests]
-//     main の今の中身で、全テスト → Windows のインストーラー(exe)と Ubuntu の .deb を作る → 公開する中身と配布物を
+//     main の今の中身で、全テスト → Windows のインストーラー(exe)・入れずに使う exe と Ubuntu の .deb を作る → 公開する中身と配布物を
 //     ../_publish/v<版>/ に書き出す。ここで止まる(公開用には何も送らない)。書き出した中身をユーザーが確かめる。
 //
 //   MONOLIO_PUBLISH=1 node scripts/publish.mjs push
@@ -108,6 +108,11 @@ function buildWindows(version, assetsDir) {
   const built = path.join(WIN_TARGET_DIR, "release/bundle/nsis", name);
   if (!fs.existsSync(built)) fail(`exe ができていません: ${built}`);
   fs.copyFileSync(built, path.join(assetsDir, name));
+  // 入れずに使う exe も載せる(2026-12-03 ユーザー指示「実行ファイルも載せられるようにしたい」)。インストーラーと同じビルドの exe を、
+  // 見分けがつく名前で置く。完全な持ち運び型ではない(起動すると monolio:// の関連付けを書き込み、WebView2 が要る)ことは README に書く。
+  const portable = path.join(WIN_TARGET_DIR, "release", "Monolio.exe");
+  if (!fs.existsSync(portable)) fail(`exe ができていません: ${portable}`);
+  fs.copyFileSync(portable, path.join(assetsDir, `Monolio_${version}_x64-portable.exe`));
 }
 
 function buildDeb(commit, version, assetsDir) {
@@ -214,7 +219,8 @@ function push() {
     "",
     "| 環境 | ファイル |",
     "|---|---|",
-    `| Windows 10 / 11 | \`Monolio_${version}_x64-setup.exe\` |`,
+    `| Windows 10 / 11(インストーラー) | \`Monolio_${version}_x64-setup.exe\` |`,
+    `| Windows 10 / 11(入れずに使う) | \`Monolio_${version}_x64-portable.exe\` |`,
     `| Ubuntu など(Debian 系) | \`Monolio_${version}_amd64.deb\` |`,
     "",
     "入れ方と注意は README の「ダウンロード」を見てください。変更の記録は CHANGELOG.md にあります。",

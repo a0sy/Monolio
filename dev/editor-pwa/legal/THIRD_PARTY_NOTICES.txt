@@ -124,16 +124,19 @@ dist/mermaid.js(Mermaid が束ねた、縮めていない版)から elkjs を取
 ==============================================================================
 2. Material Symbols のアイコン(Apache License 2.0)
 ==============================================================================
-書式ツールバーの 太字・斜体・下線・取り消し線・書式クリア・リンク の6つのアイコンの形は、Google の Material Symbols
+書式ツールバーの 太字・斜体・下線・取り消し線・書式クリア・リンク の6つと、表の道具の帯の 行を上に挿入・行を下に挿入・
+列を左に挿入・列を右に挿入 の4つのアイコンの形は、Google の Material Symbols
 (Outlined、太さ 400。https://fonts.google.com/icons 、https://github.com/google/material-design-icons)の
 SVG の形をもとにしています。Material Symbols は Apache License 2.0 で提供されています(全文は 4)。
   - 場所: editor-pwa/document-format.js の UI_ICONS(format-bold・format-italic・format-underlined・format-strikethrough・
-    format-clear・link)。
+    format-clear・link・row-before・row-after・col-before・col-after)。
   - 改変: SVG の path の値は上流のものをそのまま使い、枠(viewBox)・線の太さ・色を、画面の都合で CSS と属性で付け替えています。
     元のファイルをそのまま配っているのではなく、path を JavaScript の文字列に埋め込んだ形です。
   - 上流には NOTICE ファイルがありません(2026-10-27 に確認)。
   - 保存した HTML には、これらのアイコンは入りません。
-これ以外の画面のアイコン(UI_ICONS の残り)は、Monolio のために描いたものです。
+これ以外の画面のアイコン(UI_ICONS の残り)は、Monolio のために描いたものです。表の 行を削除・列を削除(row-delete・col-delete)は、
+Microsoft の Fluent UI System Icons の table_delete_row・table_delete_column の考え(消す行・列の両側に残る行・列と ×)を借りて
+Monolio で描いたもので、Fluent の SVG(path)は使っていません。
 
 ==============================================================================
 3. ライセンス全文(1 のぶん)

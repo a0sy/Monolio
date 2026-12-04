@@ -19,7 +19,7 @@ window.DocumentCheck = (() => {
 
   const BLOCK_TYPE_NAMES = {
     paragraph: "段落", bullet: "箇条書き", numbered: "番号付きリスト", todo: "ToDo", quote: "引用", callout: "コールアウト",
-    toggle: "トグル", code: "コード", table: "表", chart: "グラフ", mermaid: "図", math: "数式", attachment: "添付", page: "ページへのリンク",
+    toggle: "トグル", code: "コード", table: "表", chart: "グラフ", mermaid: "図", diagram: "作図", math: "数式", attachment: "添付", page: "ページへのリンク",
   };
 
   const FORMULA_HINTS = {
@@ -176,6 +176,12 @@ window.DocumentCheck = (() => {
             if (tex.trim() && !fmt.texToMathML(tex, true)) add("math", "数式を変換できません: " + clip(tex, 40), mathHint());
           }
 
+          if (block.type === "diagram" && window.DocumentDiagram) {
+            counts.diagrams += 1;
+            const problems = window.DocumentDiagram.parse(block.text || "").problems;
+            if (problems.length) add("diagram", "作図のコードに誤りがあります", problems.slice(0, 3).map((item) => item.line + " 行目: " + item.message).join(" / "));
+          }
+
           if (block.type === "mermaid") {
             const text = String(block.text || "");
             if (!text.trim()) return;
@@ -258,7 +264,7 @@ window.DocumentCheck = (() => {
     if (figure && (figure.kind === "table" || figure.kind === "figure")) return figure.label + "「" + clip(fmt.captionText(block), 24) + "」";
     if (isHeadingType(block.type)) return "見出し「" + (clip(block.text, 30) || "(空)") + "」";
     const name = BLOCK_TYPE_NAMES[block.type] || "ブロック";
-    if (["table", "chart", "mermaid", "math", "attachment", "page"].includes(block.type)) {
+    if (["table", "chart", "mermaid", "diagram", "math", "attachment", "page"].includes(block.type)) {
       const linked = block.type === "page" && (doc.pages || []).some((page) => page.id === block.pageId);
       if (linked || block.type === "attachment") return name + "「" + clip(fmt.blockLinkLabel(block, doc), 24) + "」";
       return name;

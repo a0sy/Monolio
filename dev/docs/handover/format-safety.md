@@ -331,10 +331,11 @@ document-format.js の境目の関数に集めた。**新しく manifest を読�
 
 ### 4.63 クリップボードのブロックは 2.0 の木(v307。PR6。docs/format-2.0-design.md §9)
 
-- **形**: `fmt.clipboardJsonOf(payload, doc)` が `{ format: "doc-editor-blocks", version: 2, documentId, blocks(2.0 の木), attachments(記録だけ), pageTitles }` を書く。
+- **形**: `fmt.clipboardJsonOf(payload, doc)` が `{ format: "doc-editor-blocks", version: VERSION(保存形式の版の文字列。v358 から), documentId, blocks(2.0 の木), attachments(記録だけ), pageTitles }` を書く。
   形式名・OS のクリップボードの種類名(`application/x-doc-editor-blocks+json`)・text/html の data 属性は変えない(CLAUDE.md の必ず守ること 5)。
   読む `clipboardPayloadOf(json, doc)` は version 2 なら `blocksOfFormat2` で中の形に戻し(参照・日付の文字・書体は `doc` = 貼る先から)、version 1 ならそのまま(古いタブからの貼り付け)。
-  どちらも後は同じ無害化(`sanitizeImportedContent`)を通る。**PR8 で 1.0 の読み込みを外すとき、クリップボードの version 1 は残してよい**(ファイルではなく、同じアプリの別のタブの間の短い寿命の値)。
+  どちらも後は同じ無害化(`sanitizeImportedContent`)を通る。
+  **新しい版のブロック**(v358。Issue #282): version がこのアプリの `VERSION` より新しい(`compareFormatVersions`)と、payload に `newerVersion` が付き、アプリは貼る前に確かめる(「このまま貼る」/「文字だけで貼る」= text/plain を段落で)。version を数の 2 で書いていた版の値は "2" として比べる。公開版 v1.0.0 は `Number(version) >= 2` で読むので、"2.1" などの文字列でも貼れる(数にできない形の版にすると v1.0.0 で貼れなくなる)。**PR8 で 1.0 の読み込みを外すとき、クリップボードの version 1 は残してよい**(ファイルではなく、同じアプリの別のタブの間の短い寿命の値)。
 - **断片でも木になる**: コピーの断片は `format2BlocksOf` の読み方のまま(段組みの一部だけなら列が1つの組として外れ、貼った後のページで決まりが通る。今までと同じ)。
   ゴミ・図の絵(chartSvg・mermaidSvg)は 2.0 に無いので落ちる(貼った後に描き直す)。番号の形(listStyle)は断片の続きの最初の項目にだけ残る。
 - **木 → 平らな並びは `fmt.flatBlocksOfTree(nodes, blockOf)` の1か所**: 2.0 の木(`blocksOfFormat2`)と外から貼った木(Notion の入れ子。app.js `blocksFromNotionClipboard`)が使う。

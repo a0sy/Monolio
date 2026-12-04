@@ -11,9 +11,9 @@ window.SingleHtmlFormat = (() => {
   //  - 添付の attachmentView: "file" は、画像・動画・音声でもファイルのカードで見せる(ユーザー指示「ただのファイルとして表示したいときもある」。v273)
   //  - PDF の添付は、既定が「1ページ目の見本」で、"read" が「中で読む」(ユーザー指示「PDF をダウンロードせずに、その場で開いて閲覧できる機能がほしい」「動画のように…選べるように」。v277)
   // 保存形式の版(開くときに読む)。アプリの版(APP_VERSION)とは別に動く(HANDOVER §4.54)。
-  const VERSION = "2.0";
+  const VERSION = "2.1";
   // このアプリの版(セマンティック バージョニング。上げるのは公開のリリースのときだけ)。ほかの場所の版はここに合わせる(versionSuite が見張る)。
-  const APP_VERSION = "1.0.0";
+  const APP_VERSION = "1.1.0";
   const CHUNK_SIZE = 64 * 1024;
 
   // 書式つきの本文(text と html)を持つ種別。ブロックの色(#162)もこの種別だけに効く。#206。
@@ -910,6 +910,20 @@ window.SingleHtmlFormat = (() => {
   function fileExtensionOf(name) {
     return (String(name || "").toLowerCase().match(/\.([a-z0-9]+)$/) || [])[1] || "";
   }
+  // デスクトップ版の窓へのドロップは、ブラウザと違って種類が付かない(Issue #347)。画像・動画は種類で見分けるので、名前から補う。
+  const TYPE_EXTENSIONS = {
+    png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", bmp: "image/bmp",
+    ico: "image/x-icon", svg: "image/svg+xml", mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", mov: "video/quicktime",
+    pdf: "application/pdf", txt: "text/plain", csv: "text/csv", json: "application/json", html: "text/html", htm: "text/html", md: "text/markdown",
+  };
+  function mimeTypeOfName(name) {
+    const ext = fileExtensionOf(name);
+    for (const table of [TYPE_EXTENSIONS, AUDIO_EXTENSIONS, MESH_EXTENSIONS]) {
+      if (Object.prototype.hasOwnProperty.call(table, ext)) return table[ext];
+    }
+    return "";
+  }
+
   function isAudioAttachment(attachment) {
     const type = String(attachment?.mime || "").toLowerCase().split(";")[0].trim();
     if (/^audio\/[a-z0-9][a-z0-9.+-]*$/.test(type)) return true;
@@ -2203,6 +2217,7 @@ window.SingleHtmlFormat = (() => {
     if (block.type === "table") return renderPortableCaption(block, "table", options) + renderPortableTable(block, options);
     if (block.type === "chart") return renderPortableChart(block, options);
     if (block.type === "mermaid") return renderPortableMermaid(block, options);
+    if (block.type === "diagram") return renderPortableDiagram(block, options);
     if (block.type === "math") return renderPortableMath(block);
     if (block.type === "bullet") return "<ul" + blockColorAttrs(block) + "><li>" + renderInlineContent(block) + "</li></ul>";
     if (block.type === "numbered") return "<p" + blockColorAttrs(block, "numbered-item") + '><span class="numbered-marker">' + escapeHtml(numberedMarkers.get(block.id) || "1.") + "</span><span>" + renderInlineContent(block) + "</span></p>";
@@ -2242,6 +2257,7 @@ window.SingleHtmlFormat = (() => {
   const iconFill = (d) => '<path fill="currentColor" stroke="none" d="' + d + '"/>';
   const iconDot = (cx, cy, r) => '<circle fill="currentColor" stroke="none" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>';
   const ICON_BOX = '<rect x="4" y="4" width="16" height="16" rx="2.5"/>';
+  const TABLE_DELETE_STROKE = '<g stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter">';
   const UI_ICONS = {
     // ブロックのつまみの点の半径は 1.4(ユーザー指示「つまみの丸をわずかに小さく」。v183。以前は 1.6)。
     grip: { box: "0 0 16 24", body: [5, 11].flatMap((x) => [7, 12, 17].map((y) => iconDot(x, y, 1.4))).join("") },
@@ -2284,14 +2300,48 @@ window.SingleHtmlFormat = (() => {
     page: { body: '<path d="M6 2.5h8.2l4.3 4.3v14.7H6z"/><path d="M14 2.5v4.5h4.5"/><path d="M9 12.5h6M9 16.5h6"/>' },
     chart: { body: '<path d="M4 4v16h16"/><path d="M7.5 15l4-4 3 2.5 5-6"/>' },
     diagram: { body: '<rect x="3" y="3.5" width="8" height="6" rx="1.5"/><rect x="13" y="14.5" width="8" height="6" rx="1.5"/><path d="M7 9.5v8h6"/>' },
+    shapes: { body: '<rect x="3" y="3" width="8" height="8" rx="1"/><circle cx="17" cy="7" r="4"/><path d="M12 21l4.5-8 4.5 8z"/><path d="M7 11v6h5"/>' },
+    "shape-rect": { body: '<rect x="3.5" y="6" width="17" height="12"/>' },
+    "shape-rounded": { body: '<rect x="3.5" y="6" width="17" height="12" rx="4"/>' },
+    "shape-ellipse": { body: '<ellipse cx="12" cy="12" rx="8.5" ry="6.5"/>' },
+    "shape-diamond": { body: '<path d="M12 3.5l8.5 8.5-8.5 8.5-8.5-8.5z"/>' },
+    "shape-triangle": { body: '<path d="M12 4l8.5 15h-17z"/>' },
+    "shape-hexagon": { body: '<path d="M7.5 5h9l4.5 7-4.5 7h-9l-4.5-7z"/>' },
+    "shape-parallelogram": { body: '<path d="M7 6h14l-4 12h-14z"/>' },
+    "shape-cylinder": { body: '<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-12"/>' },
+    "shape-person": { body: '<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5v7M6 10h12M7.5 21l4.5-6.5 4.5 6.5"/>' },
+    "shape-frame": { body: '<rect x="3.5" y="4" width="17" height="16" stroke-dasharray="3 2"/><path d="M6 7.5h5"/>' },
+    "shape-text": { body: '<path d="M6 6h12M12 6v12M9 18h6"/>' },
+    "shape-trapezoid": { body: '<path d="M7.5 6h9l4 12h-17z"/>' },
+    "shape-terminator": { body: '<rect x="3" y="7" width="18" height="10" rx="5"/>' },
+    "shape-predefined": { body: '<rect x="3.5" y="6" width="17" height="12"/><path d="M7 6v12M17 6v12"/>' },
+    "shape-document": { body: '<path d="M4 5h16v12c-2.7-2-5.3 2-8 0s-5.3-2-8 0z"/>' },
+    "shape-documents": { body: '<path d="M8 3h12v10M6 5h12"/><path d="M4 7h12v11c-2-1.5-4 1.5-6 0s-4-1.5-6 0z"/>' },
+    "shape-manual-input": { body: '<path d="M4 10l16-4v12h-16z"/>' },
+    "shape-manual-op": { body: '<path d="M3 6h18l-4 12h-10z"/>' },
+    "shape-off-page": { body: '<path d="M5 4h14v10l-7 6-7-6z"/>' },
+    "shape-loop-start": { body: '<path d="M8 6h8l4 4v8h-16v-8z"/>' },
+    "shape-loop-end": { body: '<path d="M4 6h16v8l-4 4h-8l-4-4z"/>' },
+    "shape-delay": { body: '<path d="M4 6h9a6 6 0 0 1 0 12h-9z"/>' },
+    "shape-display": { body: '<path d="M3 12l4-6h10a4 6 0 0 1 0 12h-10z"/>' },
+    "shape-stored-data": { body: '<path d="M8 6h13a3 6 0 0 0 0 12h-13a3 6 0 0 1 0-12z"/>' },
+    "shape-internal-storage": { body: '<rect x="3.5" y="6" width="17" height="12"/><path d="M7.5 6v12M3.5 9.5h17"/>' },
+    "shape-merge": { body: '<path d="M3.5 5h17l-8.5 15z"/>' },
+    "shape-card": { body: '<path d="M8 6h12v12h-16v-8z"/>' },
+    "shape-line": { body: '<path d="M4 18L20 6"/>' },
+    "shape-arrow": { body: '<path d="M4 18L19 7"/><path d="M13 6.5h6.5v6.5"/>' },
+    pointer: { body: '<path d="M6 3.5l12 8-5.5 1.2 3.2 6.3-2.4 1.2-3.2-6.3-4.1 3.8z"/>' },
     sqrt: { body: '<path d="M2.5 12.5h2.5l3 7 4.5-15.5h9.5"/><path d="M14.5 10l5.5 6.5M20 10l-5.5 6.5"/>' },
     // ヘッダー行とヘッダー列は対称のペアに見えるよう、同じ描き方でそろえる(以前の ⬒/◧ と同じ考え。ユーザー指示)。
-    "row-before": { body: '<path d="M5 4h14M12 20V9M7 13l5-5 5 5"/>' },
-    "row-after": { body: '<path d="M5 20h14M12 4v11M7 11l5 5 5-5"/>' },
-    "row-delete": { body: ICON_BOX + '<path d="M8 12h8"/>' },
-    "col-before": { body: '<path d="M4 5v14M20 12H9M13 7l-5 5 5 5"/>' },
-    "col-after": { body: '<path d="M20 5v14M4 12h11M11 7l5 5-5 5"/>' },
-    "col-delete": { body: ICON_BOX + '<path d="M12 8v8"/>' },
+    // 行・列の挿入は Material Symbols(Outlined・太さ 400)の add_row_above などの形(Issue #348。ユーザー指示「アイコンは自分で作るより、ほかのアプリの良いものを使いたい」)。
+    "row-before": { box: "0 -960 960 960", body: iconFill("M180-140h600v-269H180v269Zm660 60H120v-720h150v60h-90v271h600v-271h-90v-60h150v720ZM480-469Zm0 60v-60 60Zm0 0Zm-30-251v-80h-80v-60h80v-80h60v80h80v60h-80v80h-60Z") },
+    "row-after": { box: "0 -960 960 960", body: iconFill("M180-551h600v-269H180v269Zm-60 391v-720h720v720H690v-60h90v-271H180v271h90v60H120Zm360-331Zm0-60v60-60Zm0 0ZM450-80v-80h-80v-60h80v-80h60v80h80v60h-80v80h-60Z") },
+    "col-before": { box: "0 -960 960 960", body: iconFill("M820-180v-600H551v600h269Zm-660 60v-150h60v90h271v-600H220v90h-60v-150h720v720H160Zm331-360Zm60 0h-60 60Zm0 0ZM160-370v-80H80v-60h80v-80h60v80h80v60h-80v80h-60Z") },
+    "col-after": { box: "0 -960 960 960", body: iconFill("M140-780v600h269v-600H140ZM80-120v-720h720v150h-60v-90H469v600h271v-90h60v150H80Zm389-360Zm-60 0h60-60Zm0 0Zm331 110v-80h-80v-60h80v-80h60v80h80v60h-80v80h-60Z") },
+    // 行・列の削除は Material に無いので、Fluent の table_delete_row の考え(消す行の上下に残る行と ×)を、Material の挿入とそろう線(太さ 1.25・角張った端)で描いた(Issue #348)。
+    // 上下の形に区切りの線を入れない(ユーザー指示「余計な縦線があるせいで行に見えない。四角の下半分のような形がよい」)。× のまわりのすき間は Material の ＋ と同じ約 2(ユーザー指示「詰まりすぎで遠目に分からない。Material のすき間に合わせてほしい」)。
+    "row-delete": { box: "0 0 20 20", body: TABLE_DELETE_STROKE + '<path d="M3.125 3.125V5.4h13.75V3.125"/><path d="M3.125 16.875V14.6h13.75v2.275"/><path d="M3.125 10H5.35M14.65 10h2.225M8.5 8.5l3 3M11.5 8.5l-3 3"/></g>' },
+    "col-delete": { box: "0 0 20 20", body: TABLE_DELETE_STROKE + '<path d="M3.125 3.125H5.4v13.75H3.125"/><path d="M16.875 3.125H14.6v13.75h2.275"/><path d="M10 3.125V5.35M10 14.65v2.225M8.5 8.5l3 3M11.5 8.5l-3 3"/></g>' },
     "cells-merge": { body: ICON_BOX + '<path d="M4 9h16M4 15h16"/>' },
     "cells-split": { body: ICON_BOX + '<path d="M9 4v16M15 4v16"/>' },
     "header-row": { body: ICON_BOX + iconFill("M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5V10H4z") },
@@ -2895,7 +2945,7 @@ window.SingleHtmlFormat = (() => {
   // 見出しの番号の span は描かない(番号は本文の文字ではないので、エディタは芯の外の印 data-heading-number で出す。§2 の 6)。子(トグルの中身)も描かない(エディタは .block-children)。
   const EDITOR_UNIFIED_TYPES = new Set(["divider", "pagebreak", "page", "toc", "paragraph", "quote", "heading1", "heading2", "heading3", "heading4", "heading5",
     "callout", "bullet", "numbered", "todo", "toggle", "toggleHeading1", "toggleHeading2", "toggleHeading3", "toggleHeading4", "toggleHeading5",
-    "code", "math", "chart", "mermaid", "attachment", "table"]);
+    "code", "math", "chart", "mermaid", "diagram", "attachment", "table"]);
   let editorRendering = false;
   function renderEditorBlock(block, doc, context = {}) {
     const previous = [activeRefTargets, activeHeadingNumbers, editorRendering];
@@ -2922,7 +2972,7 @@ window.SingleHtmlFormat = (() => {
     if (!page) return null;
     const previous = [activeRefTargets, activeHeadingNumbers];
     activeHeadingNumbers = headingNumbers(doc);
-    activeRefTargets = referenceTargets(doc, figureNumbers(doc), activeHeadingNumbers);
+    activeRefTargets = referenceTargetsForPage(referenceTargets(doc, figureNumbers(doc), activeHeadingNumbers), page.id);
     try {
       return renderPortableBlock(ordered.find((block) => block.id === blockId), doc, "", numberedListMarkers(page.blocks || []), { ...options, tocScope: ordered, figureNumbers: figureNumbers(doc) });
     } finally {
@@ -3452,6 +3502,17 @@ window.SingleHtmlFormat = (() => {
       + renderPortableCaption(block, "figure", options) + "</div>";
   }
 
+  // ---- 作図(docs/diagram-design.md) ----
+  // 絵はコードから描く(DocumentDiagram.renderSvg)。図の SVG を文書に持たないので、開いた文書の SVG を無害化する欄が要らない。
+  // 描く関数は、検査した数・色とエスケープした文字だけで SVG を組み立てる。DocumentDiagram が無い所(この関数だけを使う道具)ではコードだけ出す。
+  function renderPortableDiagram(block, options = {}) {
+    const source = '<details class="doc-chart-source"><summary>コード</summary><pre>' + escapeHtml(block.text || "") + "</pre></details>";
+    const svg = typeof window !== "undefined" && window.DocumentDiagram ? window.DocumentDiagram.renderSvg(block.text || "", { id: block.id }).svg : "";
+    if (!svg) return '<div class="doc-chart doc-diagram">' + source + "</div>";
+    return '<div class="doc-chart doc-diagram">' + source + '<div class="doc-chart-canvas doc-diagram-canvas" data-diagram-for="' + escapeHtml(block.id || "") + '">' + svg + "</div>"
+      + renderPortableCaption(block, "figure", options) + "</div>";
+  }
+
   // ---- 図表の題名と番号(v191。形式 0.8.3) ----
   // 題名は表なら上、図なら下に置く(技術文書の慣習)。題名の無いものには番号も付けない(Word と同じ)。
   function captionText(block) {
@@ -3460,7 +3521,7 @@ window.SingleHtmlFormat = (() => {
 
   function figureKind(block, doc) {
     if (block.type === "table") return "table";
-    if (block.type === "chart" || block.type === "mermaid") return "figure";
+    if (block.type === "chart" || block.type === "mermaid" || block.type === "diagram") return "figure";
     if (block.type === "attachment") {
       // ファイルのカードで見せる添付と、音声(見せる絵が無い)には番号を付けない(v273)。
       const attachment = (doc.attachments || []).find((item) => item.id === block.attachmentId);
@@ -3470,15 +3531,19 @@ window.SingleHtmlFormat = (() => {
     return null;
   }
 
+  // 表・図の番号はページごとに 1 から振る(Issue #349。見出しの番号とそろえた。2026-12-02 ユーザー指示「表と図の番号も基本的にはページごとにしたい」)。
+  // 番号は見せるための印で、参照とグラフはブロックの id で行き先を指すので、振り直しても切れない。
   function figureNumbers(doc) {
     const numbers = new Map();
-    const count = { table: 0, figure: 0 };
-    pagesInReadingOrder(doc).forEach((page) => blocksInOrder(page.blocks).forEach((block) => {
-      const kind = figureKind(block, doc);
-      if (!kind || !captionText(block)) return;
-      count[kind] += 1;
-      numbers.set(block.id, { kind, number: count[kind], label: (kind === "table" ? "表" : "図") + count[kind] });
-    }));
+    pagesOf(doc).forEach((page) => {
+      const count = { table: 0, figure: 0 };
+      blocksInOrder(page.blocks).forEach((block) => {
+        const kind = figureKind(block, doc);
+        if (!kind || !captionText(block)) return;
+        count[kind] += 1;
+        numbers.set(block.id, { kind, number: count[kind], label: (kind === "table" ? "表" : "図") + count[kind], pageId: page.id });
+      });
+    });
     return numbers;
   }
 
@@ -3594,6 +3659,7 @@ window.SingleHtmlFormat = (() => {
   // 上の段が無いまま下の段が来たら、上の段は 0(見出し1の直下の見出し3は「1.0.1」、最初の見出し1より前の見出し2は「0.1」)。
   // Word の多段階リスト・LaTeX と同じ規則(段を飛ばしたことが番号で分かる。勝手に 1 を補わない)。
   // 番号は block.text に入れない(描くたび・書き出すたびに数える。見出しの文字・検索・Undo とは関係しない)。
+  // 番号はページごとに 1 から振る(Issue #349。ユーザー指示「子ページの見出しの番号が親ページから続く連番になっている。ページごとの番号にしてほしい」)。
   function headingNumbersOn(doc) {
     return doc?.settings?.headingNumbers === true;
   }
@@ -3606,14 +3672,19 @@ window.SingleHtmlFormat = (() => {
   function headingNumbers(doc) {
     const numbers = new Map();
     if (!headingNumbersOn(doc)) return numbers;
-    const counters = [0, 0, 0];
-    pagesInReadingOrder(doc).forEach((page) => blocksInOrder(page.blocks).forEach((block) => {
-      const level = numberedHeadingLevel(block?.type);
-      if (!level) return;
-      counters[level - 1] += 1;
-      for (let index = level; index < counters.length; index += 1) counters[index] = 0;
-      numbers.set(block.id, counters.slice(0, level).join("."));
-    }));
+    pagesOf(doc).forEach((page) => {
+      const headings = blocksInOrder(page.blocks).filter((block) => numberedHeadingLevel(block?.type));
+      // そのページでいちばん上の段の見出しから数える。見出し1の無いページで「0.1」と出さないため
+      // (2026-12-03 ユーザー指示「見出し1が無いなら、見出し2が実質 1 に当たる。0.1 でしたいことは思いつかない」)。
+      const top = Math.min(...headings.map((block) => numberedHeadingLevel(block.type)));
+      const counters = [0, 0, 0];
+      headings.forEach((block) => {
+        const depth = numberedHeadingLevel(block.type) - top + 1;
+        counters[depth - 1] += 1;
+        for (let index = depth; index < counters.length; index += 1) counters[index] = 0;
+        numbers.set(block.id, counters.slice(0, depth).join("."));
+      });
+    });
     return numbers;
   }
 
@@ -3658,7 +3729,7 @@ window.SingleHtmlFormat = (() => {
       const chars = [...text];
       return chars.length > BLOCK_LINK_LABEL_MAX ? chars.slice(0, BLOCK_LINK_LABEL_MAX).join("").trimEnd() + "…" : text;
     };
-    const named = { table: "表", chart: "グラフ", mermaid: "図", math: "数式", divider: "区切り線", pagebreak: "改ページ", toc: "目次" };
+    const named = { table: "表", chart: "グラフ", mermaid: "図", diagram: "作図", math: "数式", divider: "区切り線", pagebreak: "改ページ", toc: "目次" };
     if (named[type]) return named[type];
     if (type === "attachment") {
       const attachment = (doc?.attachments || []).find((item) => item.id === block.attachmentId);
@@ -3765,7 +3836,8 @@ window.SingleHtmlFormat = (() => {
 
   function referenceTargets(doc, figures = figureNumbers(doc), headings = headingNumbers(doc)) {
     const targets = new Map();
-    figures.forEach((entry, id) => targets.set(id, { ...entry, anchor: "fig-" + id }));
+    const pageTitles = new Map(pagesOf(doc).map((page) => [page.id, pageTitleOf(page)]));
+    figures.forEach((entry, id) => targets.set(id, { ...entry, pageTitle: pageTitles.get(entry.pageId) ?? "", anchor: "fig-" + id }));
     pagesOf(doc).forEach((page) => blocksInOrder(page.blocks).forEach((block) => {
       if (!block || !isHeadingType(block.type) || targets.has(block.id)) return;
       const number = headings.get(block.id) || "";
@@ -3777,6 +3849,8 @@ window.SingleHtmlFormat = (() => {
         title,
         label: number ? number + " " + title : title,
         anchor: blockAnchor(block),
+        pageId: page.id,
+        pageTitle: pageTitles.get(page.id),
       });
     }));
     // ブロックと id が重なったときはブロックを優先する(今までの参照を変えない)。
@@ -3788,6 +3862,31 @@ window.SingleHtmlFormat = (() => {
     // ブロックへのリンクの行き先は、引くときに文書から作る(全ブロックの文字をここで数えない)。
     referenceTargetDocs.set(targets, doc);
     return targets;
+  }
+
+  // 番号はページごとなので、別のページの表・図・見出しを指す印は「ページ名 › 表1」と書く(Issue #349。「表1」だけではどのページのものか分からない)。
+  // 印の文字は印を置いたページで変わるので、ページごとに引き直した行き先の表を作る。同じページのもの・ページそのものへの参照は変えない。
+  const REFERENCE_PAGE_SEPARATOR = " \u203a ";
+  const referencePageViews = new WeakMap();
+  const referenceViewBases = new WeakMap();
+  function referenceTargetsForPage(targets, pageId) {
+    if (!targets || !pageId) return targets;
+    const base = referenceViewBases.get(targets) || targets;
+    let views = referencePageViews.get(base);
+    if (!views) referencePageViews.set(base, views = new Map());
+    let view = views.get(pageId);
+    if (!view) {
+      view = new Map();
+      base.forEach((entry, id) => {
+        const elsewhere = entry.kind !== "page" && entry.pageId && entry.pageId !== pageId;
+        view.set(id, elsewhere ? { ...entry, label: entry.pageTitle + REFERENCE_PAGE_SEPARATOR + entry.label } : entry);
+      });
+      views.set(pageId, view);
+      referenceViewBases.set(view, base);
+      const doc = referenceTargetDocs.get(base);
+      if (doc) referenceTargetDocs.set(view, doc);
+    }
+    return view;
   }
 
   // 中身の確かめ(デコードと SHA-256・記録との比べ)は、エディタと同じ関数のソースを埋め込む(base64ToBytes・joinChunks・sha256Hex・
@@ -4285,7 +4384,7 @@ ${portableLicenseNote(hasMermaid)}-->`;
   const FORMAT2_PARTS = ["ref", "blockLink", "pageLink", "date"];
   const FORMAT2_SIZE_MIN = 6;
   const FORMAT2_SIZE_MAX = 96;
-  const FORMAT2_SOURCE_TYPES = new Set(["code", "math", "mermaid", "chart"]);
+  const FORMAT2_SOURCE_TYPES = new Set(["code", "math", "mermaid", "chart", "diagram"]);
   const FORMAT2_TEXTLESS_TYPES = new Set(["table", "attachment", "page", "divider", "pagebreak", "toc"]);
   const FORMAT2_INLINE_PATTERN = /`([^`\n]+)`|\$\$([^$\n]+?)\$\$/g;
 
@@ -4652,7 +4751,7 @@ ${portableLicenseNote(hasMermaid)}-->`;
     if ((type === "toggle" || type.startsWith("toggleHeading")) && block.open === false) out.open = false;
     if (type === "callout" && isCalloutIcon(block.icon)) out.icon = block.icon;
     if (type === "code" && CODE_LANGUAGE_IDS.has(block.language)) out.language = block.language;
-    if (["table", "mermaid", "chart", "attachment"].includes(type) && typeof block.caption === "string" && block.caption) out.caption = block.caption;
+    if (["table", "mermaid", "chart", "diagram", "attachment"].includes(type) && typeof block.caption === "string" && block.caption) out.caption = block.caption;
     if (type === "table") {
       if (block.tableHeader) out.headerRow = true;
       if (block.tableHeaderColumn) out.headerColumn = true;
@@ -4710,7 +4809,7 @@ ${portableLicenseNote(hasMermaid)}-->`;
     if ((type === "toggle" || type.startsWith("toggleHeading")) && item.open === false) block.open = false;
     if (type === "callout" && item.icon !== undefined) block.icon = item.icon;
     if (type === "code" && item.language !== undefined) block.language = item.language;
-    if (["table", "mermaid", "chart", "attachment"].includes(type) && typeof item.caption === "string" && item.caption) block.caption = item.caption;
+    if (["table", "mermaid", "chart", "diagram", "attachment"].includes(type) && typeof item.caption === "string" && item.caption) block.caption = item.caption;
     if (type === "table") {
       if (item.headerRow === true) block.tableHeader = true;
       if (item.headerColumn === true) block.tableHeaderColumn = true;
@@ -5235,7 +5334,7 @@ ${portableLicenseNote(hasMermaid)}-->`;
     const pages = pagesOf(doc);
     const trash = trashOf(doc);
     const numbers = figureNumbers(doc);
-    // 見出しの番号と参照の行き先は文書全体で1回だけ数える(ページごとに数え直すと、ページをまたいだ通し番号にならない)。
+    // 番号と参照の行き先は文書全体で1回だけ数え、ページごとの印の文字は referenceTargetsForPage で引き直す(ページごとに数え直すと、別のページの行き先が引けない)。
     const headings = headingNumbers(doc);
     const refTargets = referenceTargets(doc, numbers, headings);
     const blockLinkTargets = blockLinkTargetIds(doc);
@@ -5252,7 +5351,7 @@ ${portableLicenseNote(hasMermaid)}-->`;
     }
     const blockHtml = pagesInReadingOrder(doc)
       .map((page, index) => {
-        const body = renderPortableBlocks(page.blocks || [], doc, { ...options, figureNumbers: numbers, headingNumbers: headings, refTargets, blockLinkTargets, tocScope: blocksInOrder(page.blocks || []) });
+        const body = renderPortableBlocks(page.blocks || [], doc, { ...options, figureNumbers: numbers, headingNumbers: headings, refTargets: referenceTargetsForPage(refTargets, page.id), blockLinkTargets, tocScope: blocksInOrder(page.blocks || []) });
         if (!multiPage) return body;
         const title = escapeHtml(pageTitleOf(page));
         const heading = renderPortablePageHead(page, title, index === 0 ? "" : "page-title", doc.attachments, renderPortableBacklinks(backlinksByPage.get(page.id), refTargets));
@@ -5418,14 +5517,21 @@ ${scriptClose}${pagesScript}
   }
 
   // manifest はファイルに書いてあるとおりの値(直さない)。
-  function readPortableHtml(html) {
+  // 文書の印(#document-manifest)が無い HTML は null。窓に落としたファイルを、開くか添付するかの見分けにも使う(Issue #347。ふつうの HTML は添付のまま)。
+  function readPortableHtmlIfDocument(html) {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     const manifestNode = parsed.querySelector("#document-manifest");
+    if (!manifestNode) return null;
     const attachmentsNode = parsed.querySelector("#document-attachments");
-    if (!manifestNode) throw new Error("No document manifest found");
     const manifest = JSON.parse(manifestNode.textContent);
     const attachmentStore = attachmentsNode ? JSON.parse(attachmentsNode.textContent) : { attachments: [] };
     return { manifest, attachmentStore, parsed };
+  }
+
+  function readPortableHtml(html) {
+    const read = readPortableHtmlIfDocument(html);
+    if (!read) throw new Error("No document manifest found");
+    return read;
   }
 
   function parsePortableHtml(html) {
@@ -5450,7 +5556,9 @@ ${scriptClose}${pagesScript}
 
   // ---- クリップボードのブロック(境目。v147) ----
   // 形式名は旧名(doc-editor)のまま(版の違うタブの間でもブロックを貼り合えるように。CLAUDE.md の「内部の識別子は変えない」)。
-  // blocks は 2.0 の木(version 2)で書く。読むときは version 1(エディタの中の形のまま)も読む(版の違うタブの間で貼り合えるように)。
+  // blocks は 2.0 の木で書く。読むときは version 1(エディタの中の形のまま)も読む(版の違うタブの間で貼り合えるように)。
+  // version は保存形式の版(VERSION)の文字列で書く。新しい版でコピーしたブロックを貼るときに確かめるため(Issue #282。ファイルを開くときの「新しい版の Monolio で作られています」と同じ考え)。
+  // 文字列にしても、数として読む公開版 v1.0.0(Number(version) >= 2)はそのまま貼れる。前の版が書いた数の 2 は "2" として比べる。
   const CLIPBOARD_FORMAT = "doc-editor-blocks";
   function clipboardJsonOf(payload, doc = null) {
     const blocks = Array.isArray(payload.blocks) ? payload.blocks : [];
@@ -5461,7 +5569,7 @@ ${scriptClose}${pagesScript}
     };
     return JSON.stringify({
       format: CLIPBOARD_FORMAT,
-      version: 2,
+      version: VERSION,
       documentId: payload.documentId,
       blocks: format2BlocksOf(blocks, ctx),
       attachments: payload.attachments,
@@ -5488,7 +5596,8 @@ ${scriptClose}${pagesScript}
     sanitizeImportedContent([{ blocks }], [], attachments);
     const pageTitles = payload.pageTitles && typeof payload.pageTitles === "object" ? payload.pageTitles : {};
     const documentId = typeof payload.documentId === "string" ? payload.documentId : "";
-    return { blocks, attachments, pageTitles, documentId };
+    const newer = compareFormatVersions(String(payload.version ?? ""), VERSION) > 0;
+    return { blocks, attachments, pageTitles, documentId, ...(newer ? { newerVersion: String(payload.version) } : {}) };
   }
 
   // manifest はその場で書き換えない(innerOfFormat2 が新しく組む)。
@@ -5918,6 +6027,8 @@ ${scriptClose}${pagesScript}
     manifestOf,
     documentOf,
     readPortableHtml,
+    readPortableHtmlIfDocument,
+    mimeTypeOfName,
     writtenManifestMark,
     clipboardJsonOf,
     clipboardPayloadOf,
@@ -5962,6 +6073,7 @@ ${scriptClose}${pagesScript}
     normalizePageAppearance,
     numberedHeadingLevel,
     referenceTargets,
+    referenceTargetsForPage,
     resolveReference,
     refKindOf,
     REF_KIND_BLOCK,

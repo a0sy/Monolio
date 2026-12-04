@@ -26,7 +26,7 @@ const fingerprint = architectureFingerprint(model);
 const today = new Date().toLocaleDateString("sv-SE");
 const details = Object.fromEntries(model.files.map((f) => [f.file, fileDetails(ROOT, f.file)]));
 
-// ---- 流れ図(Mermaid)。上から エディタ本体 → 機能ごとのファイル → 土台 の3段。矢印は「使う」の向き。 ----
+// ---- 流れ図(Mermaid)。上から タブの外枠 → エディタ本体 → 機能ごとのファイル → 土台 の4段。矢印は「使う」の向き。 ----
 // 機能ごとのファイルから土台への矢印は、ほとんどが document-format.js を使うので、段から段への1本にまとめる(ファイルごとの正確なつながりは、下の表の「使うファイル」)。
 const nodeId = (file) => "n_" + file.replace(/[^A-Za-z0-9]/g, "_");
 const label = (file, title) => `${nodeId(file)}["${file}<br/>${title}"]`;
@@ -37,6 +37,9 @@ const featureToBase = [...new Set(edges.filter(([from, to]) => layerOf[from] ===
 const mermaid = [
   '%%{init: {"flowchart": {"wrappingWidth": 260, "nodeSpacing": 30, "rankSpacing": 50}}}%%',
   "flowchart TB",
+  '  subgraph L_shell["タブの外枠(tabs.html)"]',
+  ...inLayer("shell").map((f) => "    " + label(f.file, f.title)),
+  "  end",
   '  subgraph L_app["エディタ本体"]',
   ...inLayer("app").map((f) => "    " + label(f.file, f.title)),
   "  end",
@@ -60,6 +63,8 @@ const mermaid = [
   ...inLayer("lazy").map((f) => `  ${nodeId("app.js")} -.->|使うときに読む| ${nodeId(f.file)}`),
   ...model.vendor.map((v) => `  ${nodeId("app.js")} -.->|使うときに読む| ${nodeId(v.file)}`),
   `  ${nodeId("app.js")} -.->|保存・開く などを頼む| desk`,
+  ...inLayer("shell").map((f) => `  ${nodeId(f.file)} -->|タブごとに iframe で開く| ${nodeId("app.js")}`),
+  ...inLayer("shell").map((f) => `  ${nodeId(f.file)} -.->|窓を作る・落としたファイル・閉じる確かめ| desk`),
   `  ${nodeId("document-format.js")} ==>|書き出す| saved`,
   `  ${nodeId("document-style.js")} ==>|本文の CSS| saved`,
 ].join("\n");

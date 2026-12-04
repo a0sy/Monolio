@@ -42,7 +42,7 @@ In short:
 ```json
 {
   "format": "SingleHtmlTechnicalDocument",
-  "formatVersion": "2.0",
+  "formatVersion": "2.1",
   "generator": "Monolio 1.0.0",
   "settings": { "headingNumbers": true },
   "pages": [
@@ -65,7 +65,7 @@ The keys come in this order: the content (`settings`, `pages`, `suggestions`, `t
 `attachments`), then the computed values (`derived`). `settings`, `suggestions`, `trash`, `fonts` and `derived` are written
 only when they have something.
 
-- `formatVersion` is the **format version** (`"2.0"`). It is the number that matters when opening: a newer format than the app
+- `formatVersion` is the **format version** (`"2.1"`; 2.1 added the `diagram` block). It is the number that matters when opening: a newer format than the app
   knows shows a notice. From 2.0 on, files stay readable by later Monolio versions; adding things raises the minor number
   (2.1), a change that older apps cannot read raises the major number (3.0).
 - `generator` (`"Monolio 1.0.0"`) is the **app version** that saved the file. It is for information only (Monolio does not read it
@@ -119,6 +119,7 @@ Side-by-side columns are a block of type `columns`:
 | `code` | `text` (code as written; no formatting), `language` (for syntax colors: `"javascript"`, `"typescript"`, `"python"`, `"c"`, `"cpp"`, `"csharp"`, `"java"`, `"go"`, `"rust"`, `"json"`, `"html"`, `"xml"`, `"css"`, `"sql"`, `"bash"`, `"yaml"` or `"markdown"`; without it, plain text) |
 | `math` | `text` in TeX (`\int_0^1 x^2\,dx`) |
 | `mermaid` | `text` with Mermaid code, `caption` |
+| `diagram` | `text` with drawing code, `caption`. One call per line: `box("id", "text", x=0, y=0, w=120, h=50, shape="rounded", fill="teal")` (`shape`: `rect` `rounded` `ellipse` `diamond` `triangle` `hexagon` `parallelogram` `cylinder` `person` `frame` `text`, the flowchart symbols `terminator` `predefined` `document` `documents` `manual-input` `manual-op` `loop-start` `loop-end` `delay` `display` `stored-data` `internal-storage` `off-page` `merge` `card`, and `trapezoid`; text inside a shape wraps to fit the shape and shrinks when it does not fit, unless `overflow=True`; colors are `#rrggbb` or `gray` `blue` `teal` `green` `amber` `red` `purple` `coral` `pink`), `text("id", "text", x=…, y=…)`, `arrow("a", "b")` / `line("a", "b")` joining shapes by id (an end can be `"a.right"`, `"a.left@0.3"` or a point `(x, y)`; `route=` `straight` `ortho` `elbow-h` `elbow-v` `curve`, `start=`/`end=` `none` `arrow` `open` `triangle` `dot` `circle` `diamond` `diamond-open` `box` `bar`, `round=`, `width=`, `color=`, `dash=True`, a third argument as a label, `shift=[20]` to move the middle bend while still following the shapes, `via=[(x, y), …]` for fixed bends), `style("name", …)` with `cls="name"` to share a look, `canvas(grid=10, jump="arc")`. The picture is drawn from the code; edit it as code, or by double-clicking the drawing in Monolio |
 | `chart` | `text` with chart code (`table(id="<table block id>")` picks the table; `scatter(A1:A20, B1:B20)`, `plot`, `bar`, `barh`, `hist`, `pie`, `title("…")`, `xlabel("…")`, `ylabel("…")`), `caption` |
 | `table` | below |
 | `attachment` | `attachmentId` (an id in `attachments`), `caption`, `width` (%) and `align` (`left` `center` `right`) for images, videos and PDFs, `display`: `"file"` (show an image, video, audio or PDF as a plain file card) or `"reader"` (a PDF shown in a short scrolling frame; without it a PDF shows a small first-page preview), `height` (px height of that frame, 80 or more; default 300) |

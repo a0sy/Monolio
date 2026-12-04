@@ -70,6 +70,25 @@ try {
   const s = (path) => "/session/" + session + path;
   const run = (script, args = []) => call("POST", s("/execute/sync"), { script, args });
   const runAsync = (script, args = []) => call("POST", s("/execute/async"), { script, args });
+  // 窓はタブの外枠(tabs.html)。文書は今のタブの iframe の中なので、そこへ入ってから操作する(Issue #356)。タブが替わったら入り直す。
+  const enterActiveTab = async () => {
+    await call("POST", s("/frame"), { id: null }).catch(() => {});
+    for (let i = 0; i < 40; i += 1) {
+      const frame = await call("POST", s("/element"), { using: "css selector", value: "#tab-frames iframe:not([hidden])" }).catch(() => null);
+      if (frame) {
+        await call("POST", s("/frame"), { id: frame });
+        return;
+      }
+      await wait(250);
+    }
+  };
+  const tabCount = async () => {
+    await call("POST", s("/frame"), { id: null }).catch(() => {});
+    const count = await run("return document.querySelectorAll('#tab-list .tab').length");
+    await enterActiveTab();
+    return count;
+  };
+  await enterActiveTab();
   const find = async (css) => Object.values(await call("POST", s("/element"), { using: "css selector", value: css }))[0];
   const click = async (css) => call("POST", s("/element/" + (await find(css)) + "/click"), {});
   const keys = (list) => call("POST", s("/actions"), { actions: [{ type: "key", id: "k", actions: list.flatMap((k) => (Array.isArray(k) ? [...k.map((v) => ({ type: "keyDown", value: v })), ...[...k].reverse().map((v) => ({ type: "keyUp", value: v }))] : [{ type: "keyDown", value: k }, { type: "keyUp", value: k }])) }] });
@@ -183,43 +202,42 @@ try {
   await wait(800);
   results.attachmentSaved = existsSync(attachmentOut) && Buffer.compare(readFileSync(attachmentOut), pngBytes) === 0;
 
-  // 6) リンク先の文書を開く(変更があれば確認が出るので OK で進む)
-  const before = windowsNamed("^Monolio$");
+  // 6) リンク先の文書を開く(保存した文書のタブは空ではないので、新しいタブで開く。確かめは出ない)
   // Ctrl+クリックは、アプリが受ける「Ctrl を押しながらの押し下げ」を画面の中で起こす(WebDriver の Ctrl+クリックは WebKitWebDriver で通らなかった)。
   await run("const a = document.querySelector('#blocks a.db-link[href=\"linked.html\"]'); a.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, ctrlKey: true, button: 0 })); return true");
-  const confirmWin = await waitNewWindow("^Monolio$", before, 2500);
-  if (confirmWin) { await focusWindow(confirmWin); await wait(300); xdo("key", "Return"); }
   await wait(1500);
+  await enterActiveTab();
   results.linkedOpenedTitle = await title();
-  results.linkedOpened = results.linkedOpenedTitle === "リンク先の文書";
+  results.linkedOpened = results.linkedOpenedTitle === "リンク先の文書" && (await tabCount()) === 2;
 
-  // 7) 変更を捨てる確認(「やめる」(Esc)なら文書が残り、「OK」(Enter)なら新しい文書になる)
+  // 7) 変更のあるタブを閉じる確認(「やめる」(Esc)ならタブが残り、「OK」(Enter)ならタブが閉じる)
   await typeText('#blocks .block-content[data-id="l1"]', " 未保存の変更");
+  const closeTab = () => run("parent.monolioTabs.shortcut('close'); return true");
   const known = windowsNamed("^Monolio$");
-  await menu("menu-new-document");
+  await closeTab();
   const cancelWin = await waitNewWindow("^Monolio$", known, 5000);
   results.confirmShown = Boolean(cancelWin);
   if (cancelWin) { await focusWindow(cancelWin); await wait(300); xdo("key", "Escape"); }
   await wait(800);
   results.cancelKeeps = (await title()) === "リンク先の文書" && (await run("return document.body.innerText.includes('未保存の変更')"));
   const known2 = windowsNamed("^Monolio$");
-  await menu("menu-new-document");
+  await closeTab();
   const okWin = await waitNewWindow("^Monolio$", known2, 5000);
   if (okWin) { await focusWindow(okWin); await wait(300); xdo("key", "Return"); }
   await wait(1000);
   // Enter で OK になるか(Windows の確認の画面は Enter が OK)。
-  results.enterChoosesOk = !(await run("return document.body.innerText.includes('未保存の変更')"));
+  results.enterChoosesOk = (await tabCount()) === 1;
   if (!results.enterChoosesOk) {
     // Enter で決まらなかったら、OK のボタンを Alt+O(GTK の「_OK」の近道)で押す。画面が残っていれば先に Esc で閉じる。
     const stillOpen = windowsNamed("^Monolio$").filter((id) => !known2.includes(id));
     if (stillOpen.length) { xdo("key", "Escape"); await wait(500); }
     const known3 = windowsNamed("^Monolio$");
-    await menu("menu-new-document");
+    await closeTab();
     const okWin2 = await waitNewWindow("^Monolio$", known3, 5000);
     if (okWin2) { await focusWindow(okWin2); await wait(300); xdo("key", "alt+o"); }
     await wait(1000);
   }
-  results.okDiscards = !(await run("return document.body.innerText.includes('未保存の変更')"));
+  results.okDiscards = (await tabCount()) === 1 && (await title()) !== "リンク先の文書";
   results.files = readdirSync(dir).sort();
 } catch (error) {
   results.error = String(error.message || error);

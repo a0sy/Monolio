@@ -43,12 +43,12 @@ Monolio 本体のライセンスは **GPL-3.0-or-later**（[LICENSE](./LICENSE)�
 
 ### Material Symbols のアイコン — Apache-2.0
 
-- 書式ツールバーの6つ（太字・斜体・下線・取り消し線・書式クリア・リンク）の SVG の path は、Google の
+- 書式ツールバーの6つ（太字・斜体・下線・取り消し線・書式クリア・リンク）と、表の道具の帯の4つ（行を上に挿入・行を下に挿入・列を左に挿入・列を右に挿入）の SVG の path は、Google の
   [Material Symbols](https://fonts.google.com/icons)（Outlined、太さ 400）の形です。場所は `dev/editor-pwa/document-format.js` の `UI_ICONS`。
 - Apache-2.0 の全文を `dev/editor-pwa/legal/THIRD_PARTY_NOTICES.txt` に置き、改変の表示（path は上流のまま、枠・線・色を属性と CSS で付け替え）を書いています。
   上流（google/material-design-icons）には NOTICE ファイルがありません（2026-10-27 に確認）。
 - 保存した HTML には、これらのアイコンは入りません（保存 HTML に入るのは Monolio が描いたアイコンだけ）。
-- これ以外のアイコン（`UI_ICONS` の残り）は Monolio のために描いたもの、と記録されています。
+- これ以外のアイコン（`UI_ICONS` の残り）は Monolio のために描いたもの、と記録されています。表の「行を削除」「列を削除」は、Microsoft の Fluent UI System Icons の考え（消す行・列の両側に残る形と ×）を借りて描いたもので、Fluent の SVG は使っていません。
 
 ### 保存HTML
 

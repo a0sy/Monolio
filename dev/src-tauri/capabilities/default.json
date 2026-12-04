@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Baseline permissions for the editor window",
-  "windows": ["main"],
-  "permissions": ["core:default"]
+  "description": "Baseline permissions for the editor windows (the first window and the windows a dragged-out tab opens in)",
+  "windows": ["main", "tab-window-*"],
+  "permissions": ["core:default", "core:window:allow-set-focus", "core:window:allow-unminimize", "core:window:allow-close"]
 }

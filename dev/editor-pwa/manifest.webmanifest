@@ -1,7 +1,7 @@
 {
   "name": "Monolio",
   "short_name": "Monolio",
-  "start_url": "./index.html",
+  "start_url": "./tabs.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fbfbfa",

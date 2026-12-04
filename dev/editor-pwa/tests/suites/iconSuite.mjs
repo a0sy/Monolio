@@ -83,6 +83,17 @@ export default async function iconSuite({ context }) {
       return shapes.length >= 10 && shapes.every((tool) => tool.querySelector("svg.ui-icon") && !tool.textContent.trim())
         && Boolean(db?.querySelector("svg.ui-icon")) && db.textContent.trim() === "データベース";
     });
+    // 行・列の挿入は Material Symbols の形、削除はそれとそろう線(太さ 1.25 = Material の 60/960 を 20 の枠に)で描いた形。6つとも違う絵(Issue #348)。
+    result.tableRowColIconsMatchMaterial = await fresh.evaluate(() => {
+      const svgOf = (key) => document.querySelector(`#table-toolbar .table-tool[data-tool="${key}"] svg.ui-icon`);
+      const inserts = ["row-before", "row-after", "col-before", "col-after"].map(svgOf);
+      const deletes = ["row-delete", "col-delete"].map(svgOf);
+      const all = [...inserts, ...deletes];
+      return all.every(Boolean) && new Set(all.map((svg) => svg.innerHTML)).size === 6
+        && inserts.every((svg) => svg.getAttribute("viewBox") === "0 -960 960 960")
+        && deletes.every((svg) => svg.getAttribute("viewBox") === "0 0 20 20" && getComputedStyle(svg.querySelector("path")).strokeWidth === "1.25px"
+          && getComputedStyle(svg.querySelector("path")).strokeLinecap === "square");
+    });
     await fresh.locator("#blocks .block", { hasText: "icon plain" }).first().locator(".drag-grip").click();
     await fresh.waitForTimeout(250);
     found.push(...await glyphIcons("ブロックメニュー"));

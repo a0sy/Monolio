@@ -76,7 +76,7 @@ export function blockLook(page, { editor, id, needle, type, refNeedle = "LOOKREF
       element = textNode(needle)?.parentElement || null;
       while (element && element.parentElement && !element.parentElement.matches("main, section.doc-page, .doc-body, .block-target")) element = element.parentElement;
     } else {
-      const selector = { divider: "hr", pagebreak: ".page-break", toc: "nav.toc", page: "p.page-link", math: ".doc-math", chart: ".doc-chart:not(.doc-mermaid)", mermaid: ".doc-mermaid", "attachment(image)": "figure.image-attachment" }[type];
+      const selector = { divider: "hr", pagebreak: ".page-break", toc: "nav.toc", page: "p.page-link", math: ".doc-math", chart: ".doc-chart:not(.doc-mermaid):not(.doc-diagram)", mermaid: ".doc-mermaid", diagram: ".doc-diagram", "attachment(image)": "figure.image-attachment" }[type];
       element = selector ? scope.querySelector(selector) : null;
     }
     if (!element) return null;

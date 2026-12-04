@@ -22,6 +22,8 @@ interface Window {
   DraftStore: any;
   PageGraph: any;
     MeshViewer: any;
+  DocumentDiagram: any;
+  DiagramEditor: any;
   MonolioEmojiData: any;
   mermaid: any;
   __TAURI__: any;
@@ -30,4 +32,6 @@ interface Window {
   __docEditorTables: any;
   __lastFocusedTableCell: any;
   __lastSelectAllMode: any;
+  monolioTab: any;
+  monolioTabs: any;
 }

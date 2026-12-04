@@ -88,9 +88,10 @@
 
 ## クリップボードのブロックは 2.0 の木(v307。保存形式 2.0 の PR6。HANDOVER §4.63)
 
-- コピーの JSON は version 2・形式名そのまま・blocks が 2.0 の木(区切り・自由な色・部品・段組み・字下げの飛ばし) → `format2ClipboardIs20`
+- コピーの JSON は version が保存形式の版・形式名そのまま・blocks が 2.0 の木(区切り・自由な色・部品・段組み・字下げの飛ばし) → `format2ClipboardIs20`
 - コピー → 貼り付けの往復で、字下げ・段組み・番号・書式・色が変わらない(version 1 も読める。別の形式名は読まない) → `format2ClipboardRoundTrip`
 - アプリへの貼り付け(paste イベント)でも同じ → `format2ClipboardPastesInApp`
+- コピーの version は保存形式の版の文字列。今までの版(数の 2 を含む)は確かめずに貼り、新しい版は貼る前に確かめる(このまま貼る・文字だけで貼る。v358。Issue #282) → `clipboardCarriesFormatVersion` `knownClipboardVersionsPasteWithoutAsking` `newerClipboardAsksBeforePasting` `newerClipboardCancelPastesText`
 - Notion・HTML・Markdown・表のセルの貼り付けは今までどおり → `foreignPasteSuite`・`htmlPasteSuite`・`cellRangeClipboardSuite` ほか
 
 ## 機能見本は 2.0 の JSON(v308。保存形式 2.0 の PR7。HANDOVER §4.64)
@@ -208,3 +209,26 @@
   (`pwaIndexHasCspMeta` `pwaCspIsExeCspWithoutIpc` `stagedExeIndexHasNoCspMeta` `pwaCspRendersChartMermaidMath`
   `pwaCspPrintFrameHasNoExecutableScripts` `pwaCspNoViolations` `pwaCspBlocksInjectedInlineScript`
   `exeCspMatchesSuite` `exeCspAllowsTauriIpc`。`cspSuite`)
+
+## 窓に落とした文書を開く・落とす場所で決まる動き(v356。Issue #347。HANDOVER §4.84)
+- ブラウザ版: 枠(ページの一覧・メニューの帯)へ落とした文書を開く。変更があれば「今の変更は消えます」と確かめ、キャンセルなら今の文書のまま、OK なら開く。
+  文書の中へ落とした文書は添付(段の上・下)、題名はいちばん上、本文の下はいちばん下。枠へ落としたほかのファイル・ふつうの HTML・複数のファイルはカーソルの所へ添付。
+  カーソルの近くの知らせの文言と、窓を出たら消えること
+  (`dropOnFrameOpensDocument` `dropHintSaysOpen` `dropAsksBeforeDiscarding` `dropCancelKeepsDocument` `dropAcceptOpensDocument` `dropOnBodyAttachesDocument` `dropHintSaysAttachHere`
+  `dropOnTitleAttachesAtTop` `dropBelowBodyAttachesAtBottom` `dropPlainHtmlOnFrameAttaches` `dropFileOnFrameAttachesAtCursor` `dropSeveralFilesAttach` `dropHintHidesOnLeave`)
+- デスクトップ版(Tauri の知らせのまね): 枠へ落とした文書を開き、その場所へ上書き保存する。変更があれば確かめる。本文へ落とした文書と画像は添付で、画像は名前から種類を補う。
+  知らせの文言と消えること。HTML の drop は受けない(二重に入れない)
+  (`desktopDropOnFrameOpensDocument` `desktopHintSaysOpen` `desktopDropSavesInPlace` `desktopDropAsksWhenDirty` `desktopDropOnBodyAttaches` `desktopDropGuessesType`
+  `desktopHintSaysAttachOnBody` `desktopHintHidesOnLeave` `desktopIgnoresHtmlDrop`。`documentDropSuite`)
+- Rust: 読めるのはその回に落とされたファイルだけ(`dropped_files_tests`。cargo test)
+- ※OS の本物のドラッグは自動テストに無い。exe で `src-tauri/windows-os-drop.ps1` で確かめる
+
+## タブ(複数の文書を開く・窓の切り離しと移動。v357。Issue #356。HANDOVER §4.85)
+- 外枠(tabs.html)は空のタブ1つで始まる。打つとタブに変更の印が付き、窓の題名も今のタブのもの。書いてあるタブで開くと、確かめずに新しいタブで開く(元のタブはそのまま)。
+  空のタブで開くと、タブを増やさずにそこで開く。Ctrl+Tab・Ctrl+Shift+Tab(文書の中で押しても)でタブを回る。同じファイル(OPFS のファイルの手がかり)は、開いているタブへ切り替える。
+  変更のあるタブを閉じるときは確かめる(キャンセルで残る・OK で閉じる)。直に開いた index.html はタブなしで、開くと入れ替える
+  (`shellOpensOneBlankTab` `typingMarksTabDirty` `openWhileWrittenOpensNewTab` `openInBlankTabReusesIt` `ctrlTabCyclesTabs` `sameFileFocusesOpenTab` `closingWrittenTabAsks` `plainEditorHasNoTabs`)
+- 窓をまたぐ: ほかの窓の帯へ落としたタブは移り(変更の印つき)、Undo の履歴も移る。控えは移した先の1つだけ。窓の外へ出したタブは新しい窓で開き(保存していない変更つき)、
+  最後のタブを閉じた窓は閉じる(`dropOnOtherStripMovesTab` `movedTabKeepsUndoHistory` `movedTabKeepsOneDraft` `dragOutOpensNewWindow` `closingLastTabClosesWindow` `noPageErrors`。`tabsSuite`)
+- Rust: 保存していない変更の印は窓ごと。切り離した窓へ渡す印は英数字だけ(`tab_window_tests`。cargo test)
+- ※デスクトップ版の窓を作る・窓ごとの閉じる確かめ・OS のドラッグは自動テストに無い。exe で確かめる(スキル monolio-exe-check)

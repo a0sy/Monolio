@@ -24,9 +24,12 @@ try {
   for (let i = 0; i < 40 && !browser; i += 1) { await wait(500); browser = await chromium.connectOverCDP("http://127.0.0.1:9334").catch(() => null); }
   let page = null;
   for (let i = 0; i < 20 && !page; i += 1) { page = browser.contexts().flatMap((c) => c.pages()).find((p) => !p.url().startsWith("devtools")) || null; if (!page) await wait(500); }
-  await page.waitForSelector("#blocks .block-content", { timeout: 15000 });
-  results.version = await page.evaluate(() => [...document.querySelectorAll("*")].map((n) => (n.childElementCount === 0 ? n.textContent : "")).find((t) => /^v\d+\.\d+\.\d+ · build \d+$/.test((t || "").trim())) || null);
-  const made = await page.evaluate(async () => {
+  // 窓はタブの外枠(tabs.html)で、文書は今のタブの iframe の中(Issue #356)。
+  const ed = async () => (await (await page.waitForSelector("#tab-frames iframe:not([hidden])", { timeout: 15000 })).contentFrame());
+  await (await ed()).waitForSelector("#blocks .block-content", { timeout: 15000 });
+  const tabCount = () => page.evaluate(() => document.querySelectorAll("#tab-list .tab").length);
+  results.version = await (await ed()).evaluate(() => [...document.querySelectorAll("*")].map((n) => (n.childElementCount === 0 ? n.textContent : "")).find((t) => /^v\d+\.\d+\.\d+ · build \d+$/.test((t || "").trim())) || null);
+  const made = await (await ed()).evaluate(async () => {
     const fmt = window.SingleHtmlFormat;
     const canvas = document.createElement("canvas"); canvas.width = 8; canvas.height = 8;
     const ctx = canvas.getContext("2d"); ctx.fillStyle = "#c1512f"; ctx.fillRect(0, 0, 8, 8);
@@ -47,9 +50,9 @@ try {
   writeFileSync(join(dir, "linked.html"), made.linked);
   const pngBytes = Buffer.from(made.png, "base64");
   // 押したことを先にアプリへ届ける(下の OS の画面の操作は Node を止めて待つので、送る前に止めると押されない)。
-  const menu = async (id) => { await page.evaluate((x) => { setTimeout(() => document.getElementById(x).click(), 0); }, id); await wait(200); };
-  const title = () => page.evaluate(() => document.querySelector("#doc-title").textContent);
-  const typeAt = async (css, text) => { await page.locator(css).first().click(); await page.keyboard.press("End"); await page.keyboard.type(text); };
+  const menu = async (id) => { await (await ed()).evaluate((x) => { setTimeout(() => document.getElementById(x).click(), 0); }, id); await wait(200); };
+  const title = async () => (await ed()).evaluate(() => document.querySelector("#doc-title").textContent);
+  const typeAt = async (css, text) => { await (await ed()).locator(css).first().click(); await page.keyboard.press("End"); await page.keyboard.type(text); };
   // 1) 開く
   await menu("menu-open-document");
   results.openDialog = dialog(["-Title", "開く", "-Path", sourcePath]);
@@ -67,33 +70,34 @@ try {
   await wait(1500);
   results.savedAsExists = existsSync(savedAs);
   if (results.savedAsExists) {
-    await typeAt('#blocks .block[data-id="t"] [data-row="1"][data-cell="0"]', " 追記2");
+    // 段落に打つ。表のセルは、タブの帯の分だけ文書の欄が低くなって窓の下の端(画面の外)に来ることがあり、そのときは Playwright が隣のセルを押した
+    // (2026-12-03。表示の倍率 125%・画面の高さ 864。窓の置かれる位置で、通るときと落ちるときがあった)。
+    await typeAt('#blocks .block-content[data-id="p1"]', " 追記2");
     await page.keyboard.press("Control+s");
     await wait(1500);
     results.secondSaveGoesToNewFile = JSON.stringify(manifestOf(savedAs)).includes("追記2") && !JSON.stringify(manifestOf(sourcePath)).includes("追記2");
   }
   // 4) 添付の保存
   const out = join(dir, "取り出した 画像.png");
-  await page.evaluate(() => { setTimeout(() => document.querySelector("#blocks button[data-download]").click(), 0); });
+  await (await ed()).evaluate(() => { setTimeout(() => document.querySelector("#blocks button[data-download]").click(), 0); });
   await wait(200);
   results.attachmentDialog = dialog(["-Title", "名前を付けて保存", "-Path", out]);
   await wait(1200);
   results.attachmentSaved = existsSync(out) && Buffer.compare(readFileSync(out), pngBytes) === 0;
-  // 5) リンク先の文書(Ctrl を押しながらの押し下げ)
-  await page.evaluate(() => document.querySelector('#blocks a.db-link[href="linked.html"]').dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, ctrlKey: true, button: 0 })));
+  // 5) リンク先の文書(Ctrl を押しながらの押し下げ)。保存した文書のタブは空ではないので、新しいタブで開く(確かめは出ない)
+  await (await ed()).evaluate(() => document.querySelector('#blocks a.db-link[href="linked.html"]').dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, ctrlKey: true, button: 0 })));
   await wait(1500);
-  if ((await title()) !== "リンク先の文書") { dialog(["-Title", "Monolio", "-Keys", "{ENTER}", "-TimeoutMs", "2000"]); await wait(1500); }
-  results.linkedOpened = (await title()) === "リンク先の文書";
-  // 6) 変更を捨てる確認: Esc でやめる、Enter で OK
+  results.linkedOpened = (await title()) === "リンク先の文書" && (await tabCount()) === 2;
+  // 6) 変更のあるタブを閉じる確認(Ctrl+W): Esc でやめる、Enter で OK
   await typeAt('#blocks .block-content[data-id="l1"]', " 未保存の変更");
-  await menu("menu-new-document");
+  await page.keyboard.press("Control+w");
   results.confirmEsc = dialog(["-Title", "Monolio", "-Keys", "{ESC}"]);
   await wait(800);
-  results.cancelKeeps = await page.evaluate(() => document.body.innerText.includes("未保存の変更"));
-  await menu("menu-new-document");
+  results.cancelKeeps = (await tabCount()) === 2 && await (await ed()).evaluate(() => document.body.innerText.includes("未保存の変更"));
+  await page.keyboard.press("Control+w");
   results.confirmEnter = dialog(["-Title", "Monolio", "-Keys", "{ENTER}"]);
   await wait(1200);
-  results.enterChoosesOk = !(await page.evaluate(() => document.body.innerText.includes("未保存の変更")));
+  results.enterChoosesOk = (await tabCount()) === 1 && (await title()) === "保存の試し";
   results.files = readdirSync(dir).sort();
 } catch (error) {
   results.error = String(error.message || error).slice(0, 500);

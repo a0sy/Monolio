@@ -6,7 +6,7 @@ import { PORT } from "../lib.mjs";
 
 // ---- app.js を役割ごとのファイルに分ける(Issue #207) ----
 //     (どれかが抜けると、その場所だけでアプリが起動しない・オフラインで開けない)
-const FILES = ["tex-math.js", "table-formula.js", "chart.js", "foreign-paste.js", "suggest-diff.js", "code-highlight.js", "markdown.js", "table-model.js"];
+const FILES = ["tex-math.js", "table-formula.js", "chart.js", "foreign-paste.js", "suggest-diff.js", "code-highlight.js", "markdown.js", "table-model.js", "diagram.js", "diagram-editor.js"];
 
 function functionNames(source) {
   const names = new Set([...source.matchAll(/^ {2}(?:async )?function\*? ?([A-Za-z0-9_$]+)\(/gm)].map((m) => m[1]));

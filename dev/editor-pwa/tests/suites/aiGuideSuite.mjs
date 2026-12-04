@@ -95,7 +95,7 @@ export default async function aiGuideSuite({ context }) {
         power: row("t1")?.querySelector('[data-row="1"][data-cell="2"]')?.textContent || "",
       };
     });
-    result.aiGuideDocumentExampleOpens = docExample.formatVersion === "2.0" && exampleView.bold === "25℃" && exampleView.ref === "表1"
+    result.aiGuideDocumentExampleOpens = docExample.formatVersion === "2.1" && exampleView.bold === "25℃" && exampleView.ref === "表1"
       && exampleView.nested === "1" && exampleView.code === "v2.1" && exampleView.power === "6";
     result.aiGuideDocumentExampleEvidence = exampleView;
     result.aiGuideNoPageErrors = errors.length === 0;

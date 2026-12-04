@@ -200,3 +200,13 @@
 - 保存HTML(`meshSavedHtmlRotatesAndCuts`): 開くと描けて、回せて、断面も使える / 3D の無い文書には窓のスクリプトも CSS も入れない
 - 800px(`meshNarrowBarFits`): 道具の帯が枠からはみ出さない(折り返す)
 - 未確認: デスクトップ版(exe・WebView2)・Linux(WebKitGTK の WebGL)、実物のスライサーの 3MF
+
+## 作図(図形・文字・線。v350。docs/diagram-design.md)
+- [ ] `/作図` で入れると見本の図(3つの図形と2本の矢印)が描かれる。コード欄を直すとその場で描き直し、誤りは帯に「エラー n」と行番号で出る(diagramSuite)
+- [ ] 図のダブルクリックで画面いっぱいの編集画面が開き、文書は触れなくなる。左の道具はアイコン(diagramEditorOpens)
+- [ ] 図形を置く・動かす(格子にそろう)・Alt を押しながら動かすと吸い付かない(diagramGridSnap・diagramAltFreesSnap)
+- [ ] つなぐ点から別の図形へドラッグすると、名前でつないだ矢印になる(diagramPortDragConnects)
+- [ ] 線の曲がりをずらしても、図形を動かすとずれを保って追従する。split で振り分け、bundle で合流、既定は重なる(diagramShiftFollows・diagramSplitSpreads・diagramBundleJoins・diagramOverlapByDefault)
+- [ ] 編集画面の Ctrl+Z は編集画面の中だけ。閉じると文書に書き戻され、文書の Ctrl+Z で丸ごと戻る(diagramEditorUndo・diagramEditorWritesBack・diagramDocumentUndoReverts)
+- [ ] 保存HTMLに描いた SVG が入る(diagramSavedHtmlShowsSvg)。色・数に属性を抜ける値を入れても SVG に出さない(diagramRejectsBadValues)
+- [ ] 手で: 線の端をドラッグして別の図形・辺の決めた場所へ付け替えられる。右の設定の経路・両端の形・角の丸め・交差の飛び越えが絵に出る。Windows の exe で Alt を押して離してもメニューに注目が移らない(未確認なら PR に書く)

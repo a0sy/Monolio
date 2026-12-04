@@ -204,3 +204,26 @@
     公開用リポジトリも同じ形(いちばん上 = 使う人、`dev/` = 開発する人)になる。入れないのは `dev/node_modules/` と `.claude/`。
   - テストからいちばん上のもの(機能見本・操作ガイド・LICENSE・README)を読むときは `../` を付ける(テストは `dev/` に移ってから流れる。`tests/lib.mjs` の chdir)。
   - WSL の Ubuntu の複製(`~/Monolio`。§4.44)でも、npm・node のコマンドは `~/Monolio/dev` で流す。
+
+### 4.84 デスクトップ版の窓へのドロップは Tauri の知らせで受ける(v356。Issue #347)
+- Tauri は窓へのファイルのドロップを自分で受ける(設定 `dragDropEnabled` の既定)。Windows の WebView2 には、ファイルつきの HTML の drop が来ない(Tauri の説明書。HTML の drop を使うには切るように書いてある)。
+  切らないのは、切るとファイルの場所が分からず、落として開いた文書へ上書き保存できなくなるため
+- 画面は `tauri://drag-over`・`tauri://drag-drop`(場所と位置。位置は物理ピクセル)を聞き、中身は Rust の `read_dropped_file` で読み戻す。Rust はその回に落とされたファイル(`DroppedFiles`。OS の知らせだけが入れる)しか読まない。
+  上書き保存の先(`AllowedPaths`)に入れるのは、文書と分かって開くときだけ(`open_dropped_document`)
+- デスクトップ版では HTML の drop を受けない(`onExternalFileDrop`)。来る環境があっても、二重に入らないように
+- 運んでいるファイルの場所は `tauri://drag-enter` にだけ付く(drag-over は位置だけ)。落とす場所の決まり(枠は開く・文書の中は添付)は `fileDropPlan` の1か所で、ブラウザ版と共用
+- 本物の OS のドラッグは、画面がロックされていると送れない(2026-12-03。送った入力が窓に届かない)
+
+### 4.85 タブは外枠(tabs.html)が文書ごとに iframe で開く(v357。Issue #356)
+- エディタ(app.js)は「開いている文書は1つ」の作り。タブごとに別の画面を持たせるため、外枠(`tabs.html`・`tabs.js`)が `index.html` を iframe で開く。
+  デスクトップ版で窓の中に画面(WebView)を並べる作りは Tauri の unstable の機能が要り、ブラウザ版と別の作りになるので採らなかった(ユーザー指示「アプリ版と PWA 版で大きな差分を作りたくない」)
+- エディタと外枠は同じ出どころなので、関数を直に呼び合う(`window.parent.monolioTabs`・iframe の `window.monolioTab`)。外枠の中かどうかは `tabHost`(app.js)。`index.html` を直に開いたときは null で、今までどおり動く
+- 窓どうし(タブの移動・切り離し・同じファイルの見つけ)は BroadcastChannel。デスクトップ版の窓どうしも同じ出どころなので届く(Windows で確かめた)。窓の位置は `window.screenX/screenY` と、外と内の大きさの差で見積もる。
+  WebView2 では外と内の大きさがほぼ同じで、`screenX/screenY` は画面(WebView)の左上を返す。重なった窓の上下は分からないので、いちばん最近に使った窓に落とす
+- タブを窓の外へ出したかは、押し下げたまま窓の外へ出た点(pointer capture のまま届く)で見る。窓の中の文書の上で放したときは何もしない(ブラウザと違い、窓の中では切り離さない)
+- Tauri の知らせ(`tauri://drag-*`・`monolio-open-request`・`monolio-close-request`)は外枠が `getCurrentWebviewWindow().listen` で受ける。全体の `event.listen` はほかの窓あての知らせも受ける。
+  Tauri は知らせを iframe へは届けない(窓の画面の上の階層で `eval` する)ので、外枠が今のタブへ回す
+- iframe の中のエディタは外枠の `__TAURI__` を使う。Windows の WebView2 は iframe にも Tauri の部品を入れるが、Linux の WebKitGTK は入れない(Tauri は上の階層だけと指定している)。道を1つにするため、どちらも外枠のものを使う
+- 保存していない変更の印(`UnsavedChanges`)と閉じるときの確かめは窓ごと(窓の名前で持つ)。外枠が窓のタブをまとめて `set_unsaved` する(エディタは送らない)。窓を作るコマンドは同期で書くと Windows で止まるので async
+- 新しい窓へ、どのタブを受け取るかは、デスクトップ版は窓の初めのスクリプト(`window.__MONOLIO_TRANSFER__`)、ブラウザ版は URL(`?transfer=`)で渡す
+- exe で Playwright(CDP)に iframe の中の表のセルを押させると、窓の下の端(画面の外)のときに隣のセルが押されることがあった(押す位置の要素は正しいセル。表示の倍率 125%)。exe の確かめのスクリプトは、画面の上の方を押す

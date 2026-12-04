@@ -5,7 +5,7 @@
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 
 use tauri_plugin_dialog::DialogExt;
@@ -90,6 +90,12 @@ fn keep_permissions(_file: &std::fs::File, _permissions: Option<&std::fs::Permis
 }
 
 /// The editor checks for outside edits every few seconds; with a fingerprint it reads the whole file only when it changed, instead of reading and hashing a possibly tens-of-megabytes file every time (v275, Issue #199).
+fn is_html_path(path: &Path) -> bool {
+    path.extension()
+        .map(|ext| ext.eq_ignore_ascii_case("html") || ext.eq_ignore_ascii_case("htm"))
+        .unwrap_or(false)
+}
+
 fn file_stamp(path: &Path) -> Result<String, String> {
     let metadata = std::fs::metadata(path).map_err(|error| error.to_string())?;
     let modified = metadata
@@ -286,11 +292,7 @@ fn read_linked_document(
     }
     let folder = base_path.parent().ok_or_else(|| "今の文書のフォルダが分かりません".to_string())?;
     let target = std::fs::canonicalize(folder.join(&relative)).map_err(|_| format!("見つかりません: {relative}"))?;
-    let is_html = target
-        .extension()
-        .map(|ext| ext.eq_ignore_ascii_case("html") || ext.eq_ignore_ascii_case("htm"))
-        .unwrap_or(false);
-    if !is_html {
+    if !is_html_path(&target) {
         return Err(format!("HTML の文書だけ開けます: {relative}"));
     }
     let contents = std::fs::read_to_string(&target).map_err(|error| error.to_string())?;
@@ -326,32 +328,50 @@ struct OpenedDocument {
 struct RequestedDocument(Mutex<Option<PathBuf>>);
 
 /// Closing a Tauri window does not run the page's `beforeunload` prompt, so without this the window closed without asking and the last edits were lost (v346).
+/// Kept per window (Issue #356): with one flag for the whole app, saving in one window made a window that still had changes close without asking.
 #[derive(Default)]
 struct UnsavedChanges {
-    unsaved: AtomicBool,
-    asking: AtomicBool,
+    unsaved: Mutex<HashSet<String>>,
+    asking: Mutex<HashSet<String>>,
+}
+
+/// Inserts or removes `label`; returns whether it was there before.
+fn toggle_label(set: &Mutex<HashSet<String>>, label: &str, present: bool) -> bool {
+    let Ok(mut set) = set.lock() else {
+        return false;
+    };
+    let was = set.contains(label);
+    if present {
+        set.insert(label.to_string());
+    } else {
+        set.remove(label);
+    }
+    was
+}
+
+fn has_label(set: &Mutex<HashSet<String>>, label: &str) -> bool {
+    set.lock().map(|set| set.contains(label)).unwrap_or(false)
 }
 
 #[tauri::command]
-fn set_unsaved(state: tauri::State<'_, UnsavedChanges>, unsaved: bool) {
-    state.unsaved.store(unsaved, Ordering::SeqCst);
+fn set_unsaved(window: tauri::Window, state: tauri::State<'_, UnsavedChanges>, unsaved: bool) {
+    toggle_label(&state.unsaved, window.label(), unsaved);
 }
 
 /// Done here, not in the page, so a page that has stopped responding can still be closed (the question still comes up) (v346).
 fn confirm_close(window: &tauri::Window, api: &tauri::CloseRequestApi) {
     use tauri::{Emitter, Manager};
-    if window.label() != "main" {
-        return;
-    }
+    let label = window.label().to_string();
     let state = window.state::<UnsavedChanges>();
-    if !state.unsaved.load(Ordering::SeqCst) {
+    if !has_label(&state.unsaved, &label) {
         return;
     }
     api.prevent_close();
-    if state.asking.swap(true, Ordering::SeqCst) {
+    if toggle_label(&state.asking, &label, true) {
         return;
     }
-    let _ = window.emit("monolio-close-request", ());
+    // To this window only: a plain emit reaches every window, and each would write its drafts for nothing.
+    let _ = window.emit_to(label.as_str(), "monolio-close-request", ());
     let target = window.clone();
     window
         .dialog()
@@ -359,11 +379,54 @@ fn confirm_close(window: &tauri::Window, api: &tauri::CloseRequestApi) {
         .title("Monolio")
         .buttons(tauri_plugin_dialog::MessageDialogButtons::OkCancel)
         .show(move |close| {
-            target.state::<UnsavedChanges>().asking.store(false, Ordering::SeqCst);
+            toggle_label(&target.state::<UnsavedChanges>().asking, target.label(), false);
             if close {
                 let _ = target.destroy();
             }
         });
+}
+
+/// The window the user used last. A document handed to the running app opens there (Issue #356).
+struct LastFocused(Mutex<String>);
+
+impl Default for LastFocused {
+    fn default() -> Self {
+        LastFocused(Mutex::new("main".to_string()))
+    }
+}
+
+fn request_window(app: &tauri::AppHandle) -> Option<tauri::WebviewWindow> {
+    use tauri::Manager;
+    let last = app.state::<LastFocused>().0.lock().ok().map(|label| label.clone());
+    last.and_then(|label| app.get_webview_window(&label))
+        .or_else(|| app.get_webview_window("main"))
+        .or_else(|| app.webview_windows().into_values().next())
+}
+
+/// The id only names a transfer the page waits for; anything else is refused so it cannot break out of the script below.
+fn is_transfer_id(transfer: &str) -> bool {
+    !transfer.is_empty() && transfer.len() <= 64 && transfer.chars().all(|c| c.is_ascii_alphanumeric())
+}
+
+static NEXT_WINDOW: AtomicUsize = AtomicUsize::new(1);
+
+/// A tab dragged out of a window opens in a new window (Issue #356). The new window asks the old one for the tab by this id.
+/// Async: building a window from a synchronous command deadlocks on Windows.
+#[tauri::command]
+async fn open_tab_window(app: tauri::AppHandle, transfer: String, x: f64, y: f64, width: f64, height: f64) -> Result<(), String> {
+    if !is_transfer_id(&transfer) {
+        return Err("渡すタブの印が正しくありません".to_string());
+    }
+    let label = format!("tab-window-{}", NEXT_WINDOW.fetch_add(1, Ordering::SeqCst));
+    tauri::WebviewWindowBuilder::new(&app, label, tauri::WebviewUrl::App("tabs.html".into()))
+        .title("Monolio")
+        .initialization_script(format!("window.__MONOLIO_TRANSFER__ = \"{transfer}\";"))
+        .inner_size(width.clamp(640.0, 10000.0), height.clamp(480.0, 10000.0))
+        .min_inner_size(640.0, 480.0)
+        .position(x, y)
+        .build()
+        .map_err(|error| error.to_string())?;
+    Ok(())
 }
 
 const OPEN_SCHEME: &str = "monolio";
@@ -393,11 +456,7 @@ fn requested_path_from_args<S: AsRef<str>>(args: &[S]) -> Option<PathBuf> {
     } else {
         PathBuf::from(arg)
     };
-    let is_html = path
-        .extension()
-        .map(|ext| ext.eq_ignore_ascii_case("html") || ext.eq_ignore_ascii_case("htm"))
-        .unwrap_or(false);
-    if !is_html || !path.is_file() {
+    if !is_html_path(&path) || !path.is_file() {
         return None;
     }
     Some(std::fs::canonicalize(&path).unwrap_or(path))
@@ -424,6 +483,52 @@ fn take_requested_document(
     Ok(Some(OpenedDocument { path: shown, name, contents, stamp }))
 }
 
+/// The files of the last drop on the window (Issue #347). Only the OS drop event fills it, so a script in the page cannot name an arbitrary file to read.
+#[derive(Default)]
+struct DroppedFiles(Mutex<Vec<PathBuf>>);
+
+fn dropped_path(dropped: &DroppedFiles, path: &str) -> Result<PathBuf, String> {
+    let wanted = path_key(Path::new(path));
+    dropped
+        .0
+        .lock()
+        .map_err(|error| error.to_string())?
+        .iter()
+        .find(|candidate| path_key(candidate) == wanted)
+        .cloned()
+        .ok_or_else(|| "窓に落とされたファイルではありません".to_string())
+}
+
+#[derive(serde::Serialize)]
+struct DroppedDocument {
+    path: String,
+    stamp: Option<String>,
+}
+
+/// Called only once the page has found a Monolio document in the dropped file, so an ordinary HTML that is merely attached never becomes a file `write_document` may overwrite.
+#[tauri::command]
+fn open_dropped_document(
+    allowed: tauri::State<'_, AllowedPaths>,
+    dropped: tauri::State<'_, DroppedFiles>,
+    path: String,
+) -> Result<DroppedDocument, String> {
+    let path = dropped_path(&dropped, &path)?;
+    if !is_html_path(&path) {
+        return Err("HTML の文書だけ開けます".to_string());
+    }
+    remember_path(&allowed, &path);
+    let stamp = file_stamp(&path).ok();
+    Ok(DroppedDocument { path: display_path(&std::fs::canonicalize(&path).unwrap_or(path)), stamp })
+}
+
+/// Raw bytes, not JSON: a JSON array of numbers is several times the size of the file.
+#[tauri::command]
+fn read_dropped_file(dropped: tauri::State<'_, DroppedFiles>, path: String) -> Result<tauri::ipc::Response, String> {
+    let path = dropped_path(&dropped, &path)?;
+    let bytes = std::fs::read(&path).map_err(|error| error.to_string())?;
+    Ok(tauri::ipc::Response::new(bytes))
+}
+
 fn main() {
     let launch_request = requested_path_from_args(&std::env::args().collect::<Vec<_>>());
     tauri::Builder::default()
@@ -431,13 +536,18 @@ fn main() {
         // command line to this running app and exits, instead of opening a second window.
         .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
             use tauri::{Emitter, Manager};
+            let mut requested = false;
             if let Some(path) = requested_path_from_args(&args) {
                 if let Ok(mut slot) = app.state::<RequestedDocument>().0.lock() {
                     *slot = Some(path);
+                    requested = true;
                 }
-                let _ = app.emit_to("main", "monolio-open-request", ());
             }
-            if let Some(window) = app.get_webview_window("main") {
+            let window = request_window(app);
+            if let Some(window) = window {
+                if requested {
+                    let _ = app.emit_to(window.label(), "monolio-open-request", ());
+                }
                 let _ = window.unminimize();
                 let _ = window.set_focus();
             }
@@ -447,10 +557,31 @@ fn main() {
         .manage(AllowedPaths::default())
         .manage(RequestedDocument(Mutex::new(launch_request)))
         .manage(UnsavedChanges::default())
-        .on_window_event(|window, event| {
-            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                confirm_close(window, api);
+        .manage(DroppedFiles::default())
+        .manage(LastFocused::default())
+        .on_window_event(|window, event| match event {
+            tauri::WindowEvent::CloseRequested { api, .. } => confirm_close(window, api),
+            tauri::WindowEvent::Focused(true) => {
+                use tauri::Manager;
+                if let Ok(mut last) = window.state::<LastFocused>().0.lock() {
+                    *last = window.label().to_string();
+                }
             }
+            tauri::WindowEvent::Destroyed => {
+                use tauri::Manager;
+                let state = window.state::<UnsavedChanges>();
+                toggle_label(&state.unsaved, window.label(), false);
+                toggle_label(&state.asking, window.label(), false);
+            }
+            // Tauri takes the OS drop itself, so on Windows the page gets no HTML drop event with the files; the page hears
+            // "tauri://drag-drop" with the paths instead and reads them back through the commands above.
+            tauri::WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) => {
+                use tauri::Manager;
+                if let Ok(mut slot) = window.state::<DroppedFiles>().0.lock() {
+                    *slot = paths.clone();
+                }
+            }
+            _ => {}
         })
         .setup(|_app| {
             // Point monolio:// at this exe (HKCU on Windows, a .desktop file on Linux), so the link also works for a
@@ -462,7 +593,7 @@ fn main() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![save_document_as, save_attachment, open_url, write_document, document_stamp, read_document, read_linked_document, confirm_discard, take_requested_document, set_unsaved])
+        .invoke_handler(tauri::generate_handler![save_document_as, save_attachment, open_url, write_document, document_stamp, read_document, read_linked_document, confirm_discard, take_requested_document, set_unsaved, open_dropped_document, read_dropped_file, open_tab_window])
         .run(tauri::generate_context!())
         .expect("failed to run the Monolio window");
 }
@@ -688,5 +819,53 @@ mod linux_tests {
         std::thread::sleep(Duration::from_millis(500));
         assert!(!marker.exists(), "a crafted link ran a local file");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+// Issue #347. `cargo test`.
+#[cfg(test)]
+mod dropped_files_tests {
+    use super::{dropped_path, DroppedFiles};
+
+    #[test]
+    fn reads_only_files_of_the_last_drop() {
+        let dir = std::env::temp_dir().join(format!("monolio-drop-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let doc = dir.join("落とした 文書.html");
+        std::fs::write(&doc, "<html></html>").unwrap();
+        let other = dir.join("other.html");
+        std::fs::write(&other, "<html></html>").unwrap();
+        let dropped = DroppedFiles::default();
+        assert!(dropped_path(&dropped, &doc.to_string_lossy()).is_err());
+        *dropped.0.lock().unwrap() = vec![doc.clone()];
+        assert_eq!(dropped_path(&dropped, &doc.to_string_lossy()).unwrap(), doc);
+        let spelled = dir.join(".").join("落とした 文書.html");
+        assert_eq!(dropped_path(&dropped, &spelled.to_string_lossy()).unwrap(), doc);
+        assert!(dropped_path(&dropped, &other.to_string_lossy()).is_err());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[cfg(test)]
+mod tab_window_tests {
+    use super::*;
+
+    #[test]
+    fn keeps_the_unsaved_flag_per_window() {
+        let state = UnsavedChanges::default();
+        toggle_label(&state.unsaved, "main", true);
+        toggle_label(&state.unsaved, "tab-window-1", true);
+        toggle_label(&state.unsaved, "main", false);
+        assert!(!has_label(&state.unsaved, "main"));
+        assert!(has_label(&state.unsaved, "tab-window-1"));
+    }
+
+    #[test]
+    fn accepts_only_a_plain_transfer_id() {
+        assert!(is_transfer_id("abc123XYZ"));
+        assert!(!is_transfer_id(""));
+        assert!(!is_transfer_id("a\";alert(1);\""));
+        assert!(!is_transfer_id(&"a".repeat(65)));
     }
 }

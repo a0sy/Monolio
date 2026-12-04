@@ -162,7 +162,7 @@ export default async function moveTrashSuite({ context }) {
     const chipAfter = await chipText();
     const chipMissing = await fresh.evaluate(() => document.querySelector('#blocks .figure-ref[data-ref="t1"]')?.classList.contains("is-missing"));
     evidence.reference = { chipBefore, chipAfter, chipMissing, movedTable };
-    result.moveKeepsReferencesAndRenumbers = movedTable === true && chipBefore === "表1" && chipAfter === "表2" && chipMissing === false;
+    result.moveKeepsReferencesAndRenumbers = movedTable === true && chipBefore === "移す元 \u203a 表1" && chipAfter === "空のページ \u203a 表1" && chipMissing === false;
     await goToPage("移す元");
     await undo();
 

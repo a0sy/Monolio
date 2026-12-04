@@ -306,7 +306,7 @@ window.ForeignPaste = (() => {
           const text = (node.textContent || "").replace(/\n$/, "");
           if (!text.trim()) return;
           const fence = codeLanguage(node);
-          const type = fence === "mermaid" ? "mermaid" : ["math", "latex", "tex", "katex"].includes(fence) ? "math" : "code";
+          const type = fence === "mermaid" ? "mermaid" : fence === "diagram" ? "diagram" : ["math", "latex", "tex", "katex"].includes(fence) ? "math" : "code";
           const language = type === "code" ? pastedCodeLanguage(node) : null;
           push({ type, text: type === "math" ? text.trim() : text, ...(language ? { language } : {}) }, indent);
           return;

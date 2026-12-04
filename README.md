@@ -25,6 +25,7 @@ Monolioでは、テキストの編集に加えて、表での計算、データ�
 | 環境 | ファイル | 使い方 |
 |---|---|---|
 | Windows 10 / 11 | `Monolio_<版>_x64-setup.exe` | 実行してインストールします。署名のないアプリのため、初回に Windows の警告（SmartScreen）が出ることがあります。「詳細情報」→「実行」で進めます |
+| Windows 10 / 11（入れずに使う） | `Monolio_<版>_x64-portable.exe` | インストールせず、そのまま開いて使えます。スタートメニューへの登録やアンインストールはありません。動かすには WebView2（Windows 10 / 11 には通常入っています）が要ります。起動すると、保存した HTML の「Monolio で開く」のための関連付け（`monolio://`）をパソコンに書き込みます |
 | Ubuntu など（Debian 系） | `Monolio_<版>_amd64.deb` | `sudo apt install ./Monolio_<版>_amd64.deb` で入れます。外すのは `sudo apt remove monolio` |
 | ソースコード | Source code（zip / tar.gz） | その版に対応するソースです（[ソースコードの入手方法](#ソースコードの入手方法)） |
 
@@ -156,7 +157,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
   そのため、図の配置を `layout: elk` にした図は、ふつうの並べ方（dagre）で描かれます。
 - **Unicode Emoji 18.0・CLDR 49**：Unicode License v3。Copyright © 1991-2026 Unicode, Inc.
   絵文字の候補の表（`dev/editor-pwa/emoji-data.js`）を、これらの公式データから [`dev/scripts/build-emoji-data.mjs`](./dev/scripts/build-emoji-data.mjs) で作っています。
-- **Material Symbols**：Apache License 2.0。書式ツールバーの太字・斜体・下線・取り消し線・書式クリア・リンクの6つのアイコンの形に、
+- **Material Symbols**：Apache License 2.0。書式ツールバーの太字・斜体・下線・取り消し線・書式クリア・リンクの6つと、表の行・列を挿入する4つのアイコンの形に、
   [Google Material Symbols](https://fonts.google.com/icons) の SVG を使用しています（Apache-2.0 の全文と改変の表示は THIRD_PARTY_NOTICES にあります）。
 
 ## プロジェクトについて

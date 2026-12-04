@@ -11,7 +11,7 @@
 - 整理の前の §1〜§3・§6〜§9 の文(テックリード・PdM の体制、松竹梅のテスト、バッチ・サイクル、古い報告の様式など、今は使っていない進め方を含む)は、
   そのまま [docs/handover/history.md](./docs/handover/history.md) に残した。「HANDOVER §8」「§9.1」などの古い参照はそちらにある
 - 作業の決まり(テストの流し方・番号・Git・返答)の正は [CLAUDE.md](../CLAUDE.md)。ここでは繰り返さない
-- **書き足すとき**: §4 の新しい節は、分野のファイルの末尾に次の番号(§4.84 から)で足し、下の索引に1行足す。経緯だけになった文は history.md へ移す
+- **書き足すとき**: §4 の新しい節は、分野のファイルの末尾に次の番号(§4.85 から)で足し、下の索引に1行足す。経緯だけになった文は history.md へ移す
 
 ---
 
@@ -233,6 +233,8 @@ console.log('対応表', rows.length, '行 | 問題行:', bad);
 | §4.81 | 3D のメッシュの窓(mesh-viewer.js。エディタと保存HTMLで同じ物・行との付き合い。v345。Issue #336) | [features.md](./docs/handover/features.md) |
 | §4.82 | デスクトップ版の窓を閉じるときの確認は Rust 側が出す(v346) | [platform.md](./docs/handover/platform.md) |
 | §4.83 | 使う人と開発する人でフォルダを分けた(いちばん上 = 使う人、`dev/` = 開発する人。v347) | [platform.md](./docs/handover/platform.md) |
+| §4.84 | デスクトップ版の窓へのドロップは Tauri の知らせで受ける(v356。Issue #347) | [platform.md](./docs/handover/platform.md) |
+| §4.85 | タブは外枠(tabs.html)が文書ごとに iframe で開く(v357。Issue #356) | [platform.md](./docs/handover/platform.md) |
 
 ---
 

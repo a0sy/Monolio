@@ -114,7 +114,7 @@ export const PAGES = [
       {
         id: "b-headnum",
         type: "paragraph",
-        text: "View → 見出しに番号 を入にすると、見出し1〜3に 1 / 1.1 / 1.1.1 の番号が文書全体(ページをまたいで)の通しで付きます(この見本は入)。番号は見出しの文字ではないので、並べ替えや見出しの段を変えると自動で付け直されます。見出し4・5には付きません。",
+        text: "View → 見出しに番号 を入にすると、見出し1〜3に 1 / 1.1 / 1.1.1 の番号がページごとに付きます(この見本は入)。番号は見出しの文字ではないので、並べ替えや見出しの段を変えると自動で付け直されます。見出し4・5には付きません。",
       },
       { id: "b-h3", type: "heading3", text: "見出し3" },
       { id: "b-h4", type: "heading4", text: "見出し4" },
@@ -246,7 +246,7 @@ export const PAGES = [
       {
         id: "tbl-sales",
         type: "table",
-        caption: "月別の売上(題名を付けた表には「表n:」の通し番号が付く)",
+        caption: "月別の売上(題名を付けた表には「表n:」の番号が付く)",
         headerRow: true,
         headerColumn: true,
         rows: [
@@ -552,6 +552,9 @@ export const PAGES = [
         type: "mermaid",
         text: "sequenceDiagram\n  participant U as 利用者\n  participant P as Monolio\n  participant F as 保存ファイル\n  U->>P: 図のコードを書く\n  P->>P: Mermaid で SVG を描く\n  U->>P: 保存(Ctrl+S)\n  P->>F: SVG とコードを書き込む\n  Note over F: Mermaid なしで図が見える",
       },
+      { id: "b-diagramdesc", type: "paragraph", text: "作図: 図形・文字・線を自由に置いた図です(/作図 で入れる)。ダブルクリックで画面いっぱいの編集画面が開き、図形をドラッグで動かすと、つないだ線がついて来ます。中身は短いコードで、コードを直しても絵が変わります(AI にも書かせやすい形)。Alt を押しながら動かすと、格子やほかの図形への吸い付きが切れます。" },
+      { id: "dg-usecase", type: "diagram", text: "canvas(jump=\"arc\")\nstyle(\"uc\", shape=\"rounded\", fill=\"teal\")\nbox(\"user\", \"利用者\", x=0, y=90, shape=\"person\")\nbox(\"admin\", \"管理者\", x=0, y=230, shape=\"person\")\nbox(\"sys\", \"Monolio\", x=120, y=0, w=420, h=320, shape=\"frame\", stroke=\"gray\", dash=True)\nbox(\"edit\", \"文書を書く\", x=160, y=40, cls=\"uc\")\nbox(\"draw\", \"図を描く\", x=160, y=130, cls=\"uc\")\nbox(\"share\", \"HTMLで渡す\", x=380, y=130, cls=\"uc\")\nbox(\"pub\", \"公開する\", x=160, y=240, cls=\"uc\", fill=\"amber\")\nline(\"user\", \"edit\")\nline(\"user\", \"draw\")\narrow(\"draw\", \"share\", \"保存\", end=\"open\")\narrow(\"edit\", \"share\", route=\"ortho\", round=8, shift=[20])\nline(\"admin\", \"pub\", dash=True)", caption: "使い方の図(作図)" },
+      { id: "dg-flow", type: "diagram", text: "box(\"s\", \"開始\", x=170, y=0, w=120, h=44, shape=\"terminator\", fill=\"green\")\nbox(\"in\", \"センサーの値を読む\", x=160, y=80, w=140, h=56, shape=\"manual-input\", fill=\"blue\")\nbox(\"chk\", \"値が上限を超えていないか確かめる\", x=150, y=170, w=160, h=100, shape=\"diamond\", fill=\"amber\")\nbox(\"log\", \"測定データとして記録する\", x=160, y=310, w=140, h=60, shape=\"stored-data\", fill=\"teal\")\nbox(\"rep\", \"報告書を作る\", x=160, y=410, w=140, h=64, shape=\"document\", fill=\"purple\")\nbox(\"al\", \"警報処理(別の手順書)\", x=380, y=190, w=150, h=60, shape=\"predefined\", fill=\"red\")\nbox(\"w\", \"5分待つ\", x=380, y=300, w=110, h=50, shape=\"delay\", fill=\"gray\")\nbox(\"e\", \"終了\", x=170, y=510, w=120, h=44, shape=\"terminator\", fill=\"green\")\narrow(\"s\", \"in\")\narrow(\"in\", \"chk\")\narrow(\"chk\", \"log\", \"はい\")\narrow(\"chk\", \"al\", \"いいえ\")\narrow(\"log\", \"rep\")\narrow(\"rep\", \"e\")\narrow(\"al\", \"w\")\narrow(\"w.left\", \"in.right\", route=\"ortho\")", caption: "フローチャートの図形(作図。文字は図形の形に合わせて折り返す)" },
       { id: "b-mermaidall", type: "paragraph", text: "Mermaid で描ける図の全種類(35種)の見本は、下の子ページにあります。" },
       { id: "pl-mermaid", type: "page", pageId: "P-mermaid" },
       { id: "h-suggest", type: "heading1", text: "提案(人・AI からの変更の案)" },

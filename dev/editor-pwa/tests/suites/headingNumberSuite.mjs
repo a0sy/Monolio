@@ -103,8 +103,12 @@ export default async function headingNumberSuite({ context }) {
       const early = Object.fromEntries(fmt.headingNumbers({ settings: { headingNumbers: true }, pages: [{ id: "x", title: "x", blocks: [
         { id: "q2", type: "heading2", text: "先に見出し2" }, { id: "q1", type: "heading1", text: "A" }, { id: "q3", type: "heading3", text: "B" },
       ] }] }));
-      return JSON.stringify(numbers) === JSON.stringify({ a1: "1", a2: "1.1", a3: "1.1.1", b1: "2", b3: "2.0.1", c2: "2.1", d1: "3" })
+      return JSON.stringify(numbers) === JSON.stringify({ a1: "1", a2: "1.1", a3: "1.1.1", b1: "2", b3: "2.0.1", c2: "0.1", d1: "1" })
         && JSON.stringify(early) === JSON.stringify({ q2: "0.1", q1: "1", q3: "1.0.1" })
+        // 見出し1の無いページは、見出し2を上の段として 1 から数える(「0.1」にしない。2026-12-03 ユーザー指示「見出し1が無いなら、見出し2が実質 1 に当たる」)。
+        && JSON.stringify(Object.fromEntries(fmt.headingNumbers({ settings: { headingNumbers: true }, pages: [{ id: "y", title: "y", blocks: [
+          { id: "r2", type: "heading2", text: "A" }, { id: "r3", type: "heading3", text: "B" }, { id: "r22", type: "toggleHeading2", text: "C" },
+        ] }] }))) === JSON.stringify({ r2: "1", r3: "1.1", r22: "2" })
         && fmt.headingNumbers(doc).size === 0;
     }, literal);
     // 見出しの中の参照の印の文字は、見出しの名前に入れない(自分を参照しても名前が描くたびに伸びない)
@@ -162,7 +166,9 @@ export default async function headingNumberSuite({ context }) {
 
     await goPage("続きのページ");
     const page2 = await editorNumbers();
-    result.numberingIsDocumentWide = page2.c2 === "2.1" && page2.d1 === "3";
+    // 番号はページごとに 1 から(Issue #349)。2枚目の最初の見出し2は、上の見出し1が無いので「0.1」。
+    result.numberingIsPerPage = page2.c2 === "0.1" && page2.d1 === "1";
+    result.perPageEvidence = page2;
     await goPage("仕様書");
 
     await fresh.evaluate(() => {
@@ -188,7 +194,7 @@ export default async function headingNumberSuite({ context }) {
     }));
     result.referenceMenuListsHeadings = menu.sections.includes("見出し")
       && menu.items.some((text) => text.includes("1.1 目的")) && menu.items.some((text) => text.includes("小見出し"))
-      && menu.items.some((text) => text.includes("3 付録") && text.includes("続きのページ"));
+      && menu.items.some((text) => text.includes("1 付録") && text.includes("続きのページ"));
     result.referenceMenuEvidence = menu;
     await fresh.locator("#slash-menu .menu-item", { hasText: "1.1 目的" }).click();
     await fresh.waitForTimeout(200);
@@ -197,7 +203,7 @@ export default async function headingNumberSuite({ context }) {
     const inserted = (await chips()).find((chip) => chip.ref === "a2");
     const rpText = await fresh.evaluate(() => document.querySelector('#blocks .block-content[data-id="rp"]').textContent);
     result.headingRefInserted = inserted?.text === "1.1 目的" && rpText === "REF here 1.1 目的 を見よ";
-    result.headingRefAcrossPagesShowsNumber = (await chips()).find((chip) => chip.ref === "d1")?.text === "3 付録";
+    result.headingRefAcrossPagesShowsNumber = (await chips()).find((chip) => chip.ref === "d1")?.text === "続きのページ \u203a 1 付録";
 
     await fresh.locator('#blocks .block-content[data-id="a2"]').click();
     await fresh.keyboard.press("End");
@@ -220,7 +226,7 @@ export default async function headingNumberSuite({ context }) {
     await blockAction("a1", "delete");
     renum = await editorNumbers();
     result.renumberOnDelete = !("a1" in renum) && renum.a2 === "0.1" && renum.a3 === "0.1.1" && renum.b1 === "1"
-      && (await chips()).find((chip) => chip.ref === "d1")?.text === "2 付録";
+      && (await chips()).find((chip) => chip.ref === "d1")?.text === "続きのページ \u203a 1 付録";
     await fresh.locator('#blocks .block-content[data-id="end"]').click();
     await fresh.keyboard.press("Control+z");
     await fresh.waitForTimeout(300);
@@ -276,10 +282,10 @@ export default async function headingNumberSuite({ context }) {
       };
     }, html);
     result.savedHtmlHasNumbers = exported.h2 === '<span class="heading-number">1</span>概要' && exported.h3 === "1.1" && exported.h4 === "2.0.1"
-      && !exported.h5 && exported.toggle === "2.1" && exported.hasCss
+      && !exported.h5 && exported.toggle === "0.1" && exported.hasCss
       && JSON.stringify(exported.toc) === JSON.stringify(["1", "1.1", "1.1.1", "2", "2.0.1", ""]);
     result.savedManifestHasSetting = exported.settings?.headingNumbers === true && exported.version === FORMAT_VERSION && exported.storedTitle === "目的と範囲";
-    result.savedHeadingRefIsLink = exported.link === "1.1 目的と範囲" && exported.d1Link === "3 付録";
+    result.savedHeadingRefIsLink = exported.link === "1.1 目的と範囲" && exported.d1Link === "続きのページ \u203a 1 付録";
     result.savedEvidence = exported;
 
     const view = await context.newPage();
@@ -312,7 +318,7 @@ export default async function headingNumberSuite({ context }) {
     await fresh.keyboard.press("Control+p");
     await fresh.waitForFunction(() => Array.isArray(window.__printNumbers), null, { timeout: 5000 }).catch(() => {});
     const printed = await fresh.evaluate(() => window.__printNumbers || []);
-    result.printShowsNumbers = printed.includes("1.1") && printed.includes("2.0.1") && printed.includes("2.1");
+    result.printShowsNumbers = printed.includes("1.1") && printed.includes("2.0.1") && printed.includes("0.1");
 
     await fresh.locator('#blocks .block-content[data-id="end"]').click();
     await toggleByMenu();
@@ -362,8 +368,8 @@ export default async function headingNumberSuite({ context }) {
     const noticeAfterUndo = await lockNotice();
     await goPage("Home");
     const lockedChipAfter = (await chips())[0]?.text;
-    result.lockedPageHeadingRefAllowsRenumbering = lockedChipBefore === "1 結果" && lhNumber === "2" && !noticeWhileEditing && !noticeAfterUndo
-      && /^2 結果/.test(lockedChipAfter || "");
+    result.lockedPageHeadingRefAllowsRenumbering = lockedChipBefore === "Data \u203a 1 結果" && lhNumber === "2" && !noticeWhileEditing && !noticeAfterUndo
+      && /^Data \u203a 2 結果/.test(lockedChipAfter || "");
     result.lockEvidence = { lockedChipBefore, lhNumber, noticeWhileEditing, noticeAfterUndo, lockedChipAfter };
 
     // 目次の長い項目が狭い画面で折り返しても、次の項目に重ならない(行の高さを 30px に固定していて、

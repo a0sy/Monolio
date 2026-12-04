@@ -118,7 +118,7 @@ export default async function markdownSuite({ browser }) {
         else if (b.type === "toggle") out.push("toggle" + (b.open === false ? "(closed) " : "(open) ") + b.text);
         else if (b.type === "quote") { if ((b.text || "").trim()) out.push("quote " + b.text); }
         else if (b.type === "callout") out.push("callout{" + (b.icon || "💡") + "} " + b.text);
-        else if (["code", "mermaid", "math"].includes(b.type)) out.push(b.type + " " + String(b.text).trim(), ...(b.type === "mermaid" && caption ? ["p"] : []));
+        else if (["code", "mermaid", "math", "diagram"].includes(b.type)) out.push(b.type + " " + String(b.text).trim(), ...((b.type === "mermaid" || b.type === "diagram") && caption ? ["p"] : []));
         else if (b.type === "page") out.push("page " + titleOf(b.pageId));
         else out.push(b.type);
       });

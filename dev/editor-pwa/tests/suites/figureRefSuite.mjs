@@ -50,18 +50,18 @@ export default async function figureRefSuite({ context }) {
     await fresh.waitForTimeout(200);
     const listed = await fresh.evaluate(() => [...document.querySelectorAll("#slash-menu .menu-item")].map((item) => item.textContent));
     result.referenceListShowsCaptionedFigures = listed.length === 3
-      && listed.some((text) => text.includes("表1: 条件")) && listed.some((text) => text.includes("表2: 別ページの表"))
+      && listed.some((text) => text.includes("表1: 条件")) && listed.some((text) => text.includes("表1: 別ページの表"))
       && listed.some((text) => text.includes("図1: 温度")) && listed.some((text) => text.includes("Other"));
     result.referenceListEvidence = listed;
 
-    await fresh.locator("#slash-menu .menu-item", { hasText: "表2: 別ページの表" }).click();
+    await fresh.locator("#slash-menu .menu-item", { hasText: "表1: 別ページの表" }).click();
     await fresh.waitForTimeout(200);
     await fresh.keyboard.type("を見よ");
     await fresh.waitForTimeout(200);
     const inserted = await chips();
-    // 日本語の文の中では印の前後に空白を作らない(v221。以前は「本文 表2 を見よ」。japaneseInputSuite の H)。
-    result.referenceInsertedAsChip = inserted.length === 1 && inserted[0].text === "表2" && inserted[0].ref === "t3"
-      && (await paragraphText()) === "本文表2を見よ";
+    // 日本語の文の中では印の前後に空白を作らない(v221。japaneseInputSuite の H)。番号はページごとなので、別のページの表にはページ名を添える(Issue #349)。
+    result.referenceInsertedAsChip = inserted.length === 1 && inserted[0].text === "Other \u203a 表1" && inserted[0].ref === "t3"
+      && (await paragraphText()) === "本文Other \u203a 表1を見よ";
 
     const removeCaption = async (id) => {
       await fresh.locator(`#blocks .block[data-id="${id}"]`).hover();
@@ -70,7 +70,8 @@ export default async function figureRefSuite({ context }) {
       await fresh.waitForTimeout(200);
     };
     await removeCaption("t1");
-    result.referenceFollowsRenumbering = (await chips())[0]?.text === "表1";
+    // 別のページの題名を外しても、番号はページごとなので変わらない(Issue #349)。
+    result.referenceKeepsOtherPageNumber = (await chips())[0]?.text === "Other \u203a 表1";
 
     await fresh.locator("#page-tree .doc-page-tree-item", { hasText: "Other" }).click();
     await fresh.waitForTimeout(300);
@@ -84,7 +85,7 @@ export default async function figureRefSuite({ context }) {
     await fresh.waitForTimeout(300);
     await fresh.locator("#page-tree .doc-page-tree-item", { hasText: "Refs" }).click();
     await fresh.waitForTimeout(300);
-    result.undoRestoresReferenceTarget = (await chips())[0]?.text === "表1";
+    result.undoRestoresReferenceTarget = (await chips())[0]?.text === "Other \u203a 表1";
 
     await fresh.locator("#blocks .figure-ref").first().click();
     await fresh.waitForTimeout(400);
@@ -106,7 +107,7 @@ export default async function figureRefSuite({ context }) {
     await fresh.waitForTimeout(300);
     await fresh.keyboard.press("Escape");
     const afterReplace = await chips();
-    result.replaceLeavesChipIntact = afterReplace.length === 1 && afterReplace[0].text === "表1" && afterReplace[0].ref === "t3";
+    result.replaceLeavesChipIntact = afterReplace.length === 1 && afterReplace[0].text === "Other \u203a 表1" && afterReplace[0].ref === "t3";
 
     const download = fresh.waitForEvent("download");
     await fresh.keyboard.press("Control+s");
@@ -124,10 +125,24 @@ export default async function figureRefSuite({ context }) {
         stored: JSON.stringify(p2?.text ?? ""), version: manifest.formatVersion,
       };
     }, html);
-    result.savedReferenceIsLink = exported.href === "#fig-t3" && exported.text === "表1" && exported.targetExists;
+    result.savedReferenceIsLink = exported.href === "#fig-t3" && exported.text === "Other \u203a 表1" && exported.targetExists;
     // 保存形式 2.0: 参照は文字を持たない部品 { ref }(見えている「表1」は書かない。P18)
     result.savedReferenceStoresIdOnly = exported.stored.includes('{"ref":"t3"}') && !exported.stored.includes("表1") && exported.version === FORMAT_VERSION;
     result.figureRefEvidence = exported;
+    // Markdown に書き出しても、別のページの表への参照はページ名つき、同じページの表への参照は番号だけ(Issue #349)。
+    const markdownRefs = await fresh.evaluate(() => {
+      const doc = { title: "M", fonts: [], attachments: [], pages: [
+        { id: "MA", title: "前のページ", blocks: [
+          { id: "ma", type: "table", caption: "前の表", rows: [[{ text: "x" }]] },
+          { id: "mp", type: "paragraph", text: "x y", html: '<span class="figure-ref" data-ref="ma">x</span> と <span class="figure-ref" data-ref="mb">y</span>' },
+        ] },
+        { id: "MB", title: "後ろのページ", blocks: [{ id: "mb", type: "table", caption: "後ろの表", rows: [[{ text: "y" }]] }] },
+      ] };
+      const line = window.DocumentMarkdown.documentToMarkdown(doc).markdown.split("\n").find((text) => text.includes(" と "));
+      return line || "";
+    });
+    result.markdownReferenceNamesOtherPage = markdownRefs === "表1 と 後ろのページ \u203a 表1";
+    result.markdownReferenceEvidence = markdownRefs;
 
     const view = await context.newPage();
     await view.goto("file://" + saved);

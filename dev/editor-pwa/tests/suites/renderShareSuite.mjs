@@ -126,7 +126,7 @@ export default async function renderShareSuite({ context }) {
     const initial = await view();
     evidence.initial = initial;
     result.renderShareInitialView = initial.labels === expectedLabels()
-      && initial.chips.startsWith("表1,0.1 節 0,表2,0.2 節 1") && initial.sgText === 200 && initial.sgCell === SECTIONS
+      && initial.chips.startsWith("表1,1 節 0,表2,2 節 1") && initial.sgText === 200 && initial.sgCell === SECTIONS
       && initial.toggle === "提案 440" && initial.toc === SECTIONS;
 
     await fresh.evaluate(() => {
@@ -205,7 +205,7 @@ export default async function renderShareSuite({ context }) {
     const afterCaption = await view();
     evidence.afterCaption = afterCaption.labels.slice(0, 40) + " / " + afterCaption.chips.slice(0, 60);
     result.renderShareCaptionRelabels = afterCaption.labels === "," + expectedLabels(1, SECTIONS - 1)
-      && afterCaption.chips.startsWith("参照先なし!,0.1 節 0,表1,0.2 節 1,表2");
+      && afterCaption.chips.startsWith("参照先なし!,1 節 0,表1,2 節 1,表2");
     await fresh.evaluate(() => {
       document.querySelector('#blocks .block[data-id="T0"] .block-body .doc-caption')?.click();
       const input = document.querySelector('#blocks .block[data-id="T0"] .block-caption-input');

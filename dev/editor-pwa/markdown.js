@@ -8,7 +8,7 @@ window.DocumentMarkdown = (() => {
     isSafeId, resolveReference, refKindOf, isIsoDate, dateMentionText, safeLinkHref,
     renderInlineMarkdown, captionText, formatTableNumber, isPageLinkHref, pageIdOfLinkHref, calloutIcon,
     codeLanguageOf, attachmentView, pageTitleOf, columnRun, blockTreeOf, pagesInReadingOrder,
-    figureNumbers, referenceTargets, headingNumbers, flatCopiesOf, isHeadingType, headingRefTitle,
+    figureNumbers, referenceTargets, referenceTargetsForPage, headingNumbers, flatCopiesOf, isHeadingType, headingRefTitle,
     escapeHtml, isCalloutIcon, MAX_INDENT,
   } = window.SingleHtmlFormat;
 
@@ -232,13 +232,13 @@ window.DocumentMarkdown = (() => {
       return [prefix + (block.open === false ? "<details>" : "<details open>"), prefix + "<summary>" + summary + "</summary>",
         ...(kids.length ? ["", ...kids, ""] : []), prefix + "</details>"];
     }
-    if (type === "code" || type === "mermaid") {
+    if (type === "code" || type === "mermaid" || type === "diagram") {
       const text = String(block.text ?? "");
       const longest = Math.max(2, ...(text.match(/`{3,}/g) || []).map((run) => run.length));
       const fence = "`".repeat(longest + 1);
-      const caption = type === "mermaid" ? mdCaption(block, ctx) : "";
+      const caption = type === "mermaid" || type === "diagram" ? mdCaption(block, ctx) : "";
       // コードの言語はフェンスの後ろに書く(読み込むと同じ言語に戻る。Issue #163)。
-      const info = type === "mermaid" ? "mermaid" : (codeLanguageOf(block) || "");
+      const info = type === "mermaid" || type === "diagram" ? type : (codeLanguageOf(block) || "");
       return withChildren([prefix + fence + info, ...text.split("\n").map((line) => prefix + line), prefix + fence,
         ...(caption ? ["", prefix + caption] : [])]);
     }
@@ -346,6 +346,7 @@ window.DocumentMarkdown = (() => {
       });
     });
     const sections = pages.map((page, index) => {
+      ctx.targets = referenceTargetsForPage(targets, page.id);
       ctx.pageHeadings = ordered[index].filter((block) => isHeadingType(block.type)).map((block) => ({
         level: Number(String(block.type).slice(-1)),
         text: mdEscapeText(headingRefTitle(block)),

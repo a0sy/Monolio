@@ -353,7 +353,7 @@ window.DocumentStyle = (() => {
     `tbody.doc-group:has(>tr.doc-group-head input:checked)>tr:not(.doc-group-head){display:none}`,
     `.doc-chart{margin:${CHART_MARGIN_TOP} 0 ${CHART_MARGIN_BOTTOM}}.doc-chart-canvas{margin-top:18px;padding:6px;border:1px solid ${c.line};border-radius:8px;background:${c.surface};overflow-x:auto}`,
     `.doc-chart svg{display:block;width:100%;max-width:660px;height:auto}`,
-    `.doc-mermaid-canvas svg{margin:0 auto}`,
+    `.doc-mermaid-canvas svg{margin:0 auto}.doc-diagram-canvas svg{width:auto;max-width:100%;margin:0 auto}`,
     `.doc-chart-source{margin:0}.doc-chart-source summary{cursor:pointer;color:${c.muted};font-size:12px;line-height:24px}.doc-chart-source pre{margin:4px 0 0;padding:7px 9px;border:1px solid ${c.line};border-radius:7px;background:${c.soft};font-family:${s.mono};font-size:12px;overflow-x:auto}`,
     `.todo{position:relative;padding-left:calc(${s["todo-width"]} + ${s["marker-gap"]})}.todo-mark{position:absolute;left:0;top:calc(var(--marker-line-center) - 8px);line-height:0;user-select:none}.todo-mark svg{display:block;width:16px;height:16px}.todo-text{display:block}.page-link-icon{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em}.page-link-icon svg{display:block;width:100%;height:100%}.todo.done{text-decoration:line-through;color:${c.muted}}`,
     `.attachment{border:1px solid ${c.line};border-radius:8px;background:${c.surface};padding:10px 12px;margin:${ATTACHMENT_MARGIN} 0;display:flex;justify-content:space-between;gap:10px;align-items:center}`,

@@ -25,6 +25,7 @@ Pick the file for your environment from the **Assets** of a release.
 | Environment | File | How to use |
 |---|---|---|
 | Windows 10 / 11 | `Monolio_<version>_x64-setup.exe` | Run it to install. The app is not signed, so Windows may show a warning (SmartScreen) the first time. Choose "More info" → "Run anyway" |
+| Windows 10 / 11 (no install) | `Monolio_<version>_x64-portable.exe` | Open it and use it without installing. It is not added to the Start menu and has no uninstaller. It needs WebView2 (usually already on Windows 10 / 11). When it starts, it registers the `monolio://` link (used by "Open in Monolio" in saved HTML) on the computer |
 | Ubuntu and other Debian-based systems | `Monolio_<version>_amd64.deb` | Install with `sudo apt install ./Monolio_<version>_amd64.deb`. Remove with `sudo apt remove monolio` |
 | Source code | Source code (zip / tar.gz) | The source for that version ([How to get the source code](#how-to-get-the-source-code)) |
 
@@ -155,7 +156,7 @@ The main ones:
   Because of this, a diagram whose layout is set to `layout: elk` is drawn with the ordinary layout (dagre).
 - **Unicode Emoji 18.0 and CLDR 49**: Unicode License v3. Copyright © 1991-2026 Unicode, Inc.
   The table of emoji suggestions (`dev/editor-pwa/emoji-data.js`) is built from these official data files with [`dev/scripts/build-emoji-data.mjs`](./dev/scripts/build-emoji-data.mjs).
-- **Material Symbols**: Apache License 2.0. The SVGs of [Google Material Symbols](https://fonts.google.com/icons) are used for the shapes of six icons on the formatting toolbar: bold, italic, underline, strikethrough, clear formatting, and link (the full Apache-2.0 text and the notice of changes are in THIRD_PARTY_NOTICES).
+- **Material Symbols**: Apache License 2.0. The SVGs of [Google Material Symbols](https://fonts.google.com/icons) are used for the shapes of six icons on the formatting toolbar (bold, italic, underline, strikethrough, clear formatting, and link) and four table icons for inserting rows and columns (the full Apache-2.0 text and the notice of changes are in THIRD_PARTY_NOTICES).
 
 ## About the project
 

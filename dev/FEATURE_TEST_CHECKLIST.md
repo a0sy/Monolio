@@ -219,6 +219,8 @@
 | 外での書き換えの取り込み(v245) | [pages.md](./docs/checklist/pages.md) |
 | 目次 | [editing.md](./docs/checklist/editing.md) |
 | 添付ファイルと保存 | [format-files.md](./docs/checklist/format-files.md) |
+| 窓に落とした文書を開く・落とす場所で決まる動き(v356。Issue #347) | [format-files.md](./docs/checklist/format-files.md) |
+| タブ(複数の文書を開く・窓の切り離しと移動。v357。Issue #356) | [format-files.md](./docs/checklist/format-files.md) |
 | 表 | [tables-charts.md](./docs/checklist/tables-charts.md) |
 | 表の数式 | [tables-charts.md](./docs/checklist/tables-charts.md) |
 | グラフ | [tables-charts.md](./docs/checklist/tables-charts.md) |
@@ -240,6 +242,7 @@
 | 操作ガイドをアプリの中で読む(v342) | [features.md](./docs/checklist/features.md) |
 | グラフの編集の流れ(v343。設定のペイン・表の無いグラフ) | [tables-charts.md](./docs/checklist/tables-charts.md) |
 | 3D のメッシュ(STL・3MF・GLB。回す・断面。保存HTMLでも。v344) | [features.md](./docs/checklist/features.md) |
+| 作図(図形・文字・線。編集画面・線の追従・Alt で吸い付きを切る。v350) | [features.md](./docs/checklist/features.md) |
 
 ## テスト無しで入れた変更(速いモードの負債)
 

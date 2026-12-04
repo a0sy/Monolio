@@ -18,9 +18,12 @@ export const ROLES = {
   "foreign-paste.js": { layer: "feature", title: "外からの貼り付け", role: "Notion や Web ページから貼ったものを、Monolio のブロックに変える" },
   "suggest-diff.js": { layer: "feature", title: "提案の差分", role: "提案(書き換えの案)の、文字の差分を求めて当てる" },
   "markdown.js": { layer: "feature", title: "Markdown", role: "文書を Markdown(.md)に書き出す・Markdown を読み込んでページにする" },
+  "diagram.js": { layer: "feature", title: "作図", role: "作図のコードを読み、SVG の文字列を描く(エディタと保存HTMLで同じ関数。DOM を使わない)。編集画面の書き戻しも受け持つ" },
+  "diagram-editor.js": { layer: "feature", title: "作図の編集画面", role: "図形・文字・線をマウスで置き、動かし、つなぐ画面いっぱいの編集画面(エディタだけ。結果は作図のコードとして返す)" },
   "mesh-viewer.js": { layer: "feature", title: "3D のメッシュ", role: "STL・3MF・GLB を Worker で読み、WebGL で回す・断面を見る窓(エディタと保存HTMLで同じ物。保存HTMLには中身をそのまま入れる)" },
   "page-graph.js": { layer: "feature", title: "つながりの図", role: "ページを点、ページどうしのリンクを線にした図の形(点と線・置き場所・SVG)。つながりは保存形式の pageLinkEdges から作る。窓と動きは app.js" },
   "draft-store.js": { layer: "feature", title: "未保存の控え", role: "編集中の文書を、この端末のブラウザの中(IndexedDB)に控える置き場。落ちたときに戻せるようにする(どこへも送らない)" },
+  "tabs.js": { layer: "shell", title: "タブの外枠", role: "窓の上のタブの帯(tabs.html)。文書ごとに index.html を iframe で開く。タブの並べ替え・窓の外への切り離し・窓どうしの移動と、デスクトップ版の窓ごとの知らせ(落としたファイル・開く要求・閉じるときの確かめ)を受け持つ(Issue #356)" },
   "app.js": { layer: "app", title: "エディタ本体", role: "画面・編集・キー操作・Undo・ページ・メニューなど、エディタのほぼ全部。ほかのファイルの窓口を呼んで組み立てる" },
   "emoji-data.js": { layer: "lazy", title: "絵文字の表", role: "絵文字の名前と文字の表。「:」で絵文字を打ち始めたときに初めて読む" },
 };
@@ -38,7 +41,9 @@ function read(root, file) {
 export function architectureModel(root) {
   const indexHtml = read(root, APP + "/index.html");
   const scripts = [...indexHtml.matchAll(/<script src="\.\/([^"]+)"><\/script>/g)].map((m) => m[1]);
-  const files = [...scripts, ...LAZY];
+  // タブの外枠(tabs.html)のスクリプトも数える(Issue #356)。
+  const shell = [...read(root, APP + "/tabs.html").matchAll(/<script src="\.\/([^"]+)"><\/script>/g)].map((m) => m[1]).filter((file) => !scripts.includes(file));
+  const files = [...shell, ...scripts, ...LAZY];
   const sources = Object.fromEntries(files.map((file) => [file, read(root, APP + "/" + file)]));
   const providerOf = {};
   for (const file of files) for (const m of sources[file].matchAll(/window\.([A-Z][A-Za-z]+)\s*=(?!=)/g)) providerOf[m[1]] = file;

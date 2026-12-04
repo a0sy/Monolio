@@ -1,0 +1,158 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) woodenCaliper */
+:root {
+  --strip-bg: #eceef1;
+  --strip-line: #d7dbe0;
+  --tab-bg: #e2e5e9;
+  --tab-hover: #d9dde2;
+  --tab-active: #ffffff;
+  --tab-ink: #37352f;
+  --tab-muted: #6b6f76;
+  --tab-dirty: #1c64b8;
+  --strip-height: 34px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--strip-bg);
+  font: 13px/1.2 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: var(--tab-ink);
+}
+
+.tab-strip {
+  display: flex;
+  align-items: flex-end;
+  height: var(--strip-height);
+  padding: 0 6px;
+  user-select: none;
+}
+
+.tab-list {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 1 200px;
+  min-width: 72px;
+  height: 28px;
+  margin-right: 2px;
+  padding: 0 4px 0 10px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: var(--tab-bg);
+  color: var(--tab-muted);
+  cursor: default;
+}
+
+.tab:hover { background: var(--tab-hover); }
+
+.tab[aria-selected="true"] {
+  height: 30px;
+  border-color: var(--strip-line);
+  background: var(--tab-active);
+  color: var(--tab-ink);
+}
+
+.tab.is-dragging { z-index: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.tab.is-detaching { opacity: 0.45; }
+
+.tab-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tab-dirty {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tab-dirty);
+}
+
+.tab-dirty[hidden] { display: none; }
+
+.tab-close,
+.tab-new {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--tab-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab-close {
+  width: 20px;
+  height: 20px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.tab-close:hover { background: rgba(0, 0, 0, 0.1); color: var(--tab-ink); }
+
+/* 選んでいないタブの × は、カーソルを置いても出さない(2026-12-03 ユーザー指示「タブを開くつもりで、誤って × を押してしまうのが心配。選んでいないタブを選ぶときに、× がそこに出ていてほしくない」)。隠しても場所は残す(題名の幅が動かないように)。 */
+.tab:not([aria-selected="true"]) .tab-close { visibility: hidden; }
+
+.tab-new {
+  align-self: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 4px;
+  font-size: 18px;
+}
+
+.tab-new:hover { background: var(--tab-hover); color: var(--tab-ink); }
+
+.tab-frames {
+  position: relative;
+  height: calc(100% - var(--strip-height));
+  background: #fbfbfa;
+}
+
+.tab-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fbfbfa;
+}
+
+.tab-frame[hidden] { display: none; }
+
+/* 文書の中の知らせ(app.js の .file-drop-hint)と同じ見た目。 */
+.tab-drop-hint {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #37352f;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+}
+
+.tab-drop-hint.is-open { background: #1c64b8; }
+.tab-drop-hint[hidden] { display: none; }

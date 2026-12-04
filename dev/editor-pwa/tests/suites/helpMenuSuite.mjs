@@ -41,7 +41,7 @@ export default async function helpMenuSuite({ context }) {
     const at = (type) => order.indexOf(type);
     result.slashMenuCommonFirst = order.slice(0, 4).join(",") === "paragraph,heading1,heading2,heading3"
       && at("table") > 0 && at("chart") > 0 && at("table") < at("heading4") && at("chart") < at("toggleHeading1")
-      && at("heading5") < at("toggleHeading1") && order.length === new Set(order).size && order.length === 26;
+      && at("heading5") < at("toggleHeading1") && order.length === new Set(order).size && order.length === 27;
     await fresh.keyboard.press("Escape");
     await fresh.keyboard.press("Backspace");
 

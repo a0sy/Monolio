@@ -11,6 +11,9 @@ const TARGET = resolve("src-tauri/frontend");
 const DESKTOP_SOURCE = resolve("src-tauri");
 const ASSETS = [
   "index.html",
+  "tabs.html",
+  "tabs.js",
+  "tabs.css",
   "style.css",
   "app.js",
   "tex-math.js",
@@ -23,6 +26,8 @@ const ASSETS = [
   "code-highlight.js",
   "page-graph.js",
   "mesh-viewer.js",
+  "diagram.js",
+  "diagram-editor.js",
   "markdown.js",
   "draft-store.js",
   "document-format.js",
@@ -57,8 +62,10 @@ for (const asset of DESKTOP_ONLY) {
 }
 // ブラウザ版の CSP の meta は外す(exe の CSP は tauri.conf.json が正。理由は strip-csp-meta.mjs)。
 // 外せなかったら同梱を止める(meta が残ると、exe で保存・開くが CSP で止まる)。
-const stagedIndex = join(TARGET, "index.html");
-const stripped = stripCspMeta(await readFile(stagedIndex, "utf8"));
-if (hasCspMeta(stripped)) throw new Error("stage-frontend: CSP の meta を index.html から外せませんでした");
-await writeFile(stagedIndex, stripped, "utf8");
+for (const page of ["index.html", "tabs.html"]) {
+  const staged = join(TARGET, page);
+  const stripped = stripCspMeta(await readFile(staged, "utf8"));
+  if (hasCspMeta(stripped)) throw new Error("stage-frontend: CSP の meta を " + page + " から外せませんでした");
+  await writeFile(staged, stripped, "utf8");
+}
 console.log(`staged ${ASSETS.length + DESKTOP_ONLY.length} files into ${TARGET}`);

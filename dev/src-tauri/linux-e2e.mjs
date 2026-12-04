@@ -29,13 +29,22 @@ try {
   const s = (path) => "/session/" + session + path;
   const run = (script, args = []) => call("POST", s("/execute/sync"), { script, args });
   const runAsync = (script, args = []) => call("POST", s("/execute/async"), { script, args });
+  // 窓はタブの外枠(tabs.html)。文書は今のタブの iframe の中なので、そこへ入ってから操作する(Issue #356)。
+  for (let i = 0; i < 40; i += 1) {
+    const frame = await call("POST", s("/element"), { using: "css selector", value: "#tab-frames iframe:not([hidden])" }).catch(() => null);
+    if (frame) {
+      await call("POST", s("/frame"), { id: frame });
+      break;
+    }
+    await wait(250);
+  }
   for (let i = 0; i < 40; i += 1) {
     if (await run("return Boolean(document.querySelector('#blocks .block-content'))").catch(() => false)) break;
     await wait(250);
   }
   results.started = await run(`return {
     title: document.title,
-    tauri: Boolean(window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke),
+    tauri: Boolean((window.__TAURI__ || parent.__TAURI__)?.core?.invoke),
     version: [...document.querySelectorAll("*")].map((n) => n.childElementCount === 0 ? n.textContent : "").find((t) => /^v\\d+\\.\\d+\\.\\d+ · build \\d+$/.test((t || "").trim())) || null,
     fonts: getComputedStyle(document.body).fontFamily.slice(0, 40),
   }`);

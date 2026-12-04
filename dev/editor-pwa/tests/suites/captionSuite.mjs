@@ -152,7 +152,8 @@ export default async function captionSuite({ context }) {
     await fresh.locator("#page-tree .doc-page-tree-item", { hasText: "Second" }).click();
     await fresh.waitForTimeout(300);
     const second = await state();
-    result.numbersAreDocumentWide = second.t3?.label === "表2:" && second.t3?.value === "二枚目の表";
+    // 番号はページごとに 1 から(Issue #349)。
+    result.numbersArePerPage = second.t3?.label === "表1:" && second.t3?.value === "二枚目の表";
     await fresh.locator("#page-tree .doc-page-tree-item", { hasText: "Captions" }).click();
     await fresh.waitForTimeout(300);
 
@@ -179,7 +180,7 @@ export default async function captionSuite({ context }) {
         version: manifest.formatVersion,
       };
     }, html);
-    result.savedHtmlShowsNumbers = ["表1: 試験条件", "図1: 温度変化", "図2: 外観", "表2: 二枚目の表"].every((text) => exported.captions.includes(text));
+    result.savedHtmlShowsNumbers = ["表1: 試験条件", "図1: 温度変化", "図2: 外観", "表1: 二枚目の表"].every((text) => exported.captions.includes(text));
     result.savedCaptionPlacement = exported.tableBeforeTable && exported.chartAfterCanvas && exported.imageAfterImg;
     result.captionsRoundTrip = exported.roundTrip.t2 === "試験条件" && exported.roundTrip.g1 === "温度変化"
       && exported.roundTrip.t3 === "二枚目の表" && !("t1" in exported.roundTrip) && exported.version === FORMAT_VERSION;

@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Copyright (C) woodenCaliper -->
+<!-- タブの外枠(Issue #356)。文書ごとに index.html を1つの iframe で開く。ブラウザ版(入れたアプリ)とデスクトップ版で同じものを使う。 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eceef1">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./tabs.css">
+<title>Monolio</title>
+</head>
+<body>
+<div class="tab-strip" id="tab-strip">
+  <div class="tab-list" id="tab-list" role="tablist" aria-label="開いている文書"></div>
+  <button class="tab-new" id="tab-new" type="button" title="新しいタブ(Ctrl+T)" aria-label="新しいタブ">+</button>
+</div>
+<div class="tab-frames" id="tab-frames"></div>
+<div class="tab-drop-hint" id="tab-drop-hint" aria-hidden="true" hidden></div>
+<script src="./tabs.js"></script>
+</body>
+</html>

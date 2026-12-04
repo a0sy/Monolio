@@ -7,7 +7,7 @@ import { blockLook, sameLook } from "../parity.mjs";
 
 // ---- エディタの行の中身を保存HTMLと同じ描き方にする(render-unify ③。docs/render-unify-design.md §7・§7.3) ----
 const ALL_TYPES = ["paragraph", "heading1", "heading2", "heading3", "heading4", "heading5", "toggleHeading1", "toggleHeading2", "toggleHeading3",
-  "toggleHeading4", "toggleHeading5", "bullet", "numbered", "todo", "toggle", "quote", "callout", "code", "math", "mermaid", "chart", "table",
+  "toggleHeading4", "toggleHeading5", "bullet", "numbered", "todo", "toggle", "quote", "callout", "code", "math", "mermaid", "diagram", "chart", "table",
   "attachment", "page", "divider", "pagebreak", "toc"];
 export const NOT_YET_UNIFIED = [];
 const SAMPLES = ["../docs/sample/monolio-features.html", "../docs/sample/monolio-features.en.html"];
@@ -65,6 +65,7 @@ export default async function renderUnify3Suite({ browser }) {
       if (type === "math") block.text = "x^2+1";
       // グラフ・図は絵を作らずに比べる(保存HTMLの見本は buildPortableHtml で作るので絵が無い。枠と畳んだコードの見た目を見る)。
       if (type === "chart" || type === "mermaid") block.text = "";
+      if (type === "diagram") block.text = 'box("a", "A", x=0, y=0)';
       if (type === "table") {
         lookBlocks.push({ id, type, text: "", rows: [[{ text: "LOOKTABLE head" }, { text: "b" }], [{ text: "1" }, { text: "2" }]], tableHeader: true });
         LOOK.push({ type, id, needle: "LOOKTABLE" });
@@ -76,7 +77,7 @@ export default async function renderUnify3Suite({ browser }) {
         continue;
       }
       lookBlocks.push(block);
-      LOOK.push({ type, id, needle: block.text && !["math", "chart", "mermaid"].includes(type) ? needle : null });
+      LOOK.push({ type, id, needle: block.text && !["math", "chart", "mermaid", "diagram"].includes(type) ? needle : null });
       if (fmtRichTypes.includes(type)) {
         lookBlocks.push({ id: id + "-c", type, text: needle + "C colored", color: "red", ...(type === "todo" ? { checked: false } : {}) });
         LOOK.push({ type: type + "(red)", id: id + "-c", needle: needle + "C" });

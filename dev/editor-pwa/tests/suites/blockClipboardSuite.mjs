@@ -2,7 +2,7 @@
 // Copyright (C) woodenCaliper
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { DOWNLOADS, OUT, PORT, openMenu } from "../lib.mjs";
+import { DOWNLOADS, FORMAT_VERSION, OUT, PORT, openMenu } from "../lib.mjs";
 
 // ---- ブロックのコピー・切り取り・貼り付けと、矩形選択のスクロール(v147) ----
 export default async function blockClipboardSuite({ context, browser }) {
@@ -476,6 +476,45 @@ export default async function blockClipboardSuite({ context, browser }) {
     await fresh.setViewportSize({ width: 1280, height: 720 });
     result.detachedAttachmentsAreCapped = capSelected === 22 && capState.cards === 20
       && capState.missing.join(",") === "添付が見つかりません(cap-00.bin),添付が見つかりません(cap-01.bin)";
+
+    // 新しい版の Monolio でコピーしたブロックは、知らない中身が黙って落ちる前に確かめる(Issue #282)。
+    // OK でそのまま貼り、キャンセル(Esc)なら文字だけで貼る。今の版・前の版(2)は今までどおり確かめずに貼る。
+    const pasteVersioned = (version, marker) => fresh.evaluate(({ version, marker }) => {
+      const fmt = window.SingleHtmlFormat;
+      const payload = JSON.parse(fmt.clipboardJsonOf({ blocks: [{ id: "nv-" + marker, type: "paragraph", text: marker + " block" }], attachments: [], pageTitles: {} }));
+      payload.version = version;
+      payload.blocks.push({ type: "hologram", text: "future" });
+      const transfer = new DataTransfer();
+      transfer.setData("application/x-doc-editor-blocks+json", JSON.stringify(payload));
+      transfer.setData("text/plain", marker + " plain");
+      const target = [...document.querySelectorAll("#blocks .block-content")].at(-1);
+      target.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: transfer }));
+    }, { version, marker });
+    const texts = () => fresh.evaluate(() => [...document.querySelectorAll("#blocks .block-content")].map((node) => node.textContent));
+    const dialogText = () => fresh.evaluate(() => document.querySelector(".confirm-dialog")?.textContent || "");
+    await fresh.locator("#blocks .block-content").last().click();
+    const writtenVersion = await fresh.evaluate(() => JSON.parse(window.SingleHtmlFormat.clipboardJsonOf({ blocks: [{ id: "w", type: "paragraph", text: "w" }], attachments: [], pageTitles: {} })).version);
+    result.clipboardCarriesFormatVersion = writtenVersion === FORMAT_VERSION;
+    await pasteVersioned(FORMAT_VERSION, "SAMEV");
+    await pasteVersioned(2, "OLDV");
+    await fresh.waitForTimeout(300);
+    const plainVersions = { dialog: await dialogText(), texts: await texts() };
+    result.knownClipboardVersionsPasteWithoutAsking = !plainVersions.dialog
+      && plainVersions.texts.includes("SAMEV block") && plainVersions.texts.includes("OLDV block");
+    await pasteVersioned("9.0", "NEWOK");
+    await fresh.waitForTimeout(300);
+    const asked = await dialogText();
+    if (asked) await fresh.locator(".confirm-dialog button", { hasText: "このまま貼る" }).click();
+    await fresh.waitForTimeout(300);
+    const afterOk = await texts();
+    await pasteVersioned("9.0", "NEWNO");
+    await fresh.waitForTimeout(300);
+    await fresh.keyboard.press("Escape");
+    await fresh.waitForTimeout(300);
+    const afterCancel = await texts();
+    result.newerClipboardAsksBeforePasting = asked.includes("新しい版") && afterOk.includes("NEWOK block") && !afterOk.includes("NEWOK plain");
+    result.newerClipboardCancelPastesText = afterCancel.includes("NEWNO plain") && !afterCancel.includes("NEWNO block");
+    result.clipboardVersionEvidence = { writtenVersion, plainVersions, asked, afterOk: afterOk.slice(-4), afterCancel: afterCancel.slice(-4) };
     return result;
   } finally {
     await fresh.close();

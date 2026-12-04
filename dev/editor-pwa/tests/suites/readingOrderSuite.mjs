@@ -58,8 +58,9 @@ export default async function readingOrderSuite({ browser }) {
     const html = await readFile(path, "utf8");
     const sectionOrder = [...html.matchAll(/<section class="doc-page" id="[^"]*" data-page-id="([^"]+)"/g)].map((match) => match[1]);
     const manifestOrder = (await fresh.evaluate((text) => window.SingleHtmlFormat.flatDocumentOf(window.SingleHtmlFormat.parsePortableHtml(text)), html)).pages.map((page) => page.id);
-    result.headingNumbersFollowPageTree = numbers.H.heading === "1" && numbers.A.heading === "2" && numbers.A1.heading === "3" && numbers.B.heading === "4";
-    result.figureNumbersFollowPageTree = numbers.A1.caption.includes("表1") && numbers.B.caption.includes("表2");
+    // 見出し・表・図の番号はページごとに 1 から(Issue #349)。
+    result.headingNumbersPerPage = ["H", "A", "A1", "B"].every((id) => numbers[id].heading === "1");
+    result.figureNumbersPerPage = numbers.A1.caption.includes("表1") && numbers.B.caption.includes("表1");
     result.savedPagesFollowPageTree = sectionOrder.join(",") === "H,A,A1,B" && manifestOrder.join(",") === "H,A,B,A1";
     result.readingOrderEvidence = JSON.stringify({ numbers, sectionOrder, manifestOrder });
 

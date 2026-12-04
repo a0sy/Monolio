@@ -111,7 +111,8 @@
       document.body.classList.remove("image-lightbox-open");
     },
   });
-  const lightboxIsOpen = () => !imageLightbox.hidden || pdfViewer.isOpen();
+  let diagramEditorOpen = false;
+  const lightboxIsOpen = () => !imageLightbox.hidden || pdfViewer.isOpen() || diagramEditorOpen;
   const searchBarEl = document.querySelector("#search-bar");
   const searchInputEl = document.querySelector("#search-input");
   const searchCountEl = document.querySelector("#search-count");
@@ -140,9 +141,20 @@
   const chartPanePickHintEl = document.querySelector("#chart-pane-pick-hint");
   const formatMathButtonEl = document.querySelector("#format-math");
 
+  // タブの外枠(tabs.html)の中で動くときの窓口。index.html を直に開いたときは null(Issue #356)。
+  const tabHost = (() => {
+    try {
+      return window.parent !== window && window.parent.monolioTabs?.hosts(window) ? window.parent.monolioTabs : null;
+    } catch {
+      return null;
+    }
+  })();
   // デスクトップ版(Tauri)ではFile System Access APIが使えないため、
   // ネイティブ側のコマンド経由でファイルを読み書きする。ブラウザでは null になる。
-  const desktop = window.__TAURI__?.core || null;
+  // タブの中では外枠の Tauri を使う(Linux の WebKitGTK は iframe に Tauri の部品を入れない。Windows の WebView2 は入れるが、道を1つにする)。
+  const desktop = (tabHost ? window.parent.__TAURI__?.core : window.__TAURI__?.core) || null;
+  // 外枠へ最後に知らせたタブの様子(同じなら送らない)。syncFileState が読み込みの途中から呼ぶので、ここで宣言する。
+  let tabStateSent = "";
 
   let fileHandle = null;
   const unplayableVideos = new Set();
@@ -1924,6 +1936,7 @@
     // コードを開いているグラフも、前の文書のもの(開き直した同じファイルは id が一致する)。
     openChartSources.clear();
     openMermaidSources.clear();
+    openDiagramSources.clear();
     // 検索の範囲も既定の「このページ」へ戻す(同じ文書の中ではセッションの間覚えておくが、別の文書へは持ち越さない)。
     searchScope = "page";
     if (searchScopeEl) searchScopeEl.value = "page";
@@ -2702,6 +2715,7 @@
   // コードを開いているグラフは、既定で畳む。開閉は UI 状態で、文書には保存しない(PdM 既定案)。
   const openChartSources = new Set();
   const openMermaidSources = new Set();
+  const openDiagramSources = new Set();
   const mermaidResults = new Map();
   const mermaidJobs = new Map();
   const mermaidShownFor = new WeakMap();
@@ -2729,6 +2743,7 @@
     { type: "table", icon: ic("table"), title: "Table", desc: "3 x 3 table", ja: "表", jd: "3 × 3 の表(式も書ける)" },
     { type: "chart", icon: ic("chart"), title: "Chart", desc: "Plot values from a table", ja: "グラフ", jd: "表の値をグラフにする" },
     { type: "mermaid", icon: ic("diagram"), title: "Mermaid diagram", desc: "Flowchart, sequence and more from Mermaid code", ja: "図(Mermaid)", jd: "Mermaid のコードから流れ図・シーケンス図など" },
+    { type: "diagram", icon: ic("shapes"), title: "Drawing", desc: "Shapes, text and connectors placed freely", ja: "作図", jd: "図形・文字・線を自由に置く図" },
     { type: "math", icon: ic("sqrt"), title: "Equation", desc: "TeX math block", ja: "数式", jd: "TeX の数式のブロック" },
     { type: "divider", icon: ic("divider"), title: "Divider", desc: "Horizontal rule", ja: "区切り線", jd: "横の線" },
     { type: "page", icon: ic("page"), title: "Page", desc: "Create a sub-page and link to it", ja: "ページ", jd: "子ページを作ってリンクする" },
@@ -4486,7 +4501,7 @@
     headingNumberMap = fmt.headingNumbers(doc);
     syncHeadingNumbersMenu();
     const figures = fmt.figureNumbers(doc);
-    const targets = fmt.referenceTargets(doc, figures, headingNumberMap);
+    const targets = pageRefTargets(fmt.referenceTargets(doc, figures, headingNumberMap));
     renderMemo = createRenderMemo(figures, targets);
     try {
       renderWithMemo(targets);
@@ -4670,6 +4685,8 @@
       key += "\u0001chart:" + openChartSources.has(block.id) + "\u0001" + chartSourceKey(block, context);
     } else if (block.type === "mermaid") {
       key += "\u0001mermaid:" + openMermaidSources.has(block.id);
+    } else if (block.type === "diagram") {
+      key += "\u0001diagram:" + openDiagramSources.has(block.id);
     } else if (block.type === "page") {
       const target = doc.pages.find((page) => page.id === block.pageId);
       key += "\u0001page:" + (target ? pageTitleOf(target) + "\u0001" + fmt.pageIconOf(target) : "\u0000" + fmt.missingPageLinkText(doc, block.pageId));
@@ -5201,7 +5218,7 @@
     toggle: "summary > span", toggleHeading1: "summary > h2", toggleHeading2: "summary > h3", toggleHeading3: "summary > h4",
     toggleHeading4: "summary > h5", toggleHeading5: "summary > h6",
     code: ":scope > pre",
-    chart: ".doc-chart-source > pre", mermaid: ".doc-chart-source > pre",
+    chart: ".doc-chart-source > pre", mermaid: ".doc-chart-source > pre", diagram: ".doc-chart-source > pre",
   };
   const SOURCE_OUTSIDE_BODY_TYPES = new Set(["math"]);
   function editingCoreOf(body, type) {
@@ -5364,6 +5381,7 @@
       case "numbered": return editLayerListItem;
       case "chart": return editLayerChart;
       case "mermaid": return editLayerMermaid;
+      case "diagram": return editLayerDiagram;
       case "code": return editLayerCode;
       case "math": return editLayerMath;
       case "table": return editLayerTable;
@@ -5490,6 +5508,18 @@
     attachCaption(row, body, block, "figure");
   }
 
+  function editLayerDiagram({ row, handle, body, content, block }) {
+    content.spellcheck = false;
+    content.addEventListener("focus", () => {
+      if (!openDiagramSources.has(block.id)) setDiagramSourceOpen(block.id, true);
+    });
+    decorateFigureSource(row, body, () => openDiagramSources.has(block.id), (open) => setDiagramSourceOpen(block.id, open));
+    decorateDiagramCanvas(body, block);
+    row.append(handle, body, renderDiagramSourceBar(block));
+    row.classList.toggle("has-error", diagramProblemsOf(block).length > 0);
+    attachCaption(row, body, block, "figure");
+  }
+
   function editLayerCode({ row, handle, body, content, block }) {
     // 触っていないときは保存HTMLと同じ描き方(色の印の span。setEditableBlockContent)、触っている間だけ素の文字 + Highlight で塗る
     // (状態で分ける。P28・HANDOVER §4.57。Issue #268)。切り替えはフォーカスの出入りで行う。
@@ -5548,7 +5578,7 @@
   }
 
   // ---- 図表の題名と番号(v191。形式 0.8.3) ----
-  // 番号は文書全体の通し番号(数え方は document-format.js の figureNumbers 1か所。保存HTMLと同じ)。空のまま欄を離れたら題名ごと外す(題名の無い表・図には番号も付かない)。
+  // 番号の数え方は document-format.js の figureNumbers 1か所(保存HTMLと同じ)。空のまま欄を離れたら題名ごと外す(題名の無い表・図には番号も付かない)。
   // 描き直しの間は、描き直しの頭で数えた番号を使う(#205)。
   function figureLabel(block) {
     return figureNumbersNow().get(block.id)?.label || "";
@@ -5734,7 +5764,7 @@
       // 同じなら書かない(書くと行が変わった扱いになり、次の描き直しで作り直す)。
       if (label && label.textContent !== text) label.textContent = text;
     });
-    refreshReferences(fmt.referenceTargets(doc, numbers));
+    refreshReferences(pageRefTargets(fmt.referenceTargets(doc, numbers)));
     if (activeChartBlockId) refreshChartPane();
   }
 
@@ -5748,13 +5778,13 @@
     });
   }
 
-  function refreshReferences(targets = fmt.referenceTargets(doc)) {
+  function refreshReferences(targets = pageRefTargets()) {
     refreshReferenceChips(targets);
     refreshTocBlocks(targets);
   }
 
   // 参照の印と、印を写した text だけを付け直す(目次は触らない。見出しへの打鍵では目次を項目ごとに差し替えるため。v221)。
-  function refreshReferenceChips(targets = fmt.referenceTargets(doc)) {
+  function refreshReferenceChips(targets = pageRefTargets()) {
     blocksEl.querySelectorAll(".figure-ref").forEach((chip) => paintFigureRef(chip, targets));
     syncFigureRefTexts(targets);
   }
@@ -5788,7 +5818,7 @@
       const all = tocRefreshAll;
       tocRefreshIds.clear();
       tocRefreshAll = false;
-      const targets = fmt.referenceTargets(doc);
+      const targets = pageRefTargets();
       if (all || !updateTocEntries(ids)) refreshTocBlocks(targets);
       refreshReferenceChips(targets);
     });
@@ -5827,7 +5857,7 @@
 
   const blockLinkTargetIds = new Set();
 
-  function syncFigureRefTexts(targets = fmt.referenceTargets(doc)) {
+  function syncFigureRefTexts(given = pageRefTargets()) {
     let holder = null;
     blockLinkTargetIds.clear();
     const noteBlockLinks = (refs) => refs.forEach(([ref, kind]) => {
@@ -5835,6 +5865,7 @@
     });
     doc.pages.forEach((page) => flatBlocksOf(page).forEach((block) => {
       if (!block.html || !block.html.includes("figure-ref")) return;
+      const targets = fmt.referenceTargetsForPage(given, page.id);
       const done = figureRefSynced.get(block);
       if (done && done.html === block.html && done.text === block.text && done.signature === figureRefSignature(done.refs, targets)) {
         noteBlockLinks(done.refs);
@@ -5884,7 +5915,12 @@
   }
 
   function currentRefTargets() {
-    return renderMemo?.targets || fmt.referenceTargets(doc);
+    return renderMemo?.targets || pageRefTargets();
+  }
+
+  // 本文に出ているのは今のページなので、印の文字は今のページから見た形にする(別のページの行き先にはページ名を添える。Issue #349)。
+  function pageRefTargets(targets = fmt.referenceTargets(doc)) {
+    return fmt.referenceTargetsForPage(targets, currentPage().id);
   }
 
   function figureRefTitle(chip, targets) {
@@ -5972,7 +6008,8 @@
       const entry = targets.get(block.id);
       if (entry) (entry.kind === "heading" ? headings : figures).push({ block, page, entry });
     }));
-    figures.sort((a, b) => (a.entry.kind === b.entry.kind ? a.entry.number - b.entry.number : a.entry.kind === "table" ? -1 : 1));
+    // 番号はページごとなので、番号では並べない(ページの並び → ページの中の並びのまま。sort は安定)。
+    figures.sort((a, b) => (a.entry.kind === b.entry.kind ? 0 : a.entry.kind === "table" ? -1 : 1));
     if (!figures.length && !headings.length) {
       const empty = document.createElement("div");
       empty.className = "menu-empty";
@@ -7402,7 +7439,7 @@
       setStatus("リンク先の文書の場所は、この文書を保存してから分かります(行き先: " + decodeURI(href) + ")", "warn");
       return;
     }
-    if (!(await confirmDiscardChanges("保存していない変更を捨てて、リンク先の文書を開きますか？"))) return;
+    if (!(await confirmBeforeOpening("保存していない変更を捨てて、リンク先の文書を開きますか？"))) return;
     try {
       const opened = await desktop.invoke("read_linked_document", { base: desktopPath, href });
       await adoptOpenedFile(fmt.parsePortableHtml(opened.contents), {
@@ -8354,6 +8391,7 @@
     if (block.type === "chart") refreshChartBlock(block.id, { deferMarks: fromInput && activeChartBlockId === block.id });
     if (block.type === "math") refreshMathCanvas(block.id);
     if (block.type === "mermaid") scheduleMermaidRender(block.id);
+    if (block.type === "diagram") refreshDiagramRow(block.id);
     // コードの色(Issue #163)。日本語入力の変換中は塗り直さない(確定の compositionend で塗る。P12)。
     if (block.type === "code" && !composing) scheduleCodeHighlight(block);
   }
@@ -9361,6 +9399,7 @@
       if (!block.text) block.text = MERMAID_SAMPLE;
       openMermaidSources.add(block.id);
     }
+    if (type === "diagram" && !block.text) block.text = DIAGRAM_SAMPLE;
     // 変換は「種別の付け替え」であって開閉状態の記憶ではない。変換前に見えていた子は
     // 変換後も見えているべきなので、トグル系にしたときは必ず開いた状態にする
     // (トグル系どうしの変換で閉じたものを開くのも、この規則から来る仕様)。
@@ -9490,7 +9529,7 @@
   }
 
   // グラフの text はグラフのコードなので、段落の文字を流し込むと壊れたグラフになる(見本も入らない)。
-  const SLASH_TEXTLESS_TYPES = new Set(["divider", "pagebreak", "table", "toc", "chart"]);
+  const SLASH_TEXTLESS_TYPES = new Set(["divider", "pagebreak", "table", "toc", "chart", "diagram"]);
 
   // 消す「/…」は、メニューの絞り込みと同じ slashCommandMatch で見つけた末尾のものだけにする(block.text の最初の「/」から後ろを消すと「and/or」で切れ、html も捨てて書式が消えた)。html を持つブロックは、検索・置換と同じ数え方(searchDomRange)で範囲を取って消し、残りの書式を保つ。
   function removeTypedSlashCommand(block) {
@@ -9641,12 +9680,12 @@
     if (fmt.figureKind(block, doc)) {
       if (typeof block.caption === "string") {
         items.push({
-          type: "caption-remove", icon: ic("caption"), title: "Remove caption", desc: "Remove the numbered caption", ja: "題名を外す", jd: "通し番号の付いた題名を外す",
+          type: "caption-remove", icon: ic("caption"), title: "Remove caption", desc: "Remove the numbered caption", ja: "題名を外す", jd: "番号の付いた題名を外す",
           group: "action", edits: true, run: () => { closeBlockMenu(); removeCaption(block.id); },
         });
       } else {
         items.push({
-          type: "caption", icon: ic("caption"), title: "Add caption", desc: "Numbered caption (表n / 図n)", ja: "題名を付ける", jd: "通し番号の付いた題名(表n / 図n)",
+          type: "caption", icon: ic("caption"), title: "Add caption", desc: "Numbered caption (表n / 図n)", ja: "題名を付ける", jd: "番号の付いた題名(表n / 図n)",
           group: "action", edits: true, run: () => { closeBlockMenu(); addCaption(block.id); },
         });
       }
@@ -10324,7 +10363,7 @@
   }
 
   function blockHasBodyText(block) {
-    return !isTextlessBlockType(block.type) && !["table", "chart", "mermaid", "math"].includes(block.type);
+    return !isTextlessBlockType(block.type) && !["table", "chart", "mermaid", "math", "diagram"].includes(block.type);
   }
 
   function blockHasCountableText(block) {
@@ -10639,11 +10678,12 @@
   // 保存先にはしない(上書きで見本を書き換えない。保存すると場所を聞く)。
   const SAMPLE_DOCUMENT = "./sample/monolio-features.html";
   async function openSampleDocument() {
-    if (!(await confirmDiscardChanges("今の文書の未保存の変更を捨てて、機能見本を開きますか?"))) return;
+    if (!(await confirmBeforeOpening("今の文書の未保存の変更を捨てて、機能見本を開きますか?"))) return;
     try {
       const response = await fetch(SAMPLE_DOCUMENT);
       if (!response.ok) throw new Error("HTTP " + response.status);
-      await adoptOpenedFile(fmt.parsePortableHtml(await response.text()), { name: "monolio-features.html" });
+      const text = await response.text();
+      await adoptOpenedFile(fmt.parsePortableHtml(text), { name: "monolio-features.html", text });
     } catch (error) {
       setStatus("機能見本を開けませんでした: " + (error?.message || error), "warn");
     }
@@ -11532,7 +11572,7 @@
 
   // Tab・Enter・Markdown 変換・インライン数式の扱いも、この判定1つで決める(以前は code/chart/math を各所に並べていた)。
   function isPlainSourceType(type) {
-    return type === "code" || type === "chart" || type === "math" || type === "mermaid";
+    return type === "code" || type === "chart" || type === "math" || type === "mermaid" || type === "diagram";
   }
 
   // 編集できる本文が無いので、編集領域を contentEditable にしない・キャレットを入れない・検索の対象にしない、をこの判定1つで決める(Issue #206。以前は5か所で別々に並べ、末尾の下を押したときだけ目次とページのブロックが抜けていて、何も起きなかった)。表は文字をセルに持つので含めない(呼び手が先に分ける)。
@@ -12411,6 +12451,118 @@
     const block = currentBlocks().find((item) => item.id === blockId);
     const bar = row.querySelector(".mermaid-source-bar");
     if (block && bar) paintMermaidSourceBar(block, bar);
+  }
+
+  // ---- 作図(図形・文字・線。docs/diagram-design.md) ----
+  // 絵はコードから毎回描く(DocumentDiagram.renderSvg。保存HTMLと同じ関数)。描くのは速いので、Mermaid のような待ち合わせは要らない。
+  const DIAGRAM_SAMPLE = [
+    'box("a", "はじめ", x=0, y=0, shape="rounded", fill="teal")',
+    'box("b", "つぎ", x=200, y=0, shape="rounded", fill="blue")',
+    'box("c", "おわり", x=200, y=110, shape="ellipse", fill="amber")',
+    'arrow("a", "b")',
+    'arrow("b", "c", route="ortho", round=8)',
+  ].join("\n");
+  // 1回のクリックでコードを開くのは、2回目が来ないと分かってから(Mermaid と同じ。すぐ開くと絵が下へずれ、2回目がコードに当たる)。
+  const DIAGRAM_CLICK_WAIT_MS = 260;
+
+  function diagramProblemsOf(block) {
+    return window.DocumentDiagram ? window.DocumentDiagram.parse(block.text || "").problems : [];
+  }
+
+  function decorateDiagramCanvas(body, block) {
+    const canvas = body.querySelector(".doc-diagram-canvas");
+    if (!canvas) return;
+    canvas.tabIndex = 0;
+    let pendingOpen = 0;
+    canvas.addEventListener("click", (event) => {
+      clearTimeout(pendingOpen);
+      if (pageIsLocked() || event.detail > 1) return;
+      pendingOpen = setTimeout(() => {
+        if (!canvas.isConnected || pageIsLocked() || lightboxIsOpen()) return;
+        setDiagramSourceOpen(block.id, true);
+        focusBlock(block.id, "end");
+      }, DIAGRAM_CLICK_WAIT_MS);
+    });
+    canvas.addEventListener("dblclick", (event) => {
+      clearTimeout(pendingOpen);
+      event.preventDefault();
+      if (!pageIsLocked()) {
+        openDiagramEditor(block.id);
+        return;
+      }
+      const svg = canvas.querySelector("svg");
+      if (svg) openSvgLightbox(svg, "Drawing", canvas);
+    });
+  }
+
+  function renderDiagramSourceBar(block) {
+    const bar = document.createElement("div");
+    bar.className = "diagram-source-bar";
+    bar.contentEditable = "false";
+    const status = document.createElement("span");
+    status.className = "diagram-source-status";
+    const problems = document.createElement("span");
+    problems.className = "diagram-source-problems";
+    bar.append(status, problems);
+    paintDiagramSourceBar(block, bar);
+    return bar;
+  }
+
+  function paintDiagramSourceBar(block, bar) {
+    const lines = String(block.text || "").split(/\r?\n/).filter((line) => line.trim()).length;
+    const problems = diagramProblemsOf(block);
+    const statusText = "作図 · " + lines + " 行" + (problems.length ? " · エラー " + problems.length : "");
+    const status = bar.querySelector(".diagram-source-status");
+    if (status.textContent !== statusText) status.textContent = statusText;
+    const detail = problems.slice(0, 3).map((p) => p.line + " 行目: " + p.message).join(" / ");
+    const shown = bar.querySelector(".diagram-source-problems");
+    if (shown.textContent !== detail) shown.textContent = detail;
+    bar.classList.toggle("has-error", problems.length > 0);
+  }
+
+  function refreshDiagramRow(blockId) {
+    const block = currentBlocks().find((item) => item.id === blockId);
+    const row = blocksEl.querySelector('.block.type-diagram[data-id="' + blockId + '"]');
+    if (!block || !row) return;
+    syncFigureBody(row, block, decorateDiagramCanvas);
+    const bar = row.querySelector(".diagram-source-bar");
+    if (bar) paintDiagramSourceBar(block, bar);
+    row.classList.toggle("has-error", diagramProblemsOf(block).length > 0);
+  }
+
+  // 編集画面は文書の上に重ねる。開いている間は文書を触れなくし(inert)、閉じたときに変わったコードを1手として書く。
+  function openDiagramEditor(blockId) {
+    const block = currentBlocks().find((item) => item.id === blockId);
+    if (!block || diagramEditorOpen || !window.DiagramEditor) return;
+    const app = document.querySelector(".app");
+    diagramEditorOpen = true;
+    app.inert = true;
+    document.body.classList.add("diagram-editor-open");
+    window.DiagramEditor.open({
+      code: block.text || "",
+      title: (typeof block.caption === "string" && block.caption.trim()) || "作図",
+      iconSvg: (name) => fmt.iconSvg(name),
+      onClose: (code) => {
+        diagramEditorOpen = false;
+        app.inert = false;
+        document.body.classList.remove("diagram-editor-open");
+        if (code !== (block.text || "")) {
+          saveHistory();
+          block.text = code;
+          render();
+          markDirty();
+        }
+        const canvas = blocksEl.querySelector('.block.type-diagram[data-id="' + blockId + '"] .doc-diagram-canvas');
+        canvas?.focus({ preventScroll: true });
+      },
+    });
+  }
+
+  function setDiagramSourceOpen(blockId, open) {
+    if (open) openDiagramSources.add(blockId);
+    else openDiagramSources.delete(blockId);
+    const row = blocksEl.querySelector('.block.type-diagram[data-id="' + blockId + '"]');
+    if (row) setFigureSourceOpen(row, open);
   }
 
   // ---- 表の数式 ----
@@ -16309,7 +16461,7 @@
       }
       if (block.type === "page") return "📄 " + (payload.pageTitles?.[block.pageId] || "");
       // Mermaid の図は、文字としてはコードを渡す(図の SVG の文字には <style> の CSS まで入るため)。
-      if (block.type === "mermaid") return String(block.text || "");
+      if (block.type === "mermaid" || block.type === "diagram") return String(block.text || "");
       const box = document.createElement("div");
       box.innerHTML = fmt.renderPortableBlocks([block], doc, { tocScope: payload.blocks });
       // 見出しの番号は CSS の余白で離して描くので、文字では空白を挟む(「1.1目的」とつながらないように)。
@@ -16523,8 +16675,31 @@
     if (!payload) return false;
     event.preventDefault();
     if (inBlockMenu) closeBlockMenu();
+    if (payload.newerVersion) {
+      pasteNewerBlocks(payload, event.clipboardData?.getData?.("text/plain") ?? "");
+      return true;
+    }
     pasteBlocks(payload);
     return true;
+  }
+
+  // 新しい版でコピーしたブロックは、この版の知らない中身が黙って落ちることがあるので、貼る前に確かめる(Issue #282。ユーザー決定: 確かめてから貼る)。
+  // やめたときは文字だけで貼る(クリップボードの文字は、コピーした版がブロックから作ったもので、中身が落ちない)。クリップボードは await の後では読めないので、先に文字を取っておく。
+  async function pasteNewerBlocks(payload, plain) {
+    const ok = await confirmDialog({
+      title: "新しい版の Monolio でコピーしたブロックです",
+      body: "コピーした版の保存形式は " + payload.newerVersion + "、このアプリは " + fmt.VERSION + " です。このアプリの知らない中身は、ブロックとして貼ると落ちることがあります。",
+      note: "「文字だけで貼る」なら、中身を文字のまま段落として貼ります。",
+      ok: "このまま貼る",
+      cancel: "文字だけで貼る",
+    });
+    if (ok) {
+      pasteBlocks(payload);
+      return;
+    }
+    const lines = plain.replace(/\r\n?/g, "\n").split("\n").filter((line) => line.trim());
+    if (!lines.length) return;
+    pasteBlocks({ blocks: lines.map((text) => ({ id: id(), type: "paragraph", text })), attachments: [], pageTitles: {}, documentId: "" });
   }
 
   // ---- ほかのアプリでコピーしたブロックを、ブロックとして貼る(v265。Issue #141) ----
@@ -17579,6 +17754,11 @@
     return confirmAction(message);
   }
 
+  // 別の文書を開く前の確かめ。タブの中では今の文書を入れ替えない(書いてあれば新しいタブで開く。adoptOpenedFile)ので聞かない。
+  async function confirmBeforeOpening(message) {
+    return tabHost ? true : confirmDiscardChanges(message);
+  }
+
   // OK/キャンセルの確認。デスクトップ版の confirm_discard は名前に反して「文面を出して OK/Cancel を返す」
   // だけの汎用ダイアログなので、ページ削除の確認にもそのまま使う(Rust 側は変えない)。
   async function confirmAction(message) {
@@ -17594,6 +17774,10 @@
   }
 
   async function newDocument() {
+    if (tabHost) {
+      tabHost.newTab();
+      return;
+    }
     if (!(await confirmDiscardChanges("保存していない変更を捨てて、新しい文書を始めますか?"))) return;
     replaceDocument(starterDocument());
     startDocumentFile();
@@ -17772,43 +17956,207 @@
     return Boolean(dataTransfer && ([...dataTransfer.types].includes("Files") || dataTransfer.files.length));
   }
 
-  function fileDropPlacement(event) {
-    const row = event.target.closest?.(".block") || document.elementFromPoint(event.clientX, event.clientY)?.closest?.(".block");
-    if (!row) return { targetId: activeBlockId, before: false };
-    const rect = row.getBoundingClientRect();
-    return { targetId: row.dataset.id, before: event.clientY < rect.top + rect.height / 2 };
+  // ---- 落とす場所で決まる動き(Issue #347) ----
+  // ユーザー決定(2026-12-03): 本文の外の枠(ページの一覧・メニューと道具の帯)へ落とした Monolio の文書は開き、文書の中(題名・本文・本文の下)へ落としたものは、
+  // HTML も含めて添付にする(本文の上へ落とすのは「ここに入れたい」とき)。枠へ落とした文書でないファイルは、カーソルの所へ添付。
+  const FILE_DROP_FRAME = "#page-tree, #page-tree-resizer, .toolbar, #heading-path, #table-toolbar";
+
+  function fileDropPlan(point, { single = false, html = false } = {}) {
+    const target = point.target || document.elementFromPoint(point.clientX, point.clientY);
+    if (target?.closest?.(FILE_DROP_FRAME)) {
+      return { zone: "frame", open: single && html, placement: { targetId: activeBlockId, before: false } };
+    }
+    return { zone: "doc", open: false, placement: documentDropPlacement(target, point.clientY) };
   }
 
-  function showFileDropPlacement(event) {
+  // 本文の下の空き・題名へ落としたときも、どこへ入るかがはっきりするよう、いちばん下・いちばん上の段に決める(線もそこに出す)。
+  function documentDropPlacement(target, y) {
+    const hit = target?.closest?.(".block");
+    if (hit && blocksEl.contains(hit)) {
+      const rect = hit.getBoundingClientRect();
+      return { targetId: hit.dataset.id, before: y < rect.top + rect.height / 2 };
+    }
+    const rows = [...blocksEl.querySelectorAll(":scope > .block-node > .block")];
+    if (!rows.length) return { targetId: activeBlockId, before: false };
+    const first = rows[0].getBoundingClientRect();
+    if (y < first.top) return { targetId: rows[0].dataset.id, before: true };
+    const last = rows[rows.length - 1].getBoundingClientRect();
+    if (y > last.bottom) return { targetId: rows[rows.length - 1].dataset.id, before: false };
+    // 段と段のすき間(段組みの横など): いちばん近い段の上か下。
+    let best = rows[0];
+    let bestGap = Infinity;
+    rows.forEach((row) => {
+      const rect = row.getBoundingClientRect();
+      const gap = y < rect.top ? rect.top - y : y > rect.bottom ? y - rect.bottom : 0;
+      if (gap < bestGap) {
+        bestGap = gap;
+        best = row;
+      }
+    });
+    const rect = best.getBoundingClientRect();
+    return { targetId: best.dataset.id, before: y < rect.top + rect.height / 2 };
+  }
+
+  // ユーザー指示(2026-12-03)「落とす前に、その場所でどういう操作になるかを、カーソルの近くに小さなメッセージで出してほしい。添付なのか開くのかは、見た目では分からないはず」。
+  // 言葉は2つだけ(ユーザー指示「添付と開くの2種類だけでよい。長いメッセージは出したくない」)。入る位置は本文の線で見せる。
+  function fileDropHintText(plan) {
+    return plan.open ? "開く" : "添付";
+  }
+
+  let fileDropHintEl = null;
+  function showFileDropHint(point, plan) {
+    if (!fileDropHintEl) {
+      fileDropHintEl = document.createElement("div");
+      fileDropHintEl.className = "file-drop-hint";
+      fileDropHintEl.id = "file-drop-hint";
+      fileDropHintEl.setAttribute("aria-hidden", "true");
+      document.body.appendChild(fileDropHintEl);
+    }
+    fileDropHintEl.textContent = fileDropHintText(plan);
+    fileDropHintEl.classList.toggle("is-open", plan.open);
+    fileDropHintEl.hidden = false;
+    // カーソルの右下。窓の端では内側へ折り返す(はみ出して読めなくならないように)。
+    const width = fileDropHintEl.offsetWidth;
+    const height = fileDropHintEl.offsetHeight;
+    const left = point.clientX + 16 + width > window.innerWidth - 4 ? point.clientX - 12 - width : point.clientX + 16;
+    const top = point.clientY + 18 + height > window.innerHeight - 4 ? point.clientY - 12 - height : point.clientY + 18;
+    fileDropHintEl.style.left = Math.max(4, left) + "px";
+    fileDropHintEl.style.top = Math.max(4, top) + "px";
+  }
+
+  function showFileDropState(point, plan) {
     document.querySelectorAll(".drop-before, .drop-after").forEach((node) => node.classList.remove("drop-before", "drop-after"));
-    const placement = fileDropPlacement(event);
-    const row = placement.targetId && blocksEl.querySelector('.block[data-id="' + placement.targetId + '"]');
-    row?.classList.add(placement.before ? "drop-before" : "drop-after");
+    mainEl.classList.toggle("file-drop-active", plan.zone === "doc");
+    if (plan.zone === "doc") {
+      const row = plan.placement.targetId && blocksEl.querySelector('.block[data-id="' + plan.placement.targetId + '"]');
+      row?.classList.add(plan.placement.before ? "drop-before" : "drop-after");
+    }
+    showFileDropHint(point, plan);
   }
 
   function clearFileDropState() {
     stopEdgeAutoScroll();
     mainEl.classList.remove("file-drop-active");
     document.querySelectorAll(".drop-before, .drop-after").forEach((node) => node.classList.remove("drop-before", "drop-after"));
+    if (fileDropHintEl) fileDropHintEl.hidden = true;
+  }
+
+  // 落とす前は中身を読めない(ブラウザは名前も渡さない)ので、1つの HTML かどうかだけで見込みを出す。文書でなかったら、落としたときに添付にする。
+  function draggedFilesShape(dataTransfer) {
+    const items = [...(dataTransfer?.items || [])].filter((item) => item.kind === "file");
+    return { single: items.length === 1, html: items.length === 1 && items[0].type === "text/html" };
   }
 
   function onExternalFileDrag(event) {
     if (!dataTransferHasFiles(event.dataTransfer)) return;
     event.preventDefault();
-    trackEdgeAutoScroll(event.clientX, event.clientY, () => {});
     if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
-    mainEl.classList.add("file-drop-active");
-    showFileDropPlacement(event);
+    const plan = fileDropPlan(event, draggedFilesShape(event.dataTransfer));
+    if (plan.zone === "doc") trackEdgeAutoScroll(event.clientX, event.clientY, () => {});
+    else stopEdgeAutoScroll();
+    showFileDropState(event, plan);
   }
 
   async function onExternalFileDrop(event) {
     if (!dataTransferHasFiles(event.dataTransfer)) return;
     event.preventDefault();
     event.stopPropagation();
-    const placement = fileDropPlacement(event);
     const files = [...event.dataTransfer.files];
     clearFileDropState();
-    await attachFiles(files, placement);
+    // デスクトップ版は Tauri の知らせ(onDesktopFileDrop)で受ける。こちらでも受けると、知らせも届く環境で二重に入る。
+    if (desktop) return;
+    await dropFilesAt(files, event);
+  }
+
+  async function dropFilesAt(files, point) {
+    const plan = fileDropPlan(point, { single: files.length === 1, html: files.length === 1 && isHtmlFileName(files[0].name) });
+    if (plan.open && await openDroppedDocument({ name: files[0].name, text: await files[0].text() })) return;
+    await attachFiles(files, plan.placement);
+  }
+
+  // タブの帯は文書の外の枠(Issue #356)。帯へ落としたファイルは、メニューの帯へ落としたのと同じに扱う。
+  function frameDropPoint() {
+    return { clientX: 0, clientY: 0, target: document.querySelector(".toolbar") || mainEl };
+  }
+
+  // ---- 窓に落とした文書を開く(Issue #347) ----
+  // ユーザー指示(2026-12-02)「HTML ファイルをドラッグして開く機能が欲しい。もし編集中のファイルがあるなら、保存の確認や、内容が消えてしまうことを知らせるメッセージを出してほしい」。
+  function isHtmlFileName(name) {
+    return /\.html?$/i.test(String(name || ""));
+  }
+
+  // 文書でなければ false(呼んだ側が添付にする)。開いたとき・やめたとき・読めなかったときは true。
+  // beforeOpen: 確かめのあと、開く直前に呼ぶ(デスクトップ版で、上書き保存の先として覚えさせる。添付にするだけのファイルは覚えさせない)。
+  async function openDroppedDocument({ name, text, beforeOpen = null }) {
+    let read;
+    try {
+      read = fmt.readPortableHtmlIfDocument(text);
+    } catch (error) {
+      setStatus(openErrorText(error), "warn");
+      return true;
+    }
+    if (!read) return false;
+    if (!(await confirmBeforeOpening("保存していない変更があります。このまま「" + name + "」を開くと、今の変更は消えます。保存せずに開きますか?\n(変更を残すときは「キャンセル」で戻り、先に保存してください)"))) return true;
+    try {
+      const file = beforeOpen ? await beforeOpen() : {};
+      await adoptOpenedFile(fmt.documentOf(read.manifest, read.attachmentStore, read.parsed), { name, text, ...file });
+    } catch (error) {
+      setStatus(openErrorText(error), "warn");
+    }
+    return true;
+  }
+
+  // Tauri が OS のドロップを受けるので、Windows の WebView2 には、ファイルつきの HTML の drop が来ない(Tauri の dragDropEnabled の既定)。
+  // ファイルの場所の知らせを受け、中身は Rust から読み戻す(Rust はその回に落とされたファイルしか読まない)。位置は物理ピクセルで来る。
+  function desktopDropPoint(position, onFrame = false) {
+    if (onFrame) return frameDropPoint();
+    const scale = window.devicePixelRatio || 1;
+    const clientX = Number(position?.x || 0) / scale;
+    const clientY = Number(position?.y || 0) / scale;
+    return { clientX, clientY, target: document.elementFromPoint(clientX, clientY) || mainEl };
+  }
+
+  // 運んでいるファイルの場所は、窓に入ったとき(drag-enter)だけ知らされる。
+  let desktopDraggedPaths = [];
+  function desktopDraggedShape(paths) {
+    return { single: paths.length === 1, html: paths.length === 1 && isHtmlFileName(paths[0]) };
+  }
+
+  function onDesktopFileDragOver(payload) {
+    const point = desktopDropPoint(payload?.position, payload?.onFrame);
+    if (Array.isArray(payload?.paths)) desktopDraggedPaths = payload.paths.map(String);
+    showFileDropState(point, fileDropPlan(point, desktopDraggedShape(desktopDraggedPaths)));
+  }
+
+  async function onDesktopFileDrop(payload) {
+    clearFileDropState();
+    const paths = Array.isArray(payload?.paths) ? payload.paths.map(String) : [];
+    desktopDraggedPaths = [];
+    if (!paths.length) return;
+    const plan = fileDropPlan(desktopDropPoint(payload.position, payload.onFrame), desktopDraggedShape(paths));
+    try {
+      const files = [];
+      for (const path of paths) {
+        const name = path.split(/[\\/]/).pop();
+        const bytes = await desktop.invoke("read_dropped_file", { path });
+        files.push(new File([bytes], name, { type: fmt.mimeTypeOfName(name) }));
+      }
+      if (plan.open) {
+        const text = await files[0].text();
+        const opened = await openDroppedDocument({
+          name: files[0].name,
+          text,
+          beforeOpen: async () => {
+            const dropped = await desktop.invoke("open_dropped_document", { path: paths[0] });
+            return { path: dropped.path, text, lastModified: dropped.stamp ?? null };
+          },
+        });
+        if (opened) return;
+      }
+      await attachFiles(files, plan.placement);
+    } catch (error) {
+      setStatus("落としたファイルを読めませんでした: " + String(error?.message || error), "warn");
+    }
   }
 
   // ---- 貼り付け(v149) ----
@@ -18160,7 +18508,18 @@
 
   // 全部の開く経路で同じ(Issue #214)。描くところで落ちたら(adoptOpenedDocument が前の文書へ戻して投げ直す)、保存先・見張り・Undo・変更ありには何も触れずに投げる。
   // 描く前に見張りの控えを消すと、失敗したとき前のファイルの見張りが止まったままになり、次の保存が外の変更を黙って上書きする。
-  async function adoptOpenedFile(parsed, { name, handle = null, path = null, text = null, lastModified = null }) {
+  async function adoptOpenedFile(parsed, { name, handle = null, path = null, text = null, lastModified = null }, { here = false } = {}) {
+    // タブの中: 同じファイルがほかのタブ・窓で開いていれば、そちらへ切り替える。今のタブに何か書いてあれば、新しいタブで開く(Issue #356)。
+    if (tabHost && !here) {
+      if ((handle || path) && await tabHost.focusOpened({ handle, path }, window)) {
+        setStatus(name + " はすでに開いています", "ok");
+        return;
+      }
+      if (!tabIsBlank() && text !== null) {
+        await tabHost.openInNewTab({ text, name, handle, path, lastModified });
+        return;
+      }
+    }
     // 控えは文書に入れる前に取る(文書に入れると、空のページに段落を足すなど、中身が変わる)。
     const content = text === null ? null : fileContentOf(parsed);
     adoptOpenedDocument(parsed);
@@ -18246,14 +18605,15 @@
   async function openDocumentFromFile(file) {
     try {
       // 手がかりの無いファイル(ファイルを選ぶ欄)は、上書きの保存先にしない(見張りもしない)。
-      await adoptOpenedFile(fmt.parsePortableHtml(await file.text()), { name: file.name });
+      const text = await file.text();
+      await adoptOpenedFile(fmt.parsePortableHtml(text), { name: file.name, text });
     } catch (error) {
       setStatus(openErrorText(error), "warn");
     }
   }
 
   async function openDocument() {
-    if (!(await confirmDiscardChanges("保存していない変更を捨てて、別のファイルを開きますか?"))) return;
+    if (!(await confirmBeforeOpening("保存していない変更を捨てて、別のファイルを開きますか?"))) return;
     if (desktop) {
       try {
         const opened = await desktop.invoke("read_document");
@@ -18633,7 +18993,8 @@
   // デスクトップ版へ「未保存の変更があるか」を知らせる(変わったときだけ)。窓の × で閉じるときの確認は Rust 側が出す(main.rs の confirm_close)。Tauri の窓を閉じても beforeunload の確認は出ない。
   let desktopUnsavedSent = false;
   function syncDesktopUnsaved() {
-    if (!desktop || desktopUnsavedSent === dirty) return;
+    // タブの中では、外枠が窓のすべてのタブをまとめて知らせる(1つのタブを保存したときに、ほかのタブの変更が無いことにならないように)。
+    if (!desktop || tabHost || desktopUnsavedSent === dirty) return;
     desktopUnsavedSent = dirty;
     Promise.resolve(desktop.invoke("set_unsaved", { unsaved: dirty })).catch(() => {});
   }
@@ -18643,6 +19004,7 @@
     const name = documentFileName();
     const title = !name && !dirty ? "Monolio" : (dirty ? "● " : "") + (name || documentTitle() || "Untitled") + " — Monolio";
     if (document.title !== title) document.title = title;
+    reportTabState(name, title);
     if (!fileStateEl) return;
     if (dirty && savedFlashTimer) {
       clearTimeout(savedFlashTimer);
@@ -18839,7 +19201,7 @@
   if (draftStore) {
     // このタブが生きている間、鍵を持ち続ける(タブが閉じる・落ちると、ブラウザが外す)。
     navigator.locks?.request?.(DRAFT_LOCK + draftId, () => new Promise(() => {}))?.catch?.(() => {});
-    refreshDraftOffers({ announce: true }).catch(() => {});
+    refreshDraftOffers({ announce: !tabHost || tabHost.claimDraftNotice() }).catch(() => {});
   }
   syncFileState();
 
@@ -18877,11 +19239,152 @@
       }
     }
   }
-  if (desktop) {
+  // タブの中では、外枠が Tauri の知らせを受けて、今のタブへ回す(iframe の中では Tauri の知らせを受けられない)。
+  if (desktop && !tabHost) {
     window.__TAURI__?.event?.listen?.("monolio-open-request", () => { openRequestedDocument(); })?.catch?.(() => {});
+    window.__TAURI__?.event?.listen?.("tauri://drag-enter", (event) => { onDesktopFileDragOver(event.payload); })?.catch?.(() => {});
+    window.__TAURI__?.event?.listen?.("tauri://drag-over", (event) => { onDesktopFileDragOver(event.payload); })?.catch?.(() => {});
+    window.__TAURI__?.event?.listen?.("tauri://drag-leave", () => { clearFileDropState(); })?.catch?.(() => {});
+    window.__TAURI__?.event?.listen?.("tauri://drag-drop", (event) => { onDesktopFileDrop(event.payload); })?.catch?.(() => {});
     // 未保存のまま × を押したとき: 確認の画面が出ている間に、待っている控えを書いておく(beforeunload と同じ)。
     window.__TAURI__?.event?.listen?.("monolio-close-request", () => { flushDraft(); })?.catch?.(() => {});
     openRequestedDocument();
+  }
+
+  // ---- タブの外枠とのやりとり(Issue #356) ----
+  // 何も書いていない・ファイルでもないタブ。外から開いた文書は、新しいタブを作らずにここへ入れる。
+  function tabIsBlank() {
+    return !dirty && !fileHandle && !desktopPath && !openedFileName && !undoStack.length && !redoStack.length;
+  }
+
+  function reportTabState(name = documentFileName(), title = document.title) {
+    if (!tabHost) return;
+    const info = { label: name || documentTitle() || "", windowTitle: title, dirty, blank: tabIsBlank(), path: (desktop && desktopPath) || null };
+    const key = JSON.stringify(info);
+    if (key === tabStateSent) return;
+    tabStateSent = key;
+    tabHost.update(window, info);
+  }
+
+  // Windows のファイルの場所は、大文字と小文字・区切りの向きを問わない(Rust の path_key と同じ考え)。
+  function sameFilePath(a, b) {
+    const key = (path) => {
+      const text = String(path || "").replace(/\\/g, "/");
+      return /^[a-z]:\//i.test(text) || text.startsWith("//") ? text.toLowerCase() : text;
+    };
+    return Boolean(a && b) && key(a) === key(b);
+  }
+
+  // 窓をまたいで渡す中身(2026-12-03 ユーザー決定「別の窓へ移すときは、元に戻す(Undo)の履歴も持っていく」)。
+  // 文書は Undo の控えと同じ形(snapshotDocument)で渡す。1つの知らせにまとめて送るので、控えどうしで共有している添付の中身は、受け取った側でも1つのまま。
+  function exportTabState() {
+    return {
+      snapshot: snapshotDocument(undoStack.at(-1)?.snapshot),
+      undoStack,
+      redoStack,
+      dirty,
+      handle: fileHandle,
+      path: desktopPath,
+      openedFileName,
+      baseline: fileBaseline ? { content: fileBaseline.content, digest: fileBaseline.digest, lastModified: fileBaseline.lastModified } : null,
+      pageId: currentPage().id,
+      caret: captureCaretState(),
+      scrollY: window.scrollY,
+    };
+  }
+
+  async function importTabState(state) {
+    adoptOpenedDocument(documentFromSnapshot(state.snapshot));
+    startDocumentFile({ handle: state.handle || null, path: state.path || null });
+    openedFileName = state.openedFileName || null;
+    undoStack = Array.isArray(state.undoStack) ? state.undoStack : [];
+    redoStack = Array.isArray(state.redoStack) ? state.redoStack : [];
+    const source = watchedFileSource();
+    if (state.baseline && source) fileBaseline = { ...state.baseline, source };
+    if (state.pageId) showPage(state.pageId);
+    restoreCaretState(state.caret);
+    window.scrollTo(0, Number(state.scrollY) || 0);
+    if (state.dirty) {
+      setEdited();
+      // 元のタブを閉じる前に、こちらの控えを書き終えておく(渡した直後に落ちても、控えから戻せるように)。
+      writeDraft();
+      await draftQueue;
+    } else {
+      syncFileState();
+    }
+    setStatus("ほかの窓からタブを移しました", "ok");
+    return true;
+  }
+
+  if (tabHost) {
+    window.monolioTab = {
+      focus() {
+        window.focus();
+        if (!document.activeElement || document.activeElement === document.body) focusBlock(activeBlockId || currentBlocks()[0]?.id);
+      },
+      async openFromHost(source) {
+        try {
+          await adoptOpenedFile(fmt.parsePortableHtml(source.text), {
+            name: source.name, handle: source.handle || null, path: source.path || null, text: source.text, lastModified: source.lastModified ?? null,
+          }, { here: true });
+        } catch (error) {
+          setStatus(openErrorText(error), "warn");
+        }
+        return true;
+      },
+      exportTransfer: exportTabState,
+      importTransfer: importTabState,
+      // 渡し終えた元のタブ: 控えは渡した先が持ち直したので消す(残すと、同じ文書の控えが2つになる)。
+      async releaseAfterTransfer() {
+        dirty = false;
+        dropDraft();
+        await draftQueue;
+      },
+      async confirmClose() {
+        if (!dirty) return true;
+        const name = documentFileName() || documentTitle() || "Untitled";
+        const ok = await confirmAction("「" + name + "」には保存していない変更があります。保存せずにタブを閉じますか?(「OK」で閉じます)");
+        // 窓を閉じるときと同じく、控えは残す(次に開いたときに戻せる)。
+        if (ok) flushDraft();
+        return ok;
+      },
+      flushDraft,
+      async isSameFile(file) {
+        if (file?.path && desktop && desktopPath) return sameFilePath(file.path, desktopPath);
+        if (file?.handle && fileHandle?.isSameEntry) {
+          try {
+            return await fileHandle.isSameEntry(file.handle);
+          } catch {
+            return false;
+          }
+        }
+        return false;
+      },
+      notice(text, kind) {
+        setStatus(text, kind);
+      },
+      dropOnFrame(files) {
+        return dropFilesAt(files, frameDropPoint());
+      },
+      desktopDrag(kind, payload) {
+        if (kind === "leave") clearFileDropState();
+        else if (kind === "drop") onDesktopFileDrop(payload);
+        else onDesktopFileDragOver(payload);
+      },
+    };
+    // タブの操作のキー(Ctrl+T・Ctrl+W・Ctrl+Tab など)は、文書のどこで押しても外枠へ回す(窓の capture で、文書の中の処理より先に受ける)。
+    window.addEventListener("keydown", (event) => {
+      const action = tabHost.shortcutOf(event);
+      if (!action || event.isComposing) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      tabHost.shortcut(action);
+    }, true);
+    // 外枠が呼ぶのは、このファイルを読み終えてから(後ろで宣言している変数を、宣言の前に使わないように)。
+    setTimeout(() => {
+      reportTabState();
+      tabHost.attach(window, window.monolioTab);
+    }, 0);
   }
 
   // ---- 思いがけない誤りの知らせ ----
@@ -21332,6 +21835,18 @@
   mainEl.addEventListener("dragenter", onExternalFileDrag);
   mainEl.addEventListener("dragover", onExternalFileDrag);
   mainEl.addEventListener("drop", onExternalFileDrop);
+  // 本文の欄の外(ページの一覧)へ落としても受ける。受けないとブラウザがそのファイルへ移り、アプリの画面から離れる(Issue #347)。
+  document.addEventListener("dragover", (event) => {
+    if (event.defaultPrevented || mainEl.contains(event.target)) return;
+    onExternalFileDrag(event);
+  });
+  document.addEventListener("dragleave", (event) => {
+    if (!event.relatedTarget) clearFileDropState();
+  });
+  document.addEventListener("drop", (event) => {
+    if (event.defaultPrevented || mainEl.contains(event.target)) return;
+    onExternalFileDrop(event);
+  });
   mainEl.addEventListener("dragleave", (event) => {
     if (!mainEl.contains(event.relatedTarget)) clearFileDropState();
   });
@@ -21934,6 +22449,11 @@
     if (match.kind !== "cell" && currentBlocks().find((block) => block.id === match.blockId)?.type === "mermaid"
       && !openMermaidSources.has(match.blockId)) {
       setMermaidSourceOpen(match.blockId, true);
+      paintCurrentSearchMatch();
+    }
+    if (match.kind !== "cell" && currentBlocks().find((block) => block.id === match.blockId)?.type === "diagram"
+      && !openDiagramSources.has(match.blockId)) {
+      setDiagramSourceOpen(match.blockId, true);
       paintCurrentSearchMatch();
     }
     const range = match.kind === "cell" ? null : searchMatchDomRange(match);
