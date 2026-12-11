@@ -210,3 +210,12 @@
 - [ ] 編集画面の Ctrl+Z は編集画面の中だけ。閉じると文書に書き戻され、文書の Ctrl+Z で丸ごと戻る(diagramEditorUndo・diagramEditorWritesBack・diagramDocumentUndoReverts)
 - [ ] 保存HTMLに描いた SVG が入る(diagramSavedHtmlShowsSvg)。色・数に属性を抜ける値を入れても SVG に出さない(diagramRejectsBadValues)
 - [ ] 手で: 線の端をドラッグして別の図形・辺の決めた場所へ付け替えられる。右の設定の経路・両端の形・角の丸め・交差の飛び越えが絵に出る。Windows の exe で Alt を押して離してもメニューに注目が移らない(未確認なら PR に書く)
+
+## 画像の注釈・切り抜き・回転(v360。形式 2.2。HANDOVER §4.86)
+- [ ] 拡大表示の「注釈・編集」で編集画面が開く(画像ブロックから開いたときだけ出る)。矢印・黒塗りを置く・回転する → 完了で、文書の画像に反映される(imageEditSuite)
+- [ ] 保存 → 開き直しても、保存HTMLをそのまま開いても、同じ絵で見える。形式は 2.2(imageEditSurvivesReopen・imageEditPortableShows・imageEditSavedInBlock)
+- [ ] 値の確かめ(色・数・項目の数・不正な型)と、文字・画像の URL が SVG の属性を抜けない(imageEditSanitizes・imageEditSvgSafe)
+- [ ] 同じ添付を使う別のブロックは変わらない。元に戻す・やり直しで編集が外れる・戻る(imageEditShownInDocument・imageEditUndoRemoves・imageEditRedoRestores)
+- [ ] 切り抜きは範囲どおりの大きさ(imageEditCrops)。文字を置く・選んで動かす・Delete・編集画面の中の Ctrl+Z(imageEditTextPlaced・imageEditSelectMoves・imageEditDeleteRemoves・imageEditUndoInEditor)
+- [ ] 焼き込んで確定は新しい PNG の添付になり編集が外れる。別のブロックは元の添付のまま。取りやめ(Esc)は何も変えない(imageEditBakes・imageEditCancelKeeps)
+- [ ] 手で: 1280px と 800px の両方で、道具の帯が折り返しても操作できる。大きな写真(数千 px)で矢印を置いても重くない。印刷で注釈が出る。Windows の exe(未確認なら PR に書く)

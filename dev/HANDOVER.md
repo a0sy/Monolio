@@ -235,6 +235,7 @@ console.log('対応表', rows.length, '行 | 問題行:', bad);
 | §4.83 | 使う人と開発する人でフォルダを分けた(いちばん上 = 使う人、`dev/` = 開発する人。v347) | [platform.md](./docs/handover/platform.md) |
 | §4.84 | デスクトップ版の窓へのドロップは Tauri の知らせで受ける(v356。Issue #347) | [platform.md](./docs/handover/platform.md) |
 | §4.85 | タブは外枠(tabs.html)が文書ごとに iframe で開く(v357。Issue #356) | [platform.md](./docs/handover/platform.md) |
+| §4.86 | 画像の注釈(非破壊の imageEdit。形式 2.2。image-editor.js。v360) | [features.md](./docs/handover/features.md) |
 
 ---
 

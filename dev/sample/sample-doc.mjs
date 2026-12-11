@@ -573,6 +573,16 @@ export const PAGES = [
       },
       { id: "h-attach", type: "heading1", text: "画像と添付ファイル" },
       { id: "img1", type: "attachment", caption: "見本の画像", attachmentId: "att-image", width: 70, align: "center" },
+      { id: "b-imgedit", type: "paragraph", text: "画像には注釈を入れられます。画像をダブルクリックして開き、「注釈・編集」を押すと、矢印・囲み・文字・番号・蛍光ペン・黒塗り・ぼかしを置けます。切り抜きと回転もできます。元の画像は変わらず、いつでも編集し直せます(下の画像)。黒塗り・ぼかしの下の元の画像まで消したいときは、編集画面の「焼き込んで確定」を使います。" },
+      {
+        id: "img2", type: "attachment", caption: "注釈つきの画像(元の画像は変わりません)", attachmentId: "att-image", width: 70, align: "center",
+        edit: { w: 640, h: 240, items: [
+          { t: "rect", x: 235, y: 68, w: 170, h: 104, c: "#e5322d", s: 3 },
+          { t: "arrow", x1: 480, y1: 40, x2: 410, y2: 86, c: "#e5322d", s: 3 },
+          { t: "text", x: 420, y: 8, text: "ここが基板", c: "#e5322d", s: 3 },
+          { t: "num", x: 50, y: 68, n: 1, c: "#1a73e8", s: 3 },
+        ] },
+      },
       { id: "file1", type: "attachment", attachmentId: "att-csv" },
       { id: "b-videodesc", type: "paragraph", text: "動画も添付できます。その場で再生でき、Download で取り出せます。つまみのメニューの「ファイルとして表示」で、ファイルのカードにもできます(下の2つ目)。" },
       { id: "video1", type: "attachment", caption: "試験の様子(動画)", attachmentId: "att-video", width: 60 },

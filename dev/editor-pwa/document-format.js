@@ -11,7 +11,7 @@ window.SingleHtmlFormat = (() => {
   //  - 添付の attachmentView: "file" は、画像・動画・音声でもファイルのカードで見せる(ユーザー指示「ただのファイルとして表示したいときもある」。v273)
   //  - PDF の添付は、既定が「1ページ目の見本」で、"read" が「中で読む」(ユーザー指示「PDF をダウンロードせずに、その場で開いて閲覧できる機能がほしい」「動画のように…選べるように」。v277)
   // 保存形式の版(開くときに読む)。アプリの版(APP_VERSION)とは別に動く(HANDOVER §4.54)。
-  const VERSION = "2.1";
+  const VERSION = "2.2";
   // このアプリの版(セマンティック バージョニング。上げるのは公開のリリースのときだけ)。ほかの場所の版はここに合わせる(versionSuite が見張る)。
   const APP_VERSION = "1.1.0";
   const CHUNK_SIZE = 64 * 1024;
@@ -1044,6 +1044,137 @@ window.SingleHtmlFormat = (() => {
     const raster = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif", "image/bmp", "image/x-icon", "image/vnd.microsoft.icon"];
     const blob = new Blob([bytes], { type: raster.includes(type) ? type : "application/octet-stream" });
     return { url: URL.createObjectURL(blob), revocable: true };
+  }
+
+  // ---- 画像の注釈(非破壊の編集。画像ブロックの imageEdit。保存形式 2.2。HANDOVER §4.86) ----
+  // 元の添付は変えず、トリミング・回転・注釈の一覧を別に持つ。画面・印刷・保存HTMLはどれも imageEditSvg の1か所で絵にする(P28)。
+  // 座標は元画像のピクセル(トリミング・回転の前)。画像の大きさ(w・h)を一緒に持つのは、描くたびに画像をデコードしないため。
+  // 外から来る値(開いたファイル・貼り付け)も通るので、色は #rrggbb だけ、数は範囲に収める。SVG の文字列は数・色・エスケープした文字だけで作る。
+  // 保存HTMLのランタイムへも埋め込む(embeddedSource)ので、sanitizeImageEdit と imageEditSvg だけが外の名前に頼らず、互いにだけ頼る。
+  const IMAGE_EDIT_RASTER_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif", "image/bmp"];
+  // 数を持つ項目の欄。arrow・line は両端、ほかは左上と大きさ。
+  function sanitizeImageEdit(value, keepEmpty) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    const num = (v, lo, hi) => {
+      const n = Number(v);
+      return v === null || v === "" || !Number.isFinite(n) ? null : Math.min(hi, Math.max(lo, Math.round(n * 10) / 10));
+    };
+    const w = num(value.w, 1, 32000);
+    const h = num(value.h, 1, 32000);
+    if (w === null || h === null) return null;
+    const maxItems = 300;
+    const out = { w, h, items: [] };
+    const crop = value.crop && typeof value.crop === "object" ? value.crop : null;
+    if (crop) {
+      const x = num(crop.x, 0, w - 1), y = num(crop.y, 0, h - 1);
+      const cw = x === null ? null : num(crop.w, 1, w - x), ch = y === null ? null : num(crop.h, 1, h - y);
+      if (x !== null && y !== null && cw !== null && ch !== null && (x > 0 || y > 0 || cw < w || ch < h)) out.crop = { x, y, w: cw, h: ch };
+    }
+    if ([90, 180, 270].includes(Number(value.rot))) out.rot = Number(value.rot);
+    const color = (v) => (/^#[0-9a-fA-F]{6}$/.test(String(v)) ? String(v).toLowerCase() : "#e5322d");
+    const span = Math.max(w, h);
+    (Array.isArray(value.items) ? value.items : []).slice(0, maxItems).forEach((raw) => {
+      if (!raw || typeof raw !== "object") return;
+      const type = String(raw.t);
+      const lo = -span, hi = span * 2;
+      const size = num(raw.s, 0.5, span / 2) ?? Math.max(1, Math.round(span / 300));
+      if (type === "arrow" || type === "line") {
+        const x1 = num(raw.x1, lo, hi), y1 = num(raw.y1, lo, hi), x2 = num(raw.x2, lo, hi), y2 = num(raw.y2, lo, hi);
+        if ([x1, y1, x2, y2].includes(null)) return;
+        out.items.push({ t: type, x1, y1, x2, y2, c: color(raw.c), s: size });
+      } else if (["rect", "ellipse", "hl", "redact", "blur"].includes(type)) {
+        const x = num(raw.x, lo, hi), y = num(raw.y, lo, hi), iw = num(raw.w, 0, span * 3), ih = num(raw.h, 0, span * 3);
+        if ([x, y, iw, ih].includes(null)) return;
+        const item = { t: type, x, y, w: iw, h: ih };
+        if (type === "rect" || type === "ellipse") { item.c = color(raw.c); item.s = size; }
+        if (type === "hl") item.c = color(raw.c);
+        out.items.push(item);
+      } else if (type === "text") {
+        const x = num(raw.x, lo, hi), y = num(raw.y, lo, hi);
+        const text = String(raw.text ?? "").slice(0, 200);
+        if (x === null || y === null || !text) return;
+        out.items.push({ t: "text", x, y, text, c: color(raw.c), s: size });
+      } else if (type === "num") {
+        const x = num(raw.x, lo, hi), y = num(raw.y, lo, hi), n = num(raw.n, 0, 999);
+        if (x === null || y === null || n === null) return;
+        out.items.push({ t: "num", x, y, n: Math.round(n), c: color(raw.c), s: size });
+      }
+    });
+    if (!keepEmpty && !out.items.length && !out.crop && !out.rot) return null;
+    return out;
+  }
+
+  // options.keepEmpty: 何も無い編集でも絵にする(編集画面が使う)。options.noCrop: トリミングを外して全体を見せる(トリミング枠を指す編集用)。options.marks: 各項目に data-i を付ける(編集画面が選ぶため)。
+  function imageEditSvg(edit, href, options) {
+    const opts = options || {};
+    const e = sanitizeImageEdit(edit, opts.keepEmpty);
+    if (!e) return "";
+    const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const n = (v) => String(Math.round(v * 100) / 100);
+    const crop = !opts.noCrop && e.crop ? e.crop : { x: 0, y: 0, w: e.w, h: e.h };
+    const rot = e.rot || 0;
+    const turned = rot === 90 || rot === 270;
+    const W = turned ? crop.h : crop.w;
+    const H = turned ? crop.w : crop.h;
+    const matrix = { 0: "1,0,0,1,0,0", 90: "0,1,-1,0," + n(crop.h) + ",0", 180: "-1,0,0,-1," + n(crop.w) + "," + n(crop.h), 270: "0,-1,1,0,0," + n(crop.w) }[rot];
+    const span = Math.max(e.w, e.h);
+    const mark = (i) => (opts.marks ? ' data-i="' + i + '"' : "");
+    const parts = [];
+    e.items.forEach((item, i) => {
+      const c = item.c;
+      if (item.t === "line" || item.t === "arrow") {
+        let body = '<line x1="' + n(item.x1) + '" y1="' + n(item.y1) + '" x2="' + n(item.x2) + '" y2="' + n(item.y2) + '" stroke="' + c + '" stroke-width="' + n(item.s) + '" stroke-linecap="round"/>';
+        if (item.t === "arrow") {
+          const dx = item.x2 - item.x1, dy = item.y2 - item.y1, len = Math.hypot(dx, dy) || 1;
+          const head = Math.min(len * 0.6, item.s * 5 + 6), ux = dx / len, uy = dy / len;
+          const bx = item.x2 - ux * head, by = item.y2 - uy * head, side = head * 0.45;
+          body += '<polygon points="' + n(item.x2) + "," + n(item.y2) + " " + n(bx - uy * side) + "," + n(by + ux * side) + " " + n(bx + uy * side) + "," + n(by - ux * side) + '" fill="' + c + '" stroke="' + c + '" stroke-width="' + n(item.s * 0.5) + '" stroke-linejoin="round"/>';
+        }
+        // 細い線でも選べるよう、見えない太い線を重ねる(編集画面だけ)。
+        if (opts.marks) body += '<line x1="' + n(item.x1) + '" y1="' + n(item.y1) + '" x2="' + n(item.x2) + '" y2="' + n(item.y2) + '" stroke="transparent" stroke-width="' + n(Math.max(item.s, span / 120)) + '"/>';
+        parts.push("<g" + mark(i) + ">" + body + "</g>");
+      } else if (item.t === "rect") {
+        parts.push("<rect" + mark(i) + ' x="' + n(item.x) + '" y="' + n(item.y) + '" width="' + n(item.w) + '" height="' + n(item.h) + '" fill="none" stroke="' + c + '" stroke-width="' + n(item.s) + '" stroke-linejoin="round" rx="' + n(item.s * 0.6) + '" style="pointer-events:stroke"/>');
+      } else if (item.t === "ellipse") {
+        parts.push("<ellipse" + mark(i) + ' cx="' + n(item.x + item.w / 2) + '" cy="' + n(item.y + item.h / 2) + '" rx="' + n(item.w / 2) + '" ry="' + n(item.h / 2) + '" fill="none" stroke="' + c + '" stroke-width="' + n(item.s) + '" style="pointer-events:stroke"/>');
+      } else if (item.t === "hl") {
+        parts.push("<rect" + mark(i) + ' x="' + n(item.x) + '" y="' + n(item.y) + '" width="' + n(item.w) + '" height="' + n(item.h) + '" fill="' + c + '" fill-opacity="0.4" style="mix-blend-mode:multiply"/>');
+      } else if (item.t === "redact") {
+        parts.push("<rect" + mark(i) + ' x="' + n(item.x) + '" y="' + n(item.y) + '" width="' + n(item.w) + '" height="' + n(item.h) + '" fill="#000"/>');
+      } else if (item.t === "blur") {
+        const sd = Math.max(10, Math.min(item.w, item.h) / 3, span / 150);
+        parts.push('<g clip-path="url(#ie-c' + i + ')"' + mark(i) + '><clipPath id="ie-c' + i + '"><rect x="' + n(item.x) + '" y="' + n(item.y) + '" width="' + n(item.w) + '" height="' + n(item.h) + '"/></clipPath>'
+          + '<filter id="ie-b' + i + '" filterUnits="userSpaceOnUse" x="0" y="0" width="' + n(e.w) + '" height="' + n(e.h) + '"><feGaussianBlur stdDeviation="' + n(sd) + '"/></filter>'
+          + '<use href="#ie-src" filter="url(#ie-b' + i + ')"/><rect x="' + n(item.x) + '" y="' + n(item.y) + '" width="' + n(item.w) + '" height="' + n(item.h) + '" fill="transparent"/></g>');
+      } else if (item.t === "text") {
+        const fs = item.s * 6;
+        const lines = item.text.split("\n").map((line, k) => '<tspan x="' + n(item.x) + '" dy="' + (k ? n(fs * 1.2) : "0") + '">' + esc(line) + "</tspan>").join("");
+        parts.push("<text" + mark(i) + ' x="' + n(item.x) + '" y="' + n(item.y + fs * 0.85) + '" font-size="' + n(fs) + '" font-weight="700" font-family="system-ui, -apple-system, \'Segoe UI\', \'Noto Sans CJK JP\', \'Hiragino Sans\', \'Yu Gothic\', sans-serif" fill="' + c + '" stroke="#fff" stroke-width="' + n(fs * 0.22) + '" stroke-linejoin="round" paint-order="stroke">' + lines + "</text>");
+      } else if (item.t === "num") {
+        const r = item.s * 4.2;
+        parts.push("<g" + mark(i) + '><circle cx="' + n(item.x) + '" cy="' + n(item.y) + '" r="' + n(r) + '" fill="' + c + '" stroke="#fff" stroke-width="' + n(item.s * 0.7) + '"/><text x="' + n(item.x) + '" y="' + n(item.y) + '" font-size="' + n(r * (item.n > 9 ? 1.05 : 1.3)) + '" font-weight="700" font-family="system-ui, -apple-system, \'Segoe UI\', sans-serif" fill="#fff" text-anchor="middle" dominant-baseline="central">' + item.n + "</text></g>");
+      }
+    });
+    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + n(W) + '" height="' + n(H) + '" viewBox="0 0 ' + n(W) + " " + n(H) + '">'
+      + '<defs><image id="ie-src" href="' + esc(href) + '" width="' + n(e.w) + '" height="' + n(e.h) + '"/></defs>'
+      + '<g transform="matrix(' + matrix + ') translate(' + n(-crop.x) + " " + n(-crop.y) + ')"><use href="#ie-src"/>' + parts.join("") + "</g></svg>";
+  }
+
+  // 描く側(エディタ・保存HTMLのランタイム)へ編集を渡す印。読める編集と、編集を重ねられる画像のときだけ付ける。
+  function imageEditAttr(block, attachment) {
+    const edit = sanitizeImageEdit(block?.imageEdit);
+    if (!edit || !IMAGE_EDIT_RASTER_TYPES.includes(String(attachment?.mime || "").toLowerCase().split(";")[0].trim())) return "";
+    return ' data-image-edit="' + escapeHtml(JSON.stringify(edit)) + '"';
+  }
+
+  // 編集を重ねた絵の URL(<img> に入れる)。画像は data: URL にして SVG の中へ入れる(<img> の中の SVG は外の blob: を読めないため)。
+  // 画像の種類は知っているラスターだけ(SVG の添付などには編集を適用しない)。
+  function imageEditUrl(edit, bytes, mime) {
+    const type = String(mime || "").toLowerCase().split(";")[0].trim();
+    if (!IMAGE_EDIT_RASTER_TYPES.includes(type)) return null;
+    const svg = imageEditSvg(edit, "data:" + type + ";base64," + bytesToBase64(bytes));
+    if (!svg) return null;
+    return { url: "data:image/svg+xml;base64," + bytesToBase64(new TextEncoder().encode(svg)), revocable: false };
   }
 
   // ---- 拡大表示の倍率と見る位置(2026-10-23。ユーザー要望「画像を細かく見たい場面は非常に頻繁にある」) ----
@@ -2241,7 +2372,7 @@ window.SingleHtmlFormat = (() => {
         return ('<figure class="image-attachment mesh-attachment" data-align="' + imageAlign(block) + '" style="--image-width:' + attachmentWidth(block, view) + '%"><div class="mesh-frame" data-attachment-mesh="' + escapeHtml(attachment.id) + '"' + (meshOrientation(block) ? ' data-mesh-orientation="' + escapeHtml(meshOrientation(block)) + '"' : "") + '><span class="mesh-fallback">3D: ' + escapeHtml(attachment.name) + " (" + formatBytes(attachment.size) + ')</span></div><figcaption><div><strong>' + escapeHtml(attachment.name) + '</strong><div class="meta">' + escapeHtml(attachment.mime || "3D") + " / " + formatBytes(attachment.size) + '</div></div><button data-download="' + escapeHtml(attachment.id) + '">Download</button></figcaption></figure>').replace("<figcaption>", () => renderPortableCaption(block, "figure", options) + "<figcaption>");
       }
       if (view === "image") {
-        return ('<figure class="image-attachment" data-align="' + imageAlign(block) + '" style="--image-width:' + imageWidth(block) + '%"><img data-attachment-image="' + escapeHtml(attachment.id) + '" alt="' + escapeHtml(attachment.name) + '"><figcaption><div><strong>' + escapeHtml(attachment.name) + '</strong><div class="meta">' + escapeHtml(attachment.mime) + " / " + formatBytes(attachment.size) + '</div></div><button data-download="' + escapeHtml(attachment.id) + '">Download</button></figcaption></figure>').replace("<figcaption>", () => renderPortableCaption(block, "figure", options) + "<figcaption>");
+        return ('<figure class="image-attachment" data-align="' + imageAlign(block) + '" style="--image-width:' + imageWidth(block) + '%"><img data-attachment-image="' + escapeHtml(attachment.id) + '"' + imageEditAttr(block, attachment) + ' alt="' + escapeHtml(attachment.name) + '"><figcaption><div><strong>' + escapeHtml(attachment.name) + '</strong><div class="meta">' + escapeHtml(attachment.mime) + " / " + formatBytes(attachment.size) + '</div></div><button data-download="' + escapeHtml(attachment.id) + '">Download</button></figcaption></figure>').replace("<figcaption>", () => renderPortableCaption(block, "figure", options) + "<figcaption>");
       }
       return '<section class="attachment"><div><strong>' + escapeHtml(attachment.name) + '</strong><div class="meta">' + escapeHtml(attachment.mime) + " / " + formatBytes(attachment.size) + '</div></div><button data-download="' + escapeHtml(attachment.id) + '">Download</button></section>';
     }
@@ -2330,6 +2461,20 @@ window.SingleHtmlFormat = (() => {
     "shape-card": { body: '<path d="M8 6h12v12h-16v-8z"/>' },
     "shape-line": { body: '<path d="M4 18L20 6"/>' },
     "shape-arrow": { body: '<path d="M4 18L19 7"/><path d="M13 6.5h6.5v6.5"/>' },
+    // 画像の注釈の編集画面(image-editor.js)の道具。丸みのある同じ線の太さで、24 の格子に描く。
+    "img-text": { body: '<path d="M5.5 7V5h13v2M12 5v14M9 19h6"/>' },
+    "img-number": { body: '<circle cx="12" cy="12" r="8.5"/><path d="M10.2 10l2.3-1.6v7.2"/>' },
+    "img-highlight": { body: '<path d="M14.5 4.5l5 5-8.2 8.2H7.2v-5z"/><path d="M3.5 21h17"/>' },
+    "img-redact": { body: '<rect x="3.5" y="7" width="17" height="10" rx="1" fill="currentColor"/>' },
+    "img-blur": { body: '<path d="M12 3.5c-3 4.5-5.5 7-5.5 10.5a5.5 5.5 0 0 0 11 0c0-3.5-2.5-6-5.5-10.5z"/><path d="M9.5 15a2.6 2.6 0 0 0 2.2 2.4" stroke-width="1.5"/>' },
+    "img-crop": { body: '<path d="M7 3v14h14M3 7h14v14"/>' },
+    "img-rotate-left": { body: '<path d="M5.2 8.8A8 8 0 1 1 4.6 14.5"/><path d="M4.5 3.8v5.4h5.4"/>' },
+    "img-rotate-right": { body: '<path d="M18.8 8.8A8 8 0 1 0 19.4 14.5"/><path d="M19.5 3.8v5.4h-5.4"/>' },
+    "img-undo": { body: '<path d="M8 5.5L3.5 10 8 14.5"/><path d="M3.5 10H14a4.5 4.5 0 0 1 0 9H9"/>' },
+    "img-redo": { body: '<path d="M16 5.5l4.5 4.5-4.5 4.5"/><path d="M20.5 10H10a4.5 4.5 0 0 0 0 9h5"/>' },
+    "img-stroke-thin": { body: '<path d="M4 12h16" stroke-width="1"/>' },
+    "img-stroke-medium": { body: '<path d="M4 12h16" stroke-width="2.6"/>' },
+    "img-stroke-thick": { body: '<path d="M4 12h16" stroke-width="5"/>' },
     pointer: { body: '<path d="M6 3.5l12 8-5.5 1.2 3.2 6.3-2.4 1.2-3.2-6.3-4.1 3.8z"/>' },
     sqrt: { body: '<path d="M2.5 12.5h2.5l3 7 4.5-15.5h9.5"/><path d="M14.5 10l5.5 6.5M20 10l-5.5 6.5"/>' },
     // ヘッダー行とヘッダー列は対称のペアに見えるよう、同じ描き方でそろえる(以前の ⬒/◧ と同じ考え。ユーザー指示)。
@@ -3914,6 +4059,10 @@ window.SingleHtmlFormat = (() => {
   const sameDigest = ${embeddedSource(sameDigest)};
   const verifyAttachment = ${embeddedSource(verifyAttachment)};
   const imageDisplayUrl = ${embeddedSource(imageDisplayUrl)};
+  const IMAGE_EDIT_RASTER_TYPES = ${JSON.stringify(IMAGE_EDIT_RASTER_TYPES)};
+  const sanitizeImageEdit = ${embeddedSource(sanitizeImageEdit)};
+  const imageEditSvg = ${embeddedSource(imageEditSvg)};
+  const imageEditUrl = ${embeddedSource(imageEditUrl)};
   const videoDisplayUrl = ${embeddedSource(videoDisplayUrl)};
   const pdfDisplayUrl = ${embeddedSource(pdfDisplayUrl)};
   const PDF_VIEW_HASH = ${JSON.stringify(PDF_VIEW_HASH)};
@@ -3928,7 +4077,7 @@ window.SingleHtmlFormat = (() => {
   function start(element) { const hydrate = waiting.get(element); if (!hydrate) return Promise.resolve(); waiting.delete(element); if (nearView) nearView.unobserve(element); return Promise.resolve(hydrate(element)).catch(() => {}); }
   function whenNear(element, hydrate) { waiting.set(element, hydrate); if (nearView) nearView.observe(element); else start(element); }
   async function download(id) { const attachment = attachmentsById.get(id); if (!attachment) { showStatus("Missing attachment", "warn"); return; } const bytes = await verifiedBytes(attachment); if (!bytes) return; const blob = new Blob([bytes], { type: attachment.mime || "application/octet-stream" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = attachment.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); showStatus(attachment.name + " downloaded. SHA-256 verified.", "ok"); }
-  async function hydrateImage(image) { const attachment = attachmentsById.get(image.dataset.attachmentImage); if (!attachment) return; const url = await shownUrl("image", attachment, (bytes) => imageDisplayUrl(bytes, attachment.mime)); if (url) image.src = url; }
+  async function hydrateImage(image) { const attachment = attachmentsById.get(image.dataset.attachmentImage); if (!attachment) return; const edit = image.dataset.imageEdit ? sanitizeImageEdit((() => { try { return JSON.parse(image.dataset.imageEdit); } catch (error) { return null; } })()) : null; const url = edit ? await shownUrl("image-edit:" + JSON.stringify(edit), attachment, (bytes) => imageEditUrl(edit, bytes, attachment.mime) || imageDisplayUrl(bytes, attachment.mime)) : await shownUrl("image", attachment, (bytes) => imageDisplayUrl(bytes, attachment.mime)); if (url) image.src = url; }
   async function loadFont(font) { const attachment = attachmentsById.get(font.attachmentId); if (!attachment) return; const bytes = await verifiedBytes(attachment); if (!bytes) return; try { const face = new FontFace(font.family, bytes, { display: "block", ...(font.weight ? { weight: font.weight } : {}), ...(font.unicodeRange ? { unicodeRange: font.unicodeRange } : {}) }); await face.load(); document.fonts.add(face); } catch (error) { showStatus("Font failed: " + font.family, "warn"); } }
   (Array.isArray(manifest.fonts) ? manifest.fonts : []).forEach((font) => loadFont(font));
   function markUnplayable(video) { const figure = video.closest("figure"); if (!figure || figure.classList.contains("is-unplayable")) return; figure.classList.add("is-unplayable"); const note = document.createElement("div"); note.className = "video-unplayable"; note.textContent = video.dataset.unplayable || "この環境では再生できませんでした。"; video.replaceWith(note); }
@@ -4773,6 +4922,8 @@ ${portableLicenseNote(hasMermaid)}-->`;
       if (["left", "center", "right"].includes(block.imageAlign)) out.align = block.imageAlign;
       if (block.attachmentView === "file") out.display = "file";
       if (block.attachmentView === "read") out.display = "reader";
+      const imageEdit = sanitizeImageEdit(block.imageEdit);
+      if (imageEdit) out.edit = imageEdit;
       const height = tableViewHeight(block);
       if (height) out.height = height;
       if (meshOrientation(block)) out.orientation = meshOrientation(block);
@@ -4830,6 +4981,7 @@ ${portableLicenseNote(hasMermaid)}-->`;
       if (item.align !== undefined) block.imageAlign = item.align;
       if (item.display === "file") block.attachmentView = "file";
       if (item.display === "reader") block.attachmentView = "read";
+      if (item.edit !== undefined) { const imageEdit = sanitizeImageEdit(item.edit); if (imageEdit) block.imageEdit = imageEdit; }
       if (item.height !== undefined) block.viewHeight = item.height;
       if (item.orientation !== undefined) block.meshOrientation = item.orientation;
     }
@@ -5794,6 +5946,11 @@ ${scriptClose}${pagesScript}
     // chartSvg は保存HTMLにそのまま載るので無害化する。**全ページに対して**行う(現在ページだけだと、
     // 他ページの細工が生き残る)。
     pages.forEach((page) => blocksInOrder(page.blocks).forEach((block) => {
+      if (block && block.imageEdit !== undefined) {
+        const imageEdit = block.type === "attachment" ? sanitizeImageEdit(block.imageEdit) : null;
+        if (imageEdit) block.imageEdit = imageEdit;
+        else delete block.imageEdit;
+      }
       if (block && block.attachmentView !== undefined && !(block.type === "attachment" && ["file", "read"].includes(block.attachmentView))) delete block.attachmentView;
       if (block && block.meshOrientation !== undefined) {
         const orientation = block.type === "attachment" ? meshOrientation(block) : "";
@@ -6105,11 +6262,16 @@ ${scriptClose}${pagesScript}
     parseDateQuery,
     addDaysIso,
     fileToAttachment,
+    bytesToBase64,
     verifyDocument,
     repairAttachmentRecords,
     verifyAttachment,
     joinChunks,
     imageDisplayUrl,
+    sanitizeImageEdit,
+    imageEditSvg,
+    imageEditUrl,
+    IMAGE_EDIT_RASTER_TYPES,
     videoDisplayUrl,
     videoType,
     audioDisplayUrl,

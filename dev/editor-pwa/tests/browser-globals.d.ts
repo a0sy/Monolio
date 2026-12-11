@@ -24,6 +24,7 @@ interface Window {
     MeshViewer: any;
   DocumentDiagram: any;
   DiagramEditor: any;
+  ImageEditor: any;
   MonolioEmojiData: any;
   mermaid: any;
   __TAURI__: any;

@@ -199,6 +199,7 @@ import ruleUnifySuite from "./tests/suites/ruleUnifySuite.mjs";
 import pdfSuite from "./tests/suites/pdfSuite.mjs";
 import searchUndoFontSuite from "./tests/suites/searchUndoFontSuite.mjs";
 import attachViewSuite from "./tests/suites/attachViewSuite.mjs";
+import imageEditSuite from "./tests/suites/imageEditSuite.mjs";
 import attachHashSuite from "./tests/suites/attachHashSuite.mjs";
 import filterConditionSuite from "./tests/suites/filterConditionSuite.mjs";
 import dbMoreSuite from "./tests/suites/dbMoreSuite.mjs";
@@ -421,6 +422,7 @@ const SUITES = [
   pdfSuite,
   searchUndoFontSuite,
   attachViewSuite,
+  imageEditSuite,
   attachHashSuite,
   filterConditionSuite,
   dbMoreSuite,

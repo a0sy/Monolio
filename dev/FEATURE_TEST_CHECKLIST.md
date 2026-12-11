@@ -198,6 +198,7 @@
 | キーボード操作 | [editing.md](./docs/checklist/editing.md) |
 | 検索・置換 | [editing.md](./docs/checklist/editing.md) |
 | ツールバー | [editing.md](./docs/checklist/editing.md) |
+| 画像の注釈・切り抜き・回転 | [features.md](./docs/checklist/features.md) |
 | 上部メニュー | [editing.md](./docs/checklist/editing.md) |
 | Slashコマンド | [editing.md](./docs/checklist/editing.md) |
 | ブロック操作 | [editing.md](./docs/checklist/editing.md) |

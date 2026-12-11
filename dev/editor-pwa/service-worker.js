@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) woodenCaliper
 // キャッシュ名の接頭辞 doc-editor-pwa- は旧名のまま(Pagelith・Monolio に改名しても変えない): 画面右下の版数の表示とデスクトップ版のキャッシュの掃除が、app.js でこの接頭辞で見分けているため(HANDOVER §4.26)。
-const CACHE = "doc-editor-pwa-v359";
+const CACHE = "doc-editor-pwa-v364";
 const ASSETS = [
   "./",
   "./index.html",
@@ -23,6 +23,7 @@ const ASSETS = [
   "./mesh-viewer.js",
   "./diagram.js",
   "./diagram-editor.js",
+  "./image-editor.js",
   "./document-format.js",
   "./document-style.js",
   "./app.js",

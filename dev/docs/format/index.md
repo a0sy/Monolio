@@ -42,7 +42,7 @@ In short:
 ```json
 {
   "format": "SingleHtmlTechnicalDocument",
-  "formatVersion": "2.1",
+  "formatVersion": "2.2",
   "generator": "Monolio 1.0.0",
   "settings": { "headingNumbers": true },
   "pages": [
@@ -65,9 +65,9 @@ The keys come in this order: the content (`settings`, `pages`, `suggestions`, `t
 `attachments`), then the computed values (`derived`). `settings`, `suggestions`, `trash`, `fonts` and `derived` are written
 only when they have something.
 
-- `formatVersion` is the **format version** (`"2.1"`; 2.1 added the `diagram` block). It is the number that matters when opening: a newer format than the app
+- `formatVersion` is the **format version** (`"2.2"`; 2.1 added the `diagram` block, 2.2 added `edit` to image `attachment` blocks). It is the number that matters when opening: a newer format than the app
   knows shows a notice. From 2.0 on, files stay readable by later Monolio versions; adding things raises the minor number
-  (2.1), a change that older apps cannot read raises the major number (3.0).
+  (2.1, 2.2), a change that older apps cannot read raises the major number (3.0).
 - `generator` (`"Monolio 1.0.0"`) is the **app version** that saved the file. It is for information only (Monolio does not read it
   when opening), and the same text is in `<meta name="generator">` and in the first-line comment. It is a different number from the format version.
 - `pages` is the content. Pages can be nested; a block of type `page` (`pageId`) links to a child page. A page with
@@ -122,7 +122,7 @@ Side-by-side columns are a block of type `columns`:
 | `diagram` | `text` with drawing code, `caption`. One call per line: `box("id", "text", x=0, y=0, w=120, h=50, shape="rounded", fill="teal")` (`shape`: `rect` `rounded` `ellipse` `diamond` `triangle` `hexagon` `parallelogram` `cylinder` `person` `frame` `text`, the flowchart symbols `terminator` `predefined` `document` `documents` `manual-input` `manual-op` `loop-start` `loop-end` `delay` `display` `stored-data` `internal-storage` `off-page` `merge` `card`, and `trapezoid`; text inside a shape wraps to fit the shape and shrinks when it does not fit, unless `overflow=True`; colors are `#rrggbb` or `gray` `blue` `teal` `green` `amber` `red` `purple` `coral` `pink`), `text("id", "text", x=…, y=…)`, `arrow("a", "b")` / `line("a", "b")` joining shapes by id (an end can be `"a.right"`, `"a.left@0.3"` or a point `(x, y)`; `route=` `straight` `ortho` `elbow-h` `elbow-v` `curve`, `start=`/`end=` `none` `arrow` `open` `triangle` `dot` `circle` `diamond` `diamond-open` `box` `bar`, `round=`, `width=`, `color=`, `dash=True`, a third argument as a label, `shift=[20]` to move the middle bend while still following the shapes, `via=[(x, y), …]` for fixed bends), `style("name", …)` with `cls="name"` to share a look, `canvas(grid=10, jump="arc")`. The picture is drawn from the code; edit it as code, or by double-clicking the drawing in Monolio |
 | `chart` | `text` with chart code (`table(id="<table block id>")` picks the table; `scatter(A1:A20, B1:B20)`, `plot`, `bar`, `barh`, `hist`, `pie`, `title("…")`, `xlabel("…")`, `ylabel("…")`), `caption` |
 | `table` | below |
-| `attachment` | `attachmentId` (an id in `attachments`), `caption`, `width` (%) and `align` (`left` `center` `right`) for images, videos and PDFs, `display`: `"file"` (show an image, video, audio or PDF as a plain file card) or `"reader"` (a PDF shown in a short scrolling frame; without it a PDF shows a small first-page preview), `height` (px height of that frame, 80 or more; default 300) |
+| `attachment` | `attachmentId` (an id in `attachments`), `caption`, `width` (%) and `align` (`left` `center` `right`) for images, videos and PDFs, `display`: `"file"` (show an image, video, audio or PDF as a plain file card) or `"reader"` (a PDF shown in a short scrolling frame; without it a PDF shows a small first-page preview), `height` (px height of that frame, 80 or more; default 300), `edit` (annotations on an image, kept separate from the image: `{ "w", "h" (the image size in pixels), "crop": { "x", "y", "w", "h" }, "rot": 90 \| 180 \| 270, "items": [ … ] }`; coordinates are pixels of the original image, `c` is `#rrggbb`, `s` is the line width; `items` are `{ "t": "arrow" \| "line", "x1", "y1", "x2", "y2", "c", "s" }`, `{ "t": "rect" \| "ellipse", "x", "y", "w", "h", "c", "s" }`, `{ "t": "hl" \| "redact" \| "blur", "x", "y", "w", "h", "c" }`, `{ "t": "text", "x", "y", "text", "c", "s" }`, `{ "t": "num", "x", "y", "n", "c", "s" }`; the attachment itself is not changed, so `redact` and `blur` do not remove the original pixels until the user bakes the edit in Monolio) |
 | `page` | `pageId` (link to a child page) |
 | `divider` / `pagebreak` / `toc` | no content (rule, page break, table of contents) |
 

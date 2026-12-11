@@ -129,7 +129,7 @@ export default async function zoomViewerSuite({ context }) {
     await page.waitForTimeout(100);
     const at = () => page.evaluate((root) => {
       const active = document.activeElement;
-      return active === document.querySelector(root) ? "overlay" : active?.dataset?.zoom || active?.tagName || "";
+      return active === document.querySelector(root) ? "overlay" : active?.dataset?.zoom || (active?.id === "image-lightbox-edit" ? "edit" : "") || active?.tagName || "";
     }, rootSel);
     const initial = await at();
     const noButtonFocused = await page.evaluate((root) => !document.querySelector(root).querySelector("button:focus"), rootSel);
@@ -139,7 +139,7 @@ export default async function zoomViewerSuite({ context }) {
     await page.keyboard.press("Shift+Tab");
     const afterShiftTab = await at();
     await page.evaluate((root) => document.querySelector(root).focus(), rootSel);
-    return { ok: initial === "overlay" && noButtonFocused && afterTab === "out" && afterShiftTab === "close", initial, afterTab, afterShiftTab };
+    return { ok: initial === "overlay" && noButtonFocused && afterTab === "out" && (afterShiftTab === "close" || afterShiftTab === "edit"), initial, afterTab, afterShiftTab };
   };
   try {
     await fresh.goto("http://127.0.0.1:" + PORT + "/");

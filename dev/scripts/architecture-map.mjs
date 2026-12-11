@@ -19,6 +19,7 @@ export const ROLES = {
   "suggest-diff.js": { layer: "feature", title: "提案の差分", role: "提案(書き換えの案)の、文字の差分を求めて当てる" },
   "markdown.js": { layer: "feature", title: "Markdown", role: "文書を Markdown(.md)に書き出す・Markdown を読み込んでページにする" },
   "diagram.js": { layer: "feature", title: "作図", role: "作図のコードを読み、SVG の文字列を描く(エディタと保存HTMLで同じ関数。DOM を使わない)。編集画面の書き戻しも受け持つ" },
+  "image-editor.js": { layer: "feature", title: "画像の注釈の編集画面", role: "画像に矢印・囲み・文字・番号・黒塗り・ぼかしを置き、切り抜き・回転をする画面いっぱいの編集画面(エディタだけ。結果は画像ブロックの imageEdit として返す)" },
   "diagram-editor.js": { layer: "feature", title: "作図の編集画面", role: "図形・文字・線をマウスで置き、動かし、つなぐ画面いっぱいの編集画面(エディタだけ。結果は作図のコードとして返す)" },
   "mesh-viewer.js": { layer: "feature", title: "3D のメッシュ", role: "STL・3MF・GLB を Worker で読み、WebGL で回す・断面を見る窓(エディタと保存HTMLで同じ物。保存HTMLには中身をそのまま入れる)" },
   "page-graph.js": { layer: "feature", title: "つながりの図", role: "ページを点、ページどうしのリンクを線にした図の形(点と線・置き場所・SVG)。つながりは保存形式の pageLinkEdges から作る。窓と動きは app.js" },

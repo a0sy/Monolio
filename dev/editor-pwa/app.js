@@ -100,6 +100,8 @@
   const imageLightboxActual = document.querySelector("#image-lightbox-actual");
   const imageLightboxLevel = document.querySelector("#image-lightbox-level");
   const imageLightboxBar = document.querySelector("#image-lightbox-bar");
+  const imageLightboxEdit = document.querySelector("#image-lightbox-edit");
+  imageLightboxEdit.insertAdjacentHTML("afterbegin", fmt.iconSvg("edit"));
   const pdfViewer = fmt.attachPdfView(document.querySelector("#pdf-view"), {
     hash: fmt.PDF_VIEW_HASH.open,
     onOpen: () => {
@@ -112,7 +114,8 @@
     },
   });
   let diagramEditorOpen = false;
-  const lightboxIsOpen = () => !imageLightbox.hidden || pdfViewer.isOpen() || diagramEditorOpen;
+  let imageEditorOpen = false;
+  const lightboxIsOpen = () => !imageLightbox.hidden || pdfViewer.isOpen() || diagramEditorOpen || imageEditorOpen;
   const searchBarEl = document.querySelector("#search-bar");
   const searchInputEl = document.querySelector("#search-input");
   const searchCountEl = document.querySelector("#search-count");
@@ -261,6 +264,7 @@
   let pendingAttachmentPlacement = null;
   let imageResize = null;
   let imageLightboxReturnFocus = null;
+  let imageLightboxBlockId = null;
   let imageViewer = null;
   const attachmentPreviewUrls = new Map();
   let doc = starterDocument();
@@ -6524,7 +6528,7 @@
     });
     const image = body.querySelector("img[data-attachment-image]");
     if (image) {
-      image.src = attachmentPreviewUrl(attachment);
+      image.src = attachmentEditUrl(attachment, image.dataset.imageEdit);
       image.draggable = false;
       image.tabIndex = 0;
       image.setAttribute("aria-label", "Image: " + attachment.name + ". Double-click to preview.");
@@ -6934,6 +6938,28 @@
     return url;
   }
 
+  // 注釈(imageEdit)を重ねた画像の URL(data: の SVG)。編集は同じ添付でもブロックごとに違うので、添付 id と編集の中身で控える。
+  // 控えは添付の中身(chunks)が変わったら使わず、数を絞って古いものから捨てる(data: URL は解放できず、文字列が残るため)。
+  const imageEditUrls = new Map();
+  const IMAGE_EDIT_URL_KEEP = 24;
+  function attachmentEditUrl(attachment, editJson) {
+    if (!editJson) return attachmentPreviewUrl(attachment);
+    const key = attachment.id + "|" + editJson;
+    const kept = imageEditUrls.get(key);
+    if (kept?.chunks === attachment.chunks) {
+      imageEditUrls.delete(key);
+      imageEditUrls.set(key, kept);
+      return kept.url;
+    }
+    let edit = null;
+    try { edit = JSON.parse(editJson); } catch { edit = null; }
+    const made = edit ? fmt.imageEditUrl(edit, fmt.joinChunks(attachment), attachment.mime) : null;
+    if (!made) return attachmentPreviewUrl(attachment);
+    imageEditUrls.set(key, { url: made.url, chunks: attachment.chunks });
+    while (imageEditUrls.size > IMAGE_EDIT_URL_KEEP) imageEditUrls.delete(imageEditUrls.keys().next().value);
+    return made.url;
+  }
+
   function releaseUnusedAttachmentPreviews() {
     if (!attachmentPreviewUrls.size) return;
     const current = new Map(doc.attachments.map((attachment) => [attachment.id, attachment.chunks]));
@@ -6945,6 +6971,7 @@
   }
 
   function clearAttachmentPreviewUrls() {
+    imageEditUrls.clear();
     attachmentPreviewUrls.forEach((kept) => URL.revokeObjectURL(kept.url));
     attachmentPreviewUrls.clear();
   }
@@ -6974,7 +7001,10 @@
     closeImageLightbox(false);
     imageLightboxImage.hidden = false;
     // 行の画像と同じ URL(Issue #222。以前は開くたびに base64 からデコードし直して別の blob を作っていた)。閉じても捨てない。
-    imageLightboxImage.src = attachmentPreviewUrl(attachment);
+    const shownImage = returnFocus?.matches?.("img[data-attachment-image]") ? returnFocus : null;
+    imageLightboxBlockId = shownImage?.closest(".block")?.dataset.id || null;
+    imageLightboxEdit.hidden = !imageLightboxBlockId || !fmt.IMAGE_EDIT_RASTER_TYPES.includes(String(attachment.mime || "").toLowerCase().split(";")[0].trim());
+    imageLightboxImage.src = attachmentEditUrl(attachment, shownImage?.dataset.imageEdit);
     imageLightboxImage.alt = attachment.name;
     imageLightbox.setAttribute("aria-label", "画像の拡大表示");
     const source = returnFocus?.matches?.("img[data-attachment-image]") ? returnFocus
@@ -7026,6 +7056,8 @@
     imageViewer = null;
     fmt.markZoomFigure(imageLightbox, null, null);
     imageLightbox.hidden = true;
+    imageLightboxEdit.hidden = true;
+    imageLightboxBlockId = null;
     imageLightboxImage.removeAttribute("src");
     imageLightboxImage.alt = "";
     imageLightboxImage.style.width = "";
@@ -12557,6 +12589,79 @@
       },
     });
   }
+
+  // 画像の注釈の編集画面(image-editor.js)。拡大表示の「注釈・編集」から開く。編集は画像ブロックの imageEdit に書き、元の添付は変えない。
+  // 「確定」だけは、注釈を焼き込んだ新しい PNG をこのブロック専用の添付として入れ直す(同じ添付を使う別のブロックは変わらない)。
+  async function openImageEditor(blockId) {
+    const block = currentBlocks().find((item) => item.id === blockId);
+    const attachment = block && attachmentOfBlock(block);
+    if (!attachment || imageEditorOpen || !window.ImageEditor) return;
+    if (pageIsLocked(currentPage())) {
+      notifyPageLocked();
+      return;
+    }
+    const sessionId = documentSessionId;
+    const bytes = fmt.joinChunks(attachment);
+    let size = null;
+    try {
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: attachment.mime }));
+      size = { width: bitmap.width, height: bitmap.height };
+      bitmap.close?.();
+    } catch {
+      setStatus("この画像は編集できませんでした(読み込めない形式です)", "warn");
+      return;
+    }
+    if (documentSessionId !== sessionId) return;
+    // 編集の記録の画像の大きさと実物が違うときは、古い記録を使わない(座標が合わなくなる)。
+    const kept = fmt.sanitizeImageEdit(block.imageEdit);
+    const edit = kept && kept.w === size.width && kept.h === size.height ? kept : null;
+    closeImageLightbox(false);
+    const app = document.querySelector(".app");
+    imageEditorOpen = true;
+    app.inert = true;
+    document.body.classList.add("image-editor-open");
+    window.ImageEditor.open({
+      bytes,
+      mime: attachment.mime,
+      name: attachment.name,
+      title: attachment.name,
+      width: size.width,
+      height: size.height,
+      edit,
+      onClose: async (result) => {
+        imageEditorOpen = false;
+        app.inert = false;
+        document.body.classList.remove("image-editor-open");
+        if (result?.baked) {
+          const baked = await fmt.fileToAttachment(new File([result.baked.bytes], result.baked.name, { type: "image/png" }), id());
+          if (documentSessionId === sessionId) {
+            saveHistory();
+            doc.attachments.push(baked);
+            block.attachmentId = baked.id;
+            delete block.imageEdit;
+            removeUnusedAttachments();
+            render();
+            markDirty();
+            setStatus("注釈を画像に焼き込みました", "ok");
+          }
+        } else if (result) {
+          const next = result.edit || null;
+          if (JSON.stringify(next) !== JSON.stringify(kept)) {
+            saveHistory();
+            if (next) block.imageEdit = next;
+            else delete block.imageEdit;
+            render();
+            markDirty();
+          }
+        }
+        blocksEl.querySelector('.block[data-id="' + blockId + '"] img[data-attachment-image]')?.focus({ preventScroll: true });
+      },
+    });
+  }
+
+  imageLightboxEdit.addEventListener("click", () => {
+    if (imageLightboxBlockId) openImageEditor(imageLightboxBlockId);
+  });
 
   function setDiagramSourceOpen(blockId, open) {
     if (open) openDiagramSources.add(blockId);
@@ -18885,17 +18990,18 @@
     printed.querySelectorAll("img[data-attachment-image]").forEach((image) => {
       const attachment = byId.get(image.dataset.attachmentImage);
       if (!attachment) return;
-      if (!imageUrls.has(attachment.id)) {
+      const imageKey = attachment.id + "|" + (image.dataset.imageEdit || "");
+      if (!imageUrls.has(imageKey)) {
         let url = null;
         try {
-          url = attachmentImageUrl(attachment);
-          urls.push(url);
+          url = image.dataset.imageEdit ? attachmentEditUrl(attachment, image.dataset.imageEdit) : attachmentImageUrl(attachment);
+          if (!image.dataset.imageEdit) urls.push(url);
         } catch {
           // 中身の壊れた添付は、ランタイムと同じく空のまま(印刷そのものは止めない)。
         }
-        imageUrls.set(attachment.id, url);
+        imageUrls.set(imageKey, url);
       }
-      const url = imageUrls.get(attachment.id);
+      const url = imageUrls.get(imageKey);
       if (url) image.src = url;
     });
     const fonts = (doc.fonts || []).map(async (font) => {

@@ -204,7 +204,7 @@ export async function buildCoverageDocument(page, fontBytes, font = { family: FO
       { id: "mm1", type: "mermaid", text: "graph TD\n  A[始め] --> B[終わり]", caption: "網羅の図" },
       { id: "dg1", type: "diagram", text: "box(\"a\", \"`箱` $$x$$\", x=0, y=0, fill=\"teal\")\narrow(\"a\", (200, 0), \"線\")", caption: "網羅の作図" },
       { id: "img1", type: "attachment", text: "", attachmentId: "att-img", imageWidth: 320, imageAlign: "center", caption: "画像の題名" },
-      { id: "img2", type: "attachment", text: "", attachmentId: "att-img", imageAlign: "right" },
+      { id: "img2", type: "attachment", text: "", attachmentId: "att-img", imageAlign: "right", imageEdit: { w: 4, h: 4, items: [{ t: "arrow", x1: 0, y1: 0, x2: 3, y2: 3, c: "#e5322d", s: 1 }] } },
       { id: "file1", type: "attachment", text: "", attachmentId: "att-csv", attachmentView: "file" },
       { id: "pdf1", type: "attachment", text: "", attachmentId: "att-pdf", attachmentView: "read", viewHeight: 500 },
       { id: "stl1", type: "attachment", text: "", attachmentId: "att-stl", meshOrientation: "+Y 90" },

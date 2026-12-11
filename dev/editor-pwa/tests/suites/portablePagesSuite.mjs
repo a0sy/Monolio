@@ -187,8 +187,9 @@ export default async function portablePagesSuite({ context, browser }) {
     //    document-format.js で書き出したときの SHA-256 を固定値として持つ(日時は固定して比べる)。
     //    1ページの出力を意図して変えたときは、この値を更新すること(変わったことがテストで見える)。
     // v350: 保存形式の版を 2.1 にし(作図のブロック)、作図の絵の CSS を足したので変わった(以前は b324caba…f34c)。
+    // v360: 保存HTMLのランタイムに画像の注釈の描画(imageEditSvg など)を足したので変わった(以前は 99a56fb7…7ed8)。
     // v359: アプリの版を 1.1.0 にし、保存HTMLの generator が変わった(以前は 300c9bde…9715)。
-    const SINGLE_PAGE_SHA256_BEFORE_STEP4 = "99a56fb709b0e675634e5faa6568040f638b5869142173b873791d5244d87ed8";
+    const SINGLE_PAGE_SHA256_BEFORE_STEP4 = "99c9198562f7d5193d4a786765dd597f433ece13a9dcc10cbfc5df5d06d2d6fb";
     const singleDigest = await fresh.evaluate(async () => {
       const original = Date.prototype.toISOString;
       Date.prototype.toISOString = () => "2026-01-01T00:00:00.000Z";
